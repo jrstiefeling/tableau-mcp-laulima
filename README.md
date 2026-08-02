@@ -2,6 +2,9 @@
 
 Interactive scrollytelling prototype for demonstrating cloud-native visual experiences powered by Tableau MCP, trusted semantic metrics, and governed KPI lineage — built around Lenore Lang's Day 1, FQ3 FY2027 sales intelligence brief.
 
+**Live demo:** https://jrstiefeling.github.io/tableau-mcp-laulima/
+**Repo:** https://github.com/jrstiefeling/tableau-mcp-laulima
+
 ## What this project is for
 
 This repo helps you present a clear contrast:
@@ -12,16 +15,17 @@ This repo helps you present a clear contrast:
 
 ## UX model: Flourish-style scrollytelling
 
-Rather than clicking into modals or panels, the brief unfolds as you scroll — modeled on
-[Flourish](https://flourish.studio)'s scrollytelling pattern:
+Rather than clicking into modals or requiring extra scrolling to unlock content, the brief unfolds
+as you reach each section — modeled on [Flourish](https://flourish.studio)'s scrollytelling pattern:
 
-- Each of the brief's 11 sections is a **pinned, full-bleed chart** that stays fixed while you
-  scroll through it.
-- As you scroll within a section, the **same chart smoothly morphs** between 3 data states
-  (no re-renders, no pop-ins) — bubbles resize and cluster, radial rings split into arcs, dots
-  climb a ladder, a roadmap fills in.
-- A small **floating caption card** crossfades in sync with the chart, carrying the single most
-  important insight for that moment — chart-first, text-second.
+- Each of the brief's 11 sections is a normal-height panel. As it scrolls into view, the chart and
+  its insight text **pan in from the side** (direction varies section to section, so the page
+  doesn't feel repetitive).
+- Once revealed, each chart **auto-plays through its data states** on a short timer (shapes cascade
+  in, then the chart morphs through 2 additional states) — no extra scrolling required to see the
+  fuller picture.
+- The insight text renders as **one complete paragraph** as soon as the section is reached (not
+  chunked behind further scrolling), with a quick cascading fade so it still feels alive.
 - A minimal **progress dot rail** on the right edge tracks which of the 11 sections is active;
   click any dot to jump there.
 - Every chart has a small **`i` info trigger** (hover or tap) that surfaces freshness, source,
@@ -35,9 +39,65 @@ grid, bump/slope dots, timeline, animated trend line, stage ladder, severity mat
 sequenced roadmap) — deliberately avoiding plain bar/pie charts in favor of forms that match each
 insight's actual shape.
 
+## Data layer — mock now, ready to switch to live Tableau MCP
+
+All brief content lives in **`data/brief.json`**, not hardcoded in `app.js`. The app fetches it at
+load time, falls back to an embedded copy (`FALLBACK_BRIEF` in `app.js`) if the fetch fails (e.g.
+opened via `file://` or offline), and never breaks either way.
+
+```
+data/
+  brief.json                  # current snapshot: per-chapter text + chart metrics (the "live" data)
+  tableau-source-catalog.json # runbook: which Tableau MCP / Salesforce Org62 / Slack query
+                               # feeds each of the 11 sections, with LUIDs, field captions,
+                               # SDM utterances, and SOQL templates
+```
+
+A small **data badge** in the top bar (next to the governance toggle) shows which mode is active —
+"Mock snapshot" today, "Live · Tableau MCP" once switched over — sourced from `meta.dataMode` in
+`brief.json`.
+
+**How the schema stays swap-safe:** each chapter has a `chartType` (e.g. `"radialRings"`) that maps
+to a renderer function, plus a `metrics` object with the exact numbers that chart type needs (e.g.
+the lollipop chart's `metrics.deals[].value` directly drives bar height — it isn't cosmetic). So
+updating `brief.json` with live numbers updates both the on-page text *and* the chart geometry, not
+just the copy.
+
+### Switching this over to live data (when asked)
+
+`data/tableau-source-catalog.json` is the exact runbook — it mirrors the LUID catalog, field
+captions, filter schemas, and SDM utterances from the source Tableau MCP Multi-Dashboard
+Intelligence Brief skill package, scoped to just the 11 sections this prototype uses. The short
+version of `switchOverProcedure` from that file:
+
+1. Confirm the Tableau MCP connection is healthy (see note below — it needs reconnecting as of this
+   writing).
+2. Run each section's listed query (`query-datasource` via Tableau Cloud MCP, `analyze_data` via
+   Tableau Next MCP against the SDMs, or Salesforce Org62 SOQL — see `connections` in the catalog
+   for exact filter syntax).
+3. Map results into `data/brief.json`'s existing shape per chapter — same `chartType`, updated
+   `phases[]` text and `metrics{}`.
+4. Set `meta.dataMode` to `"live"` and `meta.generatedAt` to the query timestamp.
+5. Commit and push — GitHub Pages redeploys in about a minute.
+
+This app never calls Tableau MCP directly from the browser (MCP tools are invoked by an AI agent
+with credentials, not by client-side JS in a visitor's browser — that's also not something you'd
+want exposed publicly). "Live" here means an **agent-refreshed snapshot**: an agent with a working
+Tableau MCP connection runs the real queries and regenerates `data/brief.json`, and every visitor
+then sees that fresh snapshot. That matches how the source brief itself works — it's generated
+per-run, not continuously streaming.
+
+There's also a `?data=live` URL flag wired up already: it will fetch `data/live.json` instead of
+`data/brief.json` if you'd rather keep the two side by side (e.g. to demo mock vs. live) — just add
+that file with the same shape and it'll pick it up automatically.
+
+> **Status as of this writing:** the `user-tableau` MCP connection in this workspace is failing at
+> the connection level (tool discovery error), not just needing re-auth. It'll need to be
+> reconnected in Cursor's MCP settings before step 1 above can run.
+
 ## Run locally
 
-No build step required.
+No build step required. Serve it over HTTP (not `file://`) so the `data/brief.json` fetch works:
 
 ```bash
 python3 -m http.server 8765

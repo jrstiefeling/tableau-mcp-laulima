@@ -1,0 +1,294 @@
+{
+  "meta": {
+    "subjectName": "Lenore Lang",
+    "subjectTitle": "EVP, Sales",
+    "fiscalPeriod": "FQ3 FY2027",
+    "generatedAt": "2026-08-01T14:25:00-07:00",
+    "dataMode": "mock",
+    "dataModeLabel": "Mock snapshot",
+    "note": "Illustrative snapshot mirroring the Aug 1 Lenore Lang brief. See data/tableau-source-catalog.json for the live-query runbook that regenerates this file from Tableau MCP + Salesforce Org62 + Slack."
+  },
+  "chapters": [
+    {
+      "id": "exec",
+      "accent": "#4C6FFF",
+      "kicker": "Executive Summary",
+      "title": "Day 1 foundation is strong but concentrated",
+      "freshness": "Aug 1, 2026 · 2:25 PM PT",
+      "source": "Tableau ACV + Specialist + Org62 + Slack",
+      "dashboard": "EVP, Sales Intelligence Brief",
+      "datasource": "Combined Tableau RLS + Org62 + Slack signals",
+      "chartType": "bubbles",
+      "phases": [
+        { "headline": "Day 1 opens at <strong>$7.07M</strong> closed ACV", "body": "Lenore starts Q3 with credible Day-1 closed ACV — but the signal is concentrated in a few lines." },
+        { "headline": "Confidence rides on two signals", "body": "A small number of large opportunities dominate decision confidence for the next few weeks." },
+        { "headline": "Quality of progression decides August", "body": "Near-term outcome depends on progression quality, not broad pipeline volume." }
+      ],
+      "metrics": {
+        "closedACVLabel": "$7.07M",
+        "commitACVLabel": "$112.4M",
+        "entrDeclineLabel": "-48% Y/Y",
+        "tips": {
+          "c1": "Closed ACV base signal · $7.07M Day-1",
+          "c2": "Commit concentration · $112.4M Day-1 Commit",
+          "c3": "ENTR recovery headwind · -48% Y/Y (Data Foundation)",
+          "c4": "Specialist coverage dependency · few named SEs"
+        }
+      }
+    },
+    {
+      "id": "q1",
+      "accent": "#00B8A9",
+      "kicker": "Q1 · Cloud + Segment Mix",
+      "title": "ENTR dominates with ~90% of closed ACV",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau Closed Business ACV (RLS)",
+      "dashboard": "Closed Business ACV",
+      "datasource": "Tableau ACV RLS",
+      "chartType": "radialRings",
+      "phases": [
+        { "headline": "<strong>$7.07M</strong> closed across all clouds", "body": "Total Day-1 closed ACV is $7.07M heading into the quarter." },
+        { "headline": "ENTR carries <strong>90%</strong> of the total", "body": "ENTR contributes about $6.35M while CMRCL contributes roughly $719K." },
+        { "headline": "Two clouds hold the line", "body": "Other/ENTR and Slack/ENTR are the largest lines, with a long, low-value tail underneath." }
+      ],
+      "metrics": {
+        "totalACV": 7.07,
+        "totalACVLabel": "$7.07M",
+        "totalTip": "Total Day-1 closed ACV · $7.07M",
+        "entrFrac": 0.9,
+        "entrLabel": "ENTR · $6.35M (90%)",
+        "cmrclLabel": "CMRCL · $719K (10%)",
+        "labels": ["$7.07M", "90% / 10%", "Cloud mix"],
+        "subs": ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"],
+        "subRings": [
+          { "frac": 0.51, "tone": "accent", "tip": "Other/ENTR · $3.25M (51% of ENTR)" },
+          { "frac": 0.30, "tone": "light", "tip": "Slack/ENTR · $1.91M (30% of ENTR)" },
+          { "frac": 0.09, "tone": "faint", "tip": "Marketing/ENTR · $581K (9% of ENTR)" },
+          { "frac": 0.10, "tone": "grey", "tip": "Long-tail day-1 clouds · $609K (10% of ENTR)" }
+        ]
+      }
+    },
+    {
+      "id": "q2",
+      "accent": "#FF6B6B",
+      "kicker": "Q2 · Open Pipeline Concentration",
+      "title": "Large August deals carry quarter-shaping risk",
+      "freshness": "Aug 1, 2026",
+      "source": "Salesforce Org62",
+      "dashboard": "TMT hierarchy opportunity view",
+      "datasource": "Org62 opportunities",
+      "chartType": "lollipop",
+      "phases": [
+        { "headline": "Four deals, <strong>$64.5M</strong> combined", "body": "Uber Renewal ($21.1M) and Anthropic Headless Early Renewal ($20.0M) lead the open stack." },
+        { "headline": "The backstop is thin", "body": "August commit resilience concentrates in very few deals with limited cushion if they slip." },
+        { "headline": "Uber and DoorDash need to move", "body": "Both require accelerated stage progression to stay credible in-quarter." }
+      ],
+      "metrics": {
+        "maxScale": 22,
+        "deals": [
+          { "name": "Uber Renewal", "value": 21.1, "tip": "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+          { "name": "Anthropic Headless", "value": 20.0, "tip": "Anthropic Headless Early Renewal · $20.0M" },
+          { "name": "DoorDash", "value": 18.4, "tip": "DoorDash Renewals Off Cycle · $18.4M · Best Case" },
+          { "name": "Anthropic Upside", "value": 5.0, "tip": "Anthropic Upside · $5.0M" }
+        ]
+      }
+    },
+    {
+      "id": "q3",
+      "accent": "#FFB020",
+      "kicker": "Q3 · Segment Gaps & Quarter-Close Risk",
+      "title": "ENTR recovery and commit depth define risk posture",
+      "freshness": "Aug 1, 2026",
+      "source": "Org62 + Lenore Jul 2 posts",
+      "dashboard": "Segment risk synthesis",
+      "datasource": "Org62 + Slack signal context",
+      "chartType": "heatGrid",
+      "phases": [
+        { "headline": "Data Foundation ENTR is down <strong>48%</strong> Y/Y", "body": "ENTR recovery remains the highest structural risk entering Q3." },
+        { "headline": "A few named SEs carry Analytics", "body": "Analytics open-pipe confidence concentrates in very few named specialists." },
+        { "headline": "MuleSoft's commit stack runs low-dollar", "body": "The CMRCL commit stack is vulnerable to small execution misses." }
+      ],
+      "metrics": {
+        "tips": [
+          "Data Foundation ENTR recovery risk · -48% Y/Y",
+          "Analytics coverage concentration · few named SEs",
+          "MuleSoft CMRCL commit fragility · low-dollar stack",
+          "Backloaded October exposure",
+          "Commit depth pockets"
+        ]
+      }
+    },
+    {
+      "id": "q4",
+      "accent": "#7C5CFC",
+      "kicker": "Q4 · Specialist Closed Won + Open Pipe",
+      "title": "Named specialist wins are strong, coverage is uneven",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau Specialist ACV Insights",
+      "dashboard": "Specialist ACV Insights",
+      "datasource": "Tableau Specialist RLS",
+      "chartType": "bump",
+      "phases": [
+        { "headline": "Burdick and Leonard lead Day-1 CW", "body": "Paul Burdick ($2.15M) and Lauren Leonard ($1.87M) are strong named specialist leaders." },
+        { "headline": "Mary Love carries <strong>$3.58M</strong> OP alone", "body": "Open pipeline depth is uneven, especially across Analytics specialist coverage." },
+        { "headline": "Roll-up rows still hide the map", "body": "Roll-up rows dominate pipe and may hide coverage and mapping gaps." }
+      ],
+      "metrics": {
+        "maxScale": 3.6,
+        "rows": [
+          { "name": "Paul Burdick", "cw": 2.15, "op": 0.6, "tipCw": "Paul Burdick CW · $2.15M", "tipOp": "Paul Burdick OP · $0.6M" },
+          { "name": "Lauren Leonard", "cw": 1.87, "op": 0.9, "tipCw": "Lauren Leonard CW · $1.87M", "tipOp": "Lauren Leonard OP · $0.9M" },
+          { "name": "Mary Love", "cw": 0.4, "op": 3.58, "tipCw": "Mary Love CW · $0.4M", "tipOp": "Mary Love OP · $3.58M" },
+          { "name": "Roll-up rows", "cw": 0.3, "op": 2.1, "tipCw": "Roll-up CW (attribution gap)", "tipOp": "Roll-up OP (attribution gap)", "isRollup": true }
+        ]
+      }
+    },
+    {
+      "id": "slack",
+      "accent": "#FF5C93",
+      "kicker": "Slack Signals",
+      "title": "Strategic priorities are explicit at quarter start",
+      "freshness": "Jul 2 + Jul 27 context",
+      "source": "Lenore posts + Brian Ford snippet",
+      "dashboard": "Slack org channels",
+      "datasource": "Slack signals",
+      "chartType": "timeline",
+      "phases": [
+        { "headline": "Monthly discipline, full pipe, ENTR accountability", "body": "Priorities emphasize making every month and full Q3 pipe generation." },
+        { "headline": "Sustain the Q2 strat momentum", "body": "TMT narrative is about run-rate discipline after an exceptional Q2." },
+        { "headline": "Dreamforce is the joint lever", "body": "Dreamforce is framed as a shared acceleration lever for both portfolios." }
+      ],
+      "metrics": {
+        "nodes": [
+          { "label": "Jul 2 · DF priorities", "tip": "Jul 2 Data Foundation priorities post" },
+          { "label": "Jul 2 · TMT priorities", "tip": "Jul 2 TMT priorities post" },
+          { "label": "Trend", "tip": "Day-1 commit and pipe-gen trend" },
+          { "label": "Jul 27 · MNW", "tip": "Jul 27 MNW forecast snippet (Brian Ford)" }
+        ]
+      }
+    },
+    {
+      "id": "kpi",
+      "accent": "#2D9CDB",
+      "kicker": "KPI Scorecard",
+      "title": "Anchor metrics frame the quarter-close lens",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau + prior brief + Org62",
+      "dashboard": "KPI scorecard",
+      "datasource": "Cross-source KPI table",
+      "chartType": "trendLine",
+      "phases": [
+        { "headline": "$7.07M closed against <strong>$112.4M</strong> commit", "body": "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M." },
+        { "headline": "FQ2 closed at <strong>$198M</strong> commit", "body": "That close-day reference should frame expectations for this quarter." },
+        { "headline": "Anthropic Headless is the pressure point", "body": "It remains the highest urgency commit node in the scorecard." }
+      ],
+      "metrics": {
+        "labels": ["$7.07M", "$112.4M", "$198M"],
+        "tips": [
+          "Closed ACV · $7.07M",
+          "Day-1 Commit anchor · $112.4M",
+          "FQ2 commit reference · $198M",
+          "Anthropic urgency node"
+        ]
+      }
+    },
+    {
+      "id": "deals",
+      "accent": "#F2554C",
+      "kicker": "Deal Spotlight",
+      "title": "Top risks cluster around stage and timing readiness",
+      "freshness": "Aug 1, 2026",
+      "source": "Salesforce Org62",
+      "dashboard": "Top risk deals",
+      "datasource": "Org62 opportunity set",
+      "chartType": "ladder",
+      "phases": [
+        { "headline": "Anthropic Headless: <strong>$20.0M</strong> commit anchor", "body": "It must close cleanly to hold the quarter's commit anchor." },
+        { "headline": "Uber and DoorDash face timing pressure", "body": "Stage-to-close timing pressure is building on both deals." },
+        { "headline": "Green Dot and NVIDIA need proof", "body": "Both bets need clear milestone credibility now." }
+      ],
+      "metrics": {
+        "deals": [
+          { "name": "Anthropic Headless", "tip": "Anthropic Headless · $20.0M · Commit" },
+          { "name": "Uber Renewal", "tip": "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+          { "name": "DoorDash", "tip": "DoorDash · $18.4M · Best Case / Aug 31" },
+          { "name": "Green Dot", "tip": "Green Dot · $1.6M · Stage 03" },
+          { "name": "NVIDIA", "tip": "NVIDIA · early bet" }
+        ]
+      }
+    },
+    {
+      "id": "register",
+      "accent": "#E8590C",
+      "kicker": "Risk Register",
+      "title": "Severity is high where concentration meets uncertainty",
+      "freshness": "Aug 1, 2026",
+      "source": "Org62 + Tableau + Slack + prior runs",
+      "dashboard": "Risk register",
+      "datasource": "Cross-source risk table",
+      "chartType": "matrix",
+      "phases": [
+        { "headline": "Three items sit in the red zone", "body": "Highest severity items are concentration-driven and readiness-driven." },
+        { "headline": "Org62 and Tableau agree", "body": "Both signals align on August concentration and stage-path concerns." },
+        { "headline": "Two controls lead the response", "body": "Stage/date correction and commit-depth reinforcement are top priority." }
+      ],
+      "metrics": {
+        "risks": [
+          { "tip": "High: ENTR recovery dependency" },
+          { "tip": "High: August commit concentration" },
+          { "tip": "High: Uber stage/date misalignment" }
+        ]
+      }
+    },
+    {
+      "id": "synthesis",
+      "accent": "#6D5BD0",
+      "kicker": "Cross-Dashboard Synthesis",
+      "title": "All sources converge on the same strategic pattern",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau + Org62 + Slack",
+      "dashboard": "Cross-dashboard synthesis",
+      "datasource": "Combined evidence layer",
+      "chartType": "network",
+      "phases": [
+        { "headline": "Four sources, one story", "body": "Closed ACV, pipeline, specialist, and Slack framing tell the same directional story." },
+        { "headline": "TMT momentum must offset ENTR recovery", "body": "The two portfolios must balance for a stable quarter-close." },
+        { "headline": "A few paths carry the outcome", "body": "Execution depends on advancing a small number of high-impact deal paths." }
+      ],
+      "metrics": {
+        "sources": [
+          { "tip": "Tableau Closed ACV" },
+          { "tip": "Salesforce Org62 pipeline" },
+          { "tip": "Tableau Specialist coverage" },
+          { "tip": "Slack strategic framing" }
+        ]
+      }
+    },
+    {
+      "id": "next",
+      "accent": "#16A34A",
+      "kicker": "Recommended Next Steps",
+      "title": "Six execution actions for week one",
+      "freshness": "Aug 1, 2026",
+      "source": "Brief recommendations",
+      "dashboard": "Action roadmap",
+      "datasource": "Brief action section",
+      "chartType": "roadmap",
+      "phases": [
+        { "headline": "Close Anthropic. Fix Uber's dates.", "body": "Start with the highest-ACV items and resolve stage/date alignment now." },
+        { "headline": "Push DoorDash, Anthropic Upside, Green Dot", "body": "Progression on these three is next in sequence." },
+        { "headline": "Pressure-test NVIDIA, build Dreamforce pipe", "body": "Catalyst-driven actions close out the roadmap." }
+      ],
+      "metrics": {
+        "steps": [
+          { "tip": "1. Close Anthropic" },
+          { "tip": "2. Clarify Uber stage/date" },
+          { "tip": "3. Advance DoorDash + Anthropic Upside" },
+          { "tip": "4. Move Green Dot to Commit" },
+          { "tip": "5. Pressure-test NVIDIA path" },
+          { "tip": "6. Build Dreamforce pipeline" }
+        ]
+      }
+    }
+  ]
+}

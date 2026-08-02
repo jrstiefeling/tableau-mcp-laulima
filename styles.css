@@ -94,6 +94,24 @@ body {
   background: rgba(181, 67, 43, 0.1);
 }
 
+.data-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  padding: 0.32rem 0.65rem;
+  border-radius: 100px;
+  cursor: default;
+}
+
+.data-badge.live {
+  color: #16A34A;
+  background: rgba(22, 163, 74, 0.1);
+  border-color: transparent;
+}
+
 .ghost-btn {
   font: inherit;
   font-size: 0.78rem;
@@ -752,11 +770,15 @@ body.direct-mode .chart-viewport svg .shape:not([stroke="#c9cee0"]) {
   }
   .topbar-actions {
     width: 100%;
-    justify-content: space-between;
+    justify-content: flex-start;
+    gap: 0.4rem;
+    flex-wrap: wrap;
   }
-  .mode-badge {
-    font-size: 0.64rem;
-    padding: 0.32rem 0.6rem;
+  .mode-badge,
+  .data-badge {
+    font-size: 0.62rem;
+    padding: 0.3rem 0.55rem;
+    white-space: nowrap;
   }
   .ghost-btn {
     font-size: 0.72rem;

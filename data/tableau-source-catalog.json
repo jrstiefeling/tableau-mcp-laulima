@@ -1,0 +1,167 @@
+{
+  "_readme": "Runbook mapping each brief section to its live source, mirroring the Tableau MCP Multi-Dashboard Intelligence Brief skill package (Sub-Canvas A: LUID catalog, Sub-Canvas C: query protocols, Sub-Canvas E: Tableau Next MCP / SDM protocol). This is what the agent follows when asked to 'switch this over to live data'. It does not contain credentials — only LUIDs, field captions, and query shapes, all of which are safe to keep in a public repo.",
+
+  "subject": {
+    "name": "Lenore Lang",
+    "title": "EVP, Sales",
+    "sfId": "0050M00000CEFLDQA5",
+    "scope": "TMT",
+    "persona": "CRO / VP Sales (EVP)"
+  },
+
+  "connections": {
+    "tableauCloudMcp": {
+      "tool": "query-datasource",
+      "notes": "Tableau Cloud MCP. NEVER pass a workbook/view LUID — published-datasource LUIDs only. NEVER use get-view-data (times out). NO \"limit\" key. Date filter mandatory on every ACV/closed-business query.",
+      "filterSchemas": {
+        "set": "{ field: { fieldCaption }, filterType: 'SET', values: [...] }",
+        "dateRange": "{ field: { fieldCaption }, filterType: 'QUANTITATIVE_DATE', quantitativeFilterType: 'RANGE', minDate, maxDate }",
+        "numericRange": "{ field: { fieldCaption }, filterType: 'QUANTITATIVE_NUMERICAL', quantitativeFilterType: 'RANGE', min, max }"
+      }
+    },
+    "tableauNextMcp": {
+      "tool": "analyze_data",
+      "notes": "Completely different server/schema/auth from Cloud MCP. Call as analyze_data(utterance, targetEntityIdOrApiName, targetEntityType: 'sdm'). Natural language only — no field captions, no filter objects.",
+      "semanticDataModels": ["Sls_Forecasting_Metrics_Expanded", "Sls_Specialist_Reporting"]
+    },
+    "salesforceOrg62": {
+      "tool": "SOQL (Org62)",
+      "notes": "Full peer data source, not just enrichment. Deal Spotlight and Risk Register MUST trace to live Org62 SOQL, never SDM aggregates."
+    },
+    "slack": {
+      "tool": "slack search",
+      "notes": "Anchor all searches to the subject (from:/with: the subject's Slack ID), never the running user."
+    }
+  },
+
+  "sections": [
+    {
+      "chapterId": "exec",
+      "title": "Executive Summary",
+      "path": "composite",
+      "queries": [
+        { "via": "tableauCloudMcp", "luid": "c4e2cc15-fe0e-4632-91ba-5fd9506257c7", "dashboard": "Closed Business ACV (RLS)", "fields": ["Amount (USD)"], "aggregate": "SUM", "filters": ["date range = current fiscal quarter"] },
+        { "via": "tableauCloudMcp", "luid": "91538d3e-1c31-4e6e-9dc8-5ed6f0b96200", "dashboard": "Analytics Forecast Center (Commit)", "fields": ["Commit Forecast Amount"], "aggregate": "SUM", "filters": ["SET on Org62 User Name = subject roster"] },
+        { "via": "salesforceOrg62", "purpose": "ENTR Y/Y decline reference" },
+        { "via": "slack", "purpose": "top signals for narrative framing" }
+      ]
+    },
+    {
+      "chapterId": "q1",
+      "title": "Q1 · Cloud + Segment Mix",
+      "path": "tableauCloudMcp",
+      "luid": "c4e2cc15-fe0e-4632-91ba-5fd9506257c7",
+      "dashboard": "Closed Business ACV",
+      "fieldCaptions": {
+        "owner": "OvA Owner Name",
+        "amount": "Amount (USD)",
+        "cloudDimension": "APM L1/L2/L3",
+        "forecastCategory": "Forecast Category",
+        "closeDate": "Close Date"
+      },
+      "queryTemplate": {
+        "datasourceLuid": "c4e2cc15-fe0e-4632-91ba-5fd9506257c7",
+        "fields": [{ "fieldCaption": "APM L1/L2/L3" }, { "fieldCaption": "Amount (USD)", "function": "SUM" }],
+        "filters": ["SET on OvA Owner Name = subject roster", "QUANTITATIVE_DATE range on Close Date = current fiscal quarter"]
+      },
+      "doNotFilterOn": ["Is Closed?", "Is Won?", "Is ACV?"],
+      "fallback": "None needed — directly queryable."
+    },
+    {
+      "chapterId": "q2",
+      "title": "Q2 · Open Pipeline Concentration",
+      "path": "salesforceOrg62",
+      "soqlTemplate": "SELECT Id, Name, Account.Name, Amount, StageName, CloseDate, ForecastCategoryName, Owner.Name, Owner.UserRole.Name FROM Opportunity WHERE IsClosed = false AND CloseDate >= :quarterStart AND CloseDate <= :quarterEnd AND Amount > 500000 AND Owner.UserRole.Name LIKE '%TMT%' ORDER BY Amount DESC LIMIT 15",
+      "fallback": "Salesforce Org62 is primary here (per skill package: Deal Spotlight ALWAYS Org62, never SDM aggregates)."
+    },
+    {
+      "chapterId": "q3",
+      "title": "Q3 · Segment Gaps & Quarter-Close Risk",
+      "path": "composite",
+      "queries": [
+        { "via": "salesforceOrg62", "purpose": "ENTR Y/Y and CMRCL commit depth" },
+        { "via": "slack", "purpose": "Jul 2 Lenore priorities posts for narrative context" }
+      ]
+    },
+    {
+      "chapterId": "q4",
+      "title": "Q4 · Specialist Closed Won + Open Pipe",
+      "path": "tableauCloudMcp",
+      "luid": "5203d99d-87a5-49ba-9884-37a56befd286",
+      "dashboard": "Specialist Pipeline and Forecasting",
+      "fieldCaptions": {
+        "owner": "Specialist User Name",
+        "closedWon": "Closed Won Amount",
+        "openPipe": "Open Pipe Amount"
+      },
+      "queryTemplate": {
+        "datasourceLuid": "5203d99d-87a5-49ba-9884-37a56befd286",
+        "fields": [
+          { "fieldCaption": "Specialist User Name" },
+          { "fieldCaption": "Closed Won Amount", "function": "SUM" },
+          { "fieldCaption": "Open Pipe Amount", "function": "SUM" }
+        ],
+        "filters": ["SET on Specialist User Name = specialist roster"]
+      },
+      "fallback": "None needed — confirmed queryable July 29."
+    },
+    {
+      "chapterId": "slack",
+      "title": "Slack Signals",
+      "path": "slack",
+      "searchPlan": {
+        "primary": "from:<@SUBJECT_SLACK_ID>",
+        "channelDiscovery": "with:<@SUBJECT_SLACK_ID>",
+        "lookbackDays": 30,
+        "capSearches": 12
+      }
+    },
+    {
+      "chapterId": "kpi",
+      "title": "KPI Scorecard",
+      "path": "composite",
+      "queries": [
+        { "via": "tableauCloudMcp", "luid": "c4e2cc15-fe0e-4632-91ba-5fd9506257c7", "purpose": "Closed ACV" },
+        { "via": "tableauCloudMcp", "luid": "91538d3e-1c31-4e6e-9dc8-5ed6f0b96200", "purpose": "Commit + prior-quarter reference" },
+        { "via": "tableauNextMcp", "sdm": "Sls_Forecasting_Metrics_Expanded", "utterance": "What is Lenore Lang's current and prior quarter Commit and Coverage?", "purpose": "Coverage_clc / Commit_clc if TABNEXT_SDM_AVAILABLE" },
+        { "via": "salesforceOrg62", "purpose": "fallback + Anthropic Headless urgency flag" }
+      ]
+    },
+    {
+      "chapterId": "deals",
+      "title": "Deal Spotlight",
+      "path": "salesforceOrg62",
+      "soqlTemplate": "SELECT Id, Name, Account.Name, Amount, StageName, CloseDate, ForecastCategoryName, Owner.Name FROM Opportunity WHERE IsClosed = false AND Owner.UserRole.Name LIKE '%TMT%' ORDER BY Amount DESC LIMIT 5",
+      "mandatoryRule": "Deal Spotlight is ALWAYS Salesforce Org62, NEVER SDM aggregates (skill package Phase 4)."
+    },
+    {
+      "chapterId": "register",
+      "title": "Risk Register",
+      "path": "salesforceOrg62",
+      "soqlTemplate": "SELECT Id, Name, Amount, StageName, ForecastCategoryName, CloseDate FROM Opportunity WHERE IsClosed = false AND StageName NOT IN ('00 - Unqualified','0A - Disqualified') AND (ForecastCategoryName = 'Omitted' OR (CloseDate < :next30Days AND StageIndex < 4))",
+      "mandatoryRule": "Risk Register MUST trace to live Org62 SOQL in the current run — never estimated (skill package Phase 4 / Sub-Canvas D Section 5)."
+    },
+    {
+      "chapterId": "synthesis",
+      "title": "Cross-Dashboard Synthesis",
+      "path": "derived",
+      "notes": "Not a direct query. Composed from 2+ of the sections above per skill package Phase 5 (hard gate): must reveal a pattern invisible from any single source alone, and name a specific leader, rep, account, or segment."
+    },
+    {
+      "chapterId": "next",
+      "title": "Recommended Next Steps",
+      "path": "derived",
+      "notes": "Not a direct query. Named actions grounded in signals from at least 2 of {dashboard data, Salesforce Org62, Slack} per skill package Phase 6."
+    }
+  ],
+
+  "switchOverProcedure": [
+    "1. Confirm the 'user-tableau' (or equivalent) MCP server shows serverStatus: 'ok' via GetMcpTools — reconnect/re-auth in Cursor settings if not.",
+    "2. For each section above, run the listed query via the named MCP tool or Org62 SOQL, following the filter/schema rules in 'connections'.",
+    "3. Map each result into data/brief.json's existing schema per chapter (phases[].headline/body text, and the chartType-specific metrics{} block) — do not change chartType or chapter id.",
+    "4. Set meta.dataMode = 'live', meta.dataModeLabel = 'Live · Tableau MCP', and meta.generatedAt = the query timestamp.",
+    "5. Update each chapter's freshness/source/dashboard/datasource strings to reflect the real query just run.",
+    "6. Run the local Playwright smoke test (see README) to confirm charts and tooltips render the new numbers correctly.",
+    "7. Commit and push data/brief.json — GitHub Pages redeploys automatically within about a minute."
+  ]
+}

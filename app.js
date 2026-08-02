@@ -35,197 +35,185 @@ function tintHex(hex, alphaHex) {
 }
 
 /* --------------------------- Chapter copy + data ------------------------ */
+/* Content and per-chart metrics live in data/brief.json so the brief can be
+   regenerated from live Tableau MCP / Salesforce Org62 / Slack sources
+   without touching this file — see data/tableau-source-catalog.json for the
+   exact query runbook. FALLBACK_BRIEF is an identical embedded copy used if
+   the fetch fails (e.g. opened via file:// or offline), so the prototype
+   never breaks. */
 
-const CHAPTERS = [
-  {
-    id: "exec",
-    accent: "#4C6FFF",
-    kicker: "Executive Summary",
-    title: "Day 1 foundation is strong but concentrated",
-    freshness: "Aug 1, 2026 · 2:25 PM PT",
-    source: "Tableau ACV + Specialist + Org62 + Slack",
-    dashboard: "EVP, Sales Intelligence Brief",
-    datasource: "Combined Tableau RLS + Org62 + Slack signals",
-    phases: [
-      { eyebrow: "Portfolio opening posture", headline: "Day 1 opens at <strong>$7.07M</strong> closed ACV", body: "Lenore starts Q3 with credible Day-1 closed ACV — but the signal is concentrated in a few lines." },
-      { eyebrow: "Concentration risk emerges", headline: "Confidence rides on two signals", body: "A small number of large opportunities dominate decision confidence for the next few weeks." },
-      { eyebrow: "Execution frame", headline: "Quality of progression decides August", body: "Near-term outcome depends on progression quality, not broad pipeline volume." }
-    ],
-    chart: mountBubbles
+const CHART_RENDERERS = {
+  bubbles: mountBubbles,
+  radialRings: mountRadialRings,
+  lollipop: mountLollipop,
+  heatGrid: mountHeatGrid,
+  bump: mountBump,
+  timeline: mountTimeline,
+  trendLine: mountTrendLine,
+  ladder: mountLadder,
+  matrix: mountMatrix,
+  network: mountNetwork,
+  roadmap: mountRoadmap
+};
+
+const FALLBACK_BRIEF = {
+  meta: {
+    subjectName: "Lenore Lang",
+    subjectTitle: "EVP, Sales",
+    fiscalPeriod: "FQ3 FY2027",
+    generatedAt: "2026-08-01T14:25:00-07:00",
+    dataMode: "mock",
+    dataModeLabel: "Mock snapshot",
+    note: "Embedded fallback copy — data/brief.json could not be loaded."
   },
-  {
-    id: "q1",
-    accent: "#00B8A9",
-    kicker: "Q1 · Cloud + Segment Mix",
-    title: "ENTR dominates with ~90% of closed ACV",
-    freshness: "Aug 1, 2026",
-    source: "Tableau Closed Business ACV (RLS)",
-    dashboard: "Closed Business ACV",
-    datasource: "Tableau ACV RLS",
-    phases: [
-      { eyebrow: "Total day-1 value", headline: "<strong>$7.07M</strong> closed across all clouds", body: "Total Day-1 closed ACV is $7.07M heading into the quarter." },
-      { eyebrow: "Segment split", headline: "ENTR carries <strong>90%</strong> of the total", body: "ENTR contributes about $6.35M while CMRCL contributes roughly $719K." },
-      { eyebrow: "Cloud concentration", headline: "Two clouds hold the line", body: "Other/ENTR and Slack/ENTR are the largest lines, with a long, low-value tail underneath." }
-    ],
-    chart: mountRadialRings
-  },
-  {
-    id: "q2",
-    accent: "#FF6B6B",
-    kicker: "Q2 · Open Pipeline Concentration",
-    title: "Large August deals carry quarter-shaping risk",
-    freshness: "Aug 1, 2026",
-    source: "Salesforce Org62",
-    dashboard: "TMT hierarchy opportunity view",
-    datasource: "Org62 opportunities",
-    phases: [
-      { eyebrow: "Top opportunity stack", headline: "Four deals, <strong>$64.5M</strong> combined", body: "Uber Renewal ($21.1M) and Anthropic Headless Early Renewal ($20.0M) lead the open stack." },
-      { eyebrow: "August dependency", headline: "The backstop is thin", body: "August commit resilience concentrates in very few deals with limited cushion if they slip." },
-      { eyebrow: "Stage pressure", headline: "Uber and DoorDash need to move", body: "Both require accelerated stage progression to stay credible in-quarter." }
-    ],
-    chart: mountLollipop
-  },
-  {
-    id: "q3",
-    accent: "#FFB020",
-    kicker: "Q3 · Segment Gaps & Quarter-Close Risk",
-    title: "ENTR recovery and commit depth define risk posture",
-    freshness: "Aug 1, 2026",
-    source: "Org62 + Lenore Jul 2 posts",
-    dashboard: "Segment risk synthesis",
-    datasource: "Org62 + Slack signal context",
-    phases: [
-      { eyebrow: "Primary segment gap", headline: "Data Foundation ENTR is down <strong>48%</strong> Y/Y", body: "ENTR recovery remains the highest structural risk entering Q3." },
-      { eyebrow: "Coverage concentration", headline: "A few named SEs carry Analytics", body: "Analytics open-pipe confidence concentrates in very few named specialists." },
-      { eyebrow: "Commit fragility", headline: "MuleSoft's commit stack runs low-dollar", body: "The CMRCL commit stack is vulnerable to small execution misses." }
-    ],
-    chart: mountHeatGrid
-  },
-  {
-    id: "q4",
-    accent: "#7C5CFC",
-    kicker: "Q4 · Specialist Closed Won + Open Pipe",
-    title: "Named specialist wins are strong, coverage is uneven",
-    freshness: "Aug 1, 2026",
-    source: "Tableau Specialist ACV Insights",
-    dashboard: "Specialist ACV Insights",
-    datasource: "Tableau Specialist RLS",
-    phases: [
-      { eyebrow: "Closed-won leaders", headline: "Burdick and Leonard lead Day-1 CW", body: "Paul Burdick ($2.15M) and Lauren Leonard ($1.87M) are strong named specialist leaders." },
-      { eyebrow: "Open-pipe asymmetry", headline: "Mary Love carries <strong>$3.58M</strong> OP alone", body: "Open pipeline depth is uneven, especially across Analytics specialist coverage." },
-      { eyebrow: "Attribution opacity", headline: "Roll-up rows still hide the map", body: "Roll-up rows dominate pipe and may hide coverage and mapping gaps." }
-    ],
-    chart: mountBump
-  },
-  {
-    id: "slack",
-    accent: "#FF5C93",
-    kicker: "Slack Signals",
-    title: "Strategic priorities are explicit at quarter start",
-    freshness: "Jul 2 + Jul 27 context",
-    source: "Lenore posts + Brian Ford snippet",
-    dashboard: "Slack org channels",
-    datasource: "Slack signals",
-    phases: [
-      { eyebrow: "Data Foundation message", headline: "Monthly discipline, full pipe, ENTR accountability", body: "Priorities emphasize making every month and full Q3 pipe generation." },
-      { eyebrow: "TMT message", headline: "Sustain the Q2 strat momentum", body: "TMT narrative is about run-rate discipline after an exceptional Q2." },
-      { eyebrow: "Shared catalyst", headline: "Dreamforce is the joint lever", body: "Dreamforce is framed as a shared acceleration lever for both portfolios." }
-    ],
-    chart: mountTimeline
-  },
-  {
-    id: "kpi",
-    accent: "#2D9CDB",
-    kicker: "KPI Scorecard",
-    title: "Anchor metrics frame the quarter-close lens",
-    freshness: "Aug 1, 2026",
-    source: "Tableau + prior brief + Org62",
-    dashboard: "KPI scorecard",
-    datasource: "Cross-source KPI table",
-    phases: [
-      { eyebrow: "Current state", headline: "$7.07M closed against <strong>$112.4M</strong> commit", body: "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M." },
-      { eyebrow: "Historical reference", headline: "FQ2 closed at <strong>$198M</strong> commit", body: "That close-day reference should frame expectations for this quarter." },
-      { eyebrow: "Urgency node", headline: "Anthropic Headless is the pressure point", body: "It remains the highest urgency commit node in the scorecard." }
-    ],
-    chart: mountTrendLine
-  },
-  {
-    id: "deals",
-    accent: "#F2554C",
-    kicker: "Deal Spotlight",
-    title: "Top risks cluster around stage and timing readiness",
-    freshness: "Aug 1, 2026",
-    source: "Salesforce Org62",
-    dashboard: "Top risk deals",
-    datasource: "Org62 opportunity set",
-    phases: [
-      { eyebrow: "Anchor deal", headline: "Anthropic Headless: <strong>$20.0M</strong> commit anchor", body: "It must close cleanly to hold the quarter's commit anchor." },
-      { eyebrow: "Stage-date mismatch", headline: "Uber and DoorDash face timing pressure", body: "Stage-to-close timing pressure is building on both deals." },
-      { eyebrow: "Secondary risks", headline: "Green Dot and NVIDIA need proof", body: "Both bets need clear milestone credibility now." }
-    ],
-    chart: mountLadder
-  },
-  {
-    id: "register",
-    accent: "#E8590C",
-    kicker: "Risk Register",
-    title: "Severity is high where concentration meets uncertainty",
-    freshness: "Aug 1, 2026",
-    source: "Org62 + Tableau + Slack + prior runs",
-    dashboard: "Risk register",
-    datasource: "Cross-source risk table",
-    phases: [
-      { eyebrow: "High-severity cluster", headline: "Three items sit in the red zone", body: "Highest severity items are concentration-driven and readiness-driven." },
-      { eyebrow: "Source confirmation", headline: "Org62 and Tableau agree", body: "Both signals align on August concentration and stage-path concerns." },
-      { eyebrow: "Control priority", headline: "Two controls lead the response", body: "Stage/date correction and commit-depth reinforcement are top priority." }
-    ],
-    chart: mountMatrix
-  },
-  {
-    id: "synthesis",
-    accent: "#6D5BD0",
-    kicker: "Cross-Dashboard Synthesis",
-    title: "All sources converge on the same strategic pattern",
-    freshness: "Aug 1, 2026",
-    source: "Tableau + Org62 + Slack",
-    dashboard: "Cross-dashboard synthesis",
-    datasource: "Combined evidence layer",
-    phases: [
-      { eyebrow: "Convergence", headline: "Four sources, one story", body: "Closed ACV, pipeline, specialist, and Slack framing tell the same directional story." },
-      { eyebrow: "Portfolio balance", headline: "TMT momentum must offset ENTR recovery", body: "The two portfolios must balance for a stable quarter-close." },
-      { eyebrow: "Dependency map", headline: "A few paths carry the outcome", body: "Execution depends on advancing a small number of high-impact deal paths." }
-    ],
-    chart: mountNetwork
-  },
-  {
-    id: "next",
-    accent: "#16A34A",
-    kicker: "Recommended Next Steps",
-    title: "Six execution actions for week one",
-    freshness: "Aug 1, 2026",
-    source: "Brief recommendations",
-    dashboard: "Action roadmap",
-    datasource: "Brief action section",
-    phases: [
-      { eyebrow: "Immediate actions", headline: "Close Anthropic. Fix Uber's dates.", body: "Start with the highest-ACV items and resolve stage/date alignment now." },
-      { eyebrow: "Acceleration actions", headline: "Push DoorDash, Anthropic Upside, Green Dot", body: "Progression on these three is next in sequence." },
-      { eyebrow: "Strategic actions", headline: "Pressure-test NVIDIA, build Dreamforce pipe", body: "Catalyst-driven actions close out the roadmap." }
-    ],
-    chart: mountRoadmap
+  chapters: [
+    { id: "exec", accent: "#4C6FFF", kicker: "Executive Summary", title: "Day 1 foundation is strong but concentrated", freshness: "Aug 1, 2026 · 2:25 PM PT", source: "Tableau ACV + Specialist + Org62 + Slack", dashboard: "EVP, Sales Intelligence Brief", datasource: "Combined Tableau RLS + Org62 + Slack signals", chartType: "bubbles",
+      phases: [
+        { headline: "Day 1 opens at <strong>$7.07M</strong> closed ACV", body: "Lenore starts Q3 with credible Day-1 closed ACV — but the signal is concentrated in a few lines." },
+        { headline: "Confidence rides on two signals", body: "A small number of large opportunities dominate decision confidence for the next few weeks." },
+        { headline: "Quality of progression decides August", body: "Near-term outcome depends on progression quality, not broad pipeline volume." }
+      ],
+      metrics: { closedACVLabel: "$7.07M", commitACVLabel: "$112.4M", entrDeclineLabel: "-48% Y/Y",
+        tips: { c1: "Closed ACV base signal · $7.07M Day-1", c2: "Commit concentration · $112.4M Day-1 Commit", c3: "ENTR recovery headwind · -48% Y/Y (Data Foundation)", c4: "Specialist coverage dependency · few named SEs" } }
+    },
+    { id: "q1", accent: "#00B8A9", kicker: "Q1 · Cloud + Segment Mix", title: "ENTR dominates with ~90% of closed ACV", freshness: "Aug 1, 2026", source: "Tableau Closed Business ACV (RLS)", dashboard: "Closed Business ACV", datasource: "Tableau ACV RLS", chartType: "radialRings",
+      phases: [
+        { headline: "<strong>$7.07M</strong> closed across all clouds", body: "Total Day-1 closed ACV is $7.07M heading into the quarter." },
+        { headline: "ENTR carries <strong>90%</strong> of the total", body: "ENTR contributes about $6.35M while CMRCL contributes roughly $719K." },
+        { headline: "Two clouds hold the line", body: "Other/ENTR and Slack/ENTR are the largest lines, with a long, low-value tail underneath." }
+      ],
+      metrics: { totalACV: 7.07, totalACVLabel: "$7.07M", totalTip: "Total Day-1 closed ACV · $7.07M", entrFrac: 0.9, entrLabel: "ENTR · $6.35M (90%)", cmrclLabel: "CMRCL · $719K (10%)",
+        labels: ["$7.07M", "90% / 10%", "Cloud mix"], subs: ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"],
+        subRings: [
+          { frac: 0.51, tone: "accent", tip: "Other/ENTR · $3.25M (51% of ENTR)" },
+          { frac: 0.30, tone: "light", tip: "Slack/ENTR · $1.91M (30% of ENTR)" },
+          { frac: 0.09, tone: "faint", tip: "Marketing/ENTR · $581K (9% of ENTR)" },
+          { frac: 0.10, tone: "grey", tip: "Long-tail day-1 clouds · $609K (10% of ENTR)" }
+        ] }
+    },
+    { id: "q2", accent: "#FF6B6B", kicker: "Q2 · Open Pipeline Concentration", title: "Large August deals carry quarter-shaping risk", freshness: "Aug 1, 2026", source: "Salesforce Org62", dashboard: "TMT hierarchy opportunity view", datasource: "Org62 opportunities", chartType: "lollipop",
+      phases: [
+        { headline: "Four deals, <strong>$64.5M</strong> combined", body: "Uber Renewal ($21.1M) and Anthropic Headless Early Renewal ($20.0M) lead the open stack." },
+        { headline: "The backstop is thin", body: "August commit resilience concentrates in very few deals with limited cushion if they slip." },
+        { headline: "Uber and DoorDash need to move", body: "Both require accelerated stage progression to stay credible in-quarter." }
+      ],
+      metrics: { maxScale: 22, deals: [
+        { name: "Uber Renewal", value: 21.1, tip: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+        { name: "Anthropic Headless", value: 20.0, tip: "Anthropic Headless Early Renewal · $20.0M" },
+        { name: "DoorDash", value: 18.4, tip: "DoorDash Renewals Off Cycle · $18.4M · Best Case" },
+        { name: "Anthropic Upside", value: 5.0, tip: "Anthropic Upside · $5.0M" }
+      ] }
+    },
+    { id: "q3", accent: "#FFB020", kicker: "Q3 · Segment Gaps & Quarter-Close Risk", title: "ENTR recovery and commit depth define risk posture", freshness: "Aug 1, 2026", source: "Org62 + Lenore Jul 2 posts", dashboard: "Segment risk synthesis", datasource: "Org62 + Slack signal context", chartType: "heatGrid",
+      phases: [
+        { headline: "Data Foundation ENTR is down <strong>48%</strong> Y/Y", body: "ENTR recovery remains the highest structural risk entering Q3." },
+        { headline: "A few named SEs carry Analytics", body: "Analytics open-pipe confidence concentrates in very few named specialists." },
+        { headline: "MuleSoft's commit stack runs low-dollar", body: "The CMRCL commit stack is vulnerable to small execution misses." }
+      ],
+      metrics: { tips: ["Data Foundation ENTR recovery risk · -48% Y/Y", "Analytics coverage concentration · few named SEs", "MuleSoft CMRCL commit fragility · low-dollar stack", "Backloaded October exposure", "Commit depth pockets"] }
+    },
+    { id: "q4", accent: "#7C5CFC", kicker: "Q4 · Specialist Closed Won + Open Pipe", title: "Named specialist wins are strong, coverage is uneven", freshness: "Aug 1, 2026", source: "Tableau Specialist ACV Insights", dashboard: "Specialist ACV Insights", datasource: "Tableau Specialist RLS", chartType: "bump",
+      phases: [
+        { headline: "Burdick and Leonard lead Day-1 CW", body: "Paul Burdick ($2.15M) and Lauren Leonard ($1.87M) are strong named specialist leaders." },
+        { headline: "Mary Love carries <strong>$3.58M</strong> OP alone", body: "Open pipeline depth is uneven, especially across Analytics specialist coverage." },
+        { headline: "Roll-up rows still hide the map", body: "Roll-up rows dominate pipe and may hide coverage and mapping gaps." }
+      ],
+      metrics: { maxScale: 3.6, rows: [
+        { name: "Paul Burdick", cw: 2.15, op: 0.6, tipCw: "Paul Burdick CW · $2.15M", tipOp: "Paul Burdick OP · $0.6M" },
+        { name: "Lauren Leonard", cw: 1.87, op: 0.9, tipCw: "Lauren Leonard CW · $1.87M", tipOp: "Lauren Leonard OP · $0.9M" },
+        { name: "Mary Love", cw: 0.4, op: 3.58, tipCw: "Mary Love CW · $0.4M", tipOp: "Mary Love OP · $3.58M" },
+        { name: "Roll-up rows", cw: 0.3, op: 2.1, tipCw: "Roll-up CW (attribution gap)", tipOp: "Roll-up OP (attribution gap)", isRollup: true }
+      ] }
+    },
+    { id: "slack", accent: "#FF5C93", kicker: "Slack Signals", title: "Strategic priorities are explicit at quarter start", freshness: "Jul 2 + Jul 27 context", source: "Lenore posts + Brian Ford snippet", dashboard: "Slack org channels", datasource: "Slack signals", chartType: "timeline",
+      phases: [
+        { headline: "Monthly discipline, full pipe, ENTR accountability", body: "Priorities emphasize making every month and full Q3 pipe generation." },
+        { headline: "Sustain the Q2 strat momentum", body: "TMT narrative is about run-rate discipline after an exceptional Q2." },
+        { headline: "Dreamforce is the joint lever", body: "Dreamforce is framed as a shared acceleration lever for both portfolios." }
+      ],
+      metrics: { nodes: [
+        { label: "Jul 2 · DF priorities", tip: "Jul 2 Data Foundation priorities post" },
+        { label: "Jul 2 · TMT priorities", tip: "Jul 2 TMT priorities post" },
+        { label: "Trend", tip: "Day-1 commit and pipe-gen trend" },
+        { label: "Jul 27 · MNW", tip: "Jul 27 MNW forecast snippet (Brian Ford)" }
+      ] }
+    },
+    { id: "kpi", accent: "#2D9CDB", kicker: "KPI Scorecard", title: "Anchor metrics frame the quarter-close lens", freshness: "Aug 1, 2026", source: "Tableau + prior brief + Org62", dashboard: "KPI scorecard", datasource: "Cross-source KPI table", chartType: "trendLine",
+      phases: [
+        { headline: "$7.07M closed against <strong>$112.4M</strong> commit", body: "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M." },
+        { headline: "FQ2 closed at <strong>$198M</strong> commit", body: "That close-day reference should frame expectations for this quarter." },
+        { headline: "Anthropic Headless is the pressure point", body: "It remains the highest urgency commit node in the scorecard." }
+      ],
+      metrics: { labels: ["$7.07M", "$112.4M", "$198M"], tips: ["Closed ACV · $7.07M", "Day-1 Commit anchor · $112.4M", "FQ2 commit reference · $198M", "Anthropic urgency node"] }
+    },
+    { id: "deals", accent: "#F2554C", kicker: "Deal Spotlight", title: "Top risks cluster around stage and timing readiness", freshness: "Aug 1, 2026", source: "Salesforce Org62", dashboard: "Top risk deals", datasource: "Org62 opportunity set", chartType: "ladder",
+      phases: [
+        { headline: "Anthropic Headless: <strong>$20.0M</strong> commit anchor", body: "It must close cleanly to hold the quarter's commit anchor." },
+        { headline: "Uber and DoorDash face timing pressure", body: "Stage-to-close timing pressure is building on both deals." },
+        { headline: "Green Dot and NVIDIA need proof", body: "Both bets need clear milestone credibility now." }
+      ],
+      metrics: { deals: [
+        { name: "Anthropic Headless", tip: "Anthropic Headless · $20.0M · Commit" },
+        { name: "Uber Renewal", tip: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+        { name: "DoorDash", tip: "DoorDash · $18.4M · Best Case / Aug 31" },
+        { name: "Green Dot", tip: "Green Dot · $1.6M · Stage 03" },
+        { name: "NVIDIA", tip: "NVIDIA · early bet" }
+      ] }
+    },
+    { id: "register", accent: "#E8590C", kicker: "Risk Register", title: "Severity is high where concentration meets uncertainty", freshness: "Aug 1, 2026", source: "Org62 + Tableau + Slack + prior runs", dashboard: "Risk register", datasource: "Cross-source risk table", chartType: "matrix",
+      phases: [
+        { headline: "Three items sit in the red zone", body: "Highest severity items are concentration-driven and readiness-driven." },
+        { headline: "Org62 and Tableau agree", body: "Both signals align on August concentration and stage-path concerns." },
+        { headline: "Two controls lead the response", body: "Stage/date correction and commit-depth reinforcement are top priority." }
+      ],
+      metrics: { risks: [{ tip: "High: ENTR recovery dependency" }, { tip: "High: August commit concentration" }, { tip: "High: Uber stage/date misalignment" }] }
+    },
+    { id: "synthesis", accent: "#6D5BD0", kicker: "Cross-Dashboard Synthesis", title: "All sources converge on the same strategic pattern", freshness: "Aug 1, 2026", source: "Tableau + Org62 + Slack", dashboard: "Cross-dashboard synthesis", datasource: "Combined evidence layer", chartType: "network",
+      phases: [
+        { headline: "Four sources, one story", body: "Closed ACV, pipeline, specialist, and Slack framing tell the same directional story." },
+        { headline: "TMT momentum must offset ENTR recovery", body: "The two portfolios must balance for a stable quarter-close." },
+        { headline: "A few paths carry the outcome", body: "Execution depends on advancing a small number of high-impact deal paths." }
+      ],
+      metrics: { sources: [{ tip: "Tableau Closed ACV" }, { tip: "Salesforce Org62 pipeline" }, { tip: "Tableau Specialist coverage" }, { tip: "Slack strategic framing" }] }
+    },
+    { id: "next", accent: "#16A34A", kicker: "Recommended Next Steps", title: "Six execution actions for week one", freshness: "Aug 1, 2026", source: "Brief recommendations", dashboard: "Action roadmap", datasource: "Brief action section", chartType: "roadmap",
+      phases: [
+        { headline: "Close Anthropic. Fix Uber's dates.", body: "Start with the highest-ACV items and resolve stage/date alignment now." },
+        { headline: "Push DoorDash, Anthropic Upside, Green Dot", body: "Progression on these three is next in sequence." },
+        { headline: "Pressure-test NVIDIA, build Dreamforce pipe", body: "Catalyst-driven actions close out the roadmap." }
+      ],
+      metrics: { steps: [{ tip: "1. Close Anthropic" }, { tip: "2. Clarify Uber stage/date" }, { tip: "3. Advance DoorDash + Anthropic Upside" }, { tip: "4. Move Green Dot to Commit" }, { tip: "5. Pressure-test NVIDIA path" }, { tip: "6. Build Dreamforce pipeline" }] }
+    }
+  ]
+};
+
+async function loadBrief() {
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const url = params.get("data") === "live" ? "./data/live.json" : "./data/brief.json";
+    const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    if (!json || !Array.isArray(json.chapters) || !json.chapters.length) throw new Error("Malformed brief.json");
+    return json;
+  } catch (err) {
+    console.warn("[brief] Falling back to embedded snapshot —", err.message);
+    return FALLBACK_BRIEF;
   }
-];
+}
 
 /* ------------------------------ Chart mounts ----------------------------- */
 /* Each mount(svg, accent) builds the phase-0 shapes and returns
    update(phaseIndex) which mutates attributes only — CSS transitions
    (declared once in styles.css on .shape) do the morphing. */
 
-function mountBubbles(svg, accent) {
+function mountBubbles(svg, accent, metrics = {}) {
   const dim = "#d7dae3";
-  const c1 = tip(svgEl("circle", { class: "shape", cx: 160, cy: 190, r: 70, fill: accent, opacity: 0.8 }), "Closed ACV base signal · $7.07M Day-1");
-  const c2 = tip(svgEl("circle", { class: "shape", cx: 330, cy: 235, r: 62, fill: accent, opacity: 0.65 }), "Commit concentration · $112.4M Day-1 Commit");
-  const c3 = tip(svgEl("circle", { class: "shape", cx: 500, cy: 165, r: 54, fill: dim, opacity: 0.7 }), "ENTR recovery headwind · -48% Y/Y (Data Foundation)");
-  const c4 = tip(svgEl("circle", { class: "shape", cx: 615, cy: 265, r: 40, fill: dim, opacity: 0.6 }), "Specialist coverage dependency · few named SEs");
+  const tips = metrics.tips || {};
+  const c1 = tip(svgEl("circle", { class: "shape", cx: 160, cy: 190, r: 70, fill: accent, opacity: 0.8 }), tips.c1 || "Closed ACV base signal");
+  const c2 = tip(svgEl("circle", { class: "shape", cx: 330, cy: 235, r: 62, fill: accent, opacity: 0.65 }), tips.c2 || "Commit concentration");
+  const c3 = tip(svgEl("circle", { class: "shape", cx: 500, cy: 165, r: 54, fill: dim, opacity: 0.7 }), tips.c3 || "Recovery headwind");
+  const c4 = tip(svgEl("circle", { class: "shape", cx: 615, cy: 265, r: 40, fill: dim, opacity: 0.6 }), tips.c4 || "Coverage dependency");
   const core = svgEl("circle", { class: "shape", cx: 380, cy: 235, r: 40, fill: "none", stroke: accent, "stroke-width": 2, opacity: 0 });
   [c1, c2, c3, c4, core].forEach((n) => svg.appendChild(n));
 
@@ -245,31 +233,38 @@ function mountBubbles(svg, accent) {
   };
 }
 
-function mountRadialRings(svg, accent) {
+function mountRadialRings(svg, accent, metrics = {}) {
   const cx = 380, cy = 235;
   const light = tintHex(accent, "55");
   const faint = tintHex(accent, "2a");
+  const entrFrac = metrics.entrFrac ?? 0.9;
+  const toneMap = { accent, light, faint, grey: "#c9cee0" };
+  const subRingDefs = metrics.subRings && metrics.subRings.length
+    ? metrics.subRings
+    : [
+        { frac: 0.51, tone: "accent", tip: "Other/ENTR" },
+        { frac: 0.30, tone: "light", tip: "Slack/ENTR" },
+        { frac: 0.09, tone: "faint", tip: "Marketing/ENTR" },
+        { frac: 0.10, tone: "grey", tip: "Long-tail day-1 clouds" }
+      ];
 
   const rTotal = 168;
-  const ringTotal = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: accent, "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round" }), "Total Day-1 closed ACV · $7.07M");
+  const ringTotal = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: accent, "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round" }), metrics.totalTip || "Total Day-1 closed ACV");
   const cTotal = circumference(rTotal);
   setAttrs(ringTotal, { "stroke-dasharray": `${cTotal} 0`, "stroke-dashoffset": 0, opacity: 1 });
 
-  const entrLen = cTotal * 0.9;
-  const ringEntr = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: accent, "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0 }), "ENTR · $6.35M (90%)");
-  const ringCmrcl = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: "#c9cee0", "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0 }), "CMRCL · $719K (10%)");
+  const entrLen = cTotal * entrFrac;
+  const ringEntr = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: accent, "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0 }), metrics.entrLabel || "ENTR");
+  const ringCmrcl = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: "#c9cee0", "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0 }), metrics.cmrclLabel || "CMRCL");
   setAttrs(ringEntr, { "stroke-dasharray": `${entrLen} ${cTotal - entrLen}`, "stroke-dashoffset": 0 });
   setAttrs(ringCmrcl, { "stroke-dasharray": `${cTotal - entrLen} ${entrLen}`, "stroke-dashoffset": -entrLen });
 
-  const subRings = [
-    { r: 128, w: 15, frac: 0.51, fill: accent, tipText: "Other/ENTR · $3.25M (51% of ENTR)" },
-    { r: 100, w: 15, frac: 0.30, fill: light, tipText: "Slack/ENTR · $1.91M (30% of ENTR)" },
-    { r: 72, w: 15, frac: 0.09, fill: faint, tipText: "Marketing/ENTR · $581K (9% of ENTR)" },
-    { r: 44, w: 15, frac: 0.10, fill: "#c9cee0", tipText: "Long-tail day-1 clouds · $609K (10% of ENTR)" }
-  ].map((cfg) => {
-    const c = circumference(cfg.r);
+  const subRings = subRingDefs.map((cfg, i) => {
+    const r = [128, 100, 72, 44][i] ?? 44 - (i - 3) * 20;
+    const w = 15;
+    const c = circumference(r);
     const len = c * cfg.frac;
-    const node = tip(svgEl("circle", { class: "shape", cx, cy, r: cfg.r, fill: "none", stroke: cfg.fill, "stroke-width": cfg.w, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0, "stroke-dasharray": `${len} ${c - len}`, "stroke-dashoffset": 0 }), cfg.tipText);
+    const node = tip(svgEl("circle", { class: "shape", cx, cy, r, fill: "none", stroke: toneMap[cfg.tone] || accent, "stroke-width": w, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0, "stroke-dasharray": `${len} ${c - len}`, "stroke-dashoffset": 0 }), cfg.tip);
     svg.appendChild(node);
     return node;
   });
@@ -283,8 +278,8 @@ function mountRadialRings(svg, accent) {
   svg.appendChild(label);
   svg.appendChild(sub);
 
-  const labels = ["$7.07M", "90% / 10%", "Cloud mix"];
-  const subs = ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"];
+  const labels = metrics.labels || [metrics.totalACVLabel || "", "", "Cloud mix"];
+  const subs = metrics.subs || ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"];
 
   return function update(phaseIndex) {
     label.textContent = labels[phaseIndex];
@@ -308,16 +303,19 @@ function mountRadialRings(svg, accent) {
   };
 }
 
-function mountLollipop(svg, accent) {
+function mountLollipop(svg, accent, metrics = {}) {
   const baseline = 380;
   const dim = "#d7dae3";
-  const deals = [
-    { x: 150, value: 21.1, name: "Uber Renewal", tipBase: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
-    { x: 300, value: 20.0, name: "Anthropic Headless", tipBase: "Anthropic Headless Early Renewal · $20.0M" },
-    { x: 450, value: 18.4, name: "DoorDash", tipBase: "DoorDash Renewals Off Cycle · $18.4M · Best Case" },
-    { x: 600, value: 5.0, name: "Anthropic Upside", tipBase: "Anthropic Upside · $5.0M" }
+  const xs = [150, 300, 450, 600];
+  const dealData = metrics.deals && metrics.deals.length ? metrics.deals : [
+    { value: 21.1, tip: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+    { value: 20.0, tip: "Anthropic Headless Early Renewal · $20.0M" },
+    { value: 18.4, tip: "DoorDash Renewals Off Cycle · $18.4M · Best Case" },
+    { value: 5.0, tip: "Anthropic Upside · $5.0M" }
   ];
-  const scale = (v) => 20 + (v / 22) * 260;
+  const deals = dealData.map((d, i) => ({ x: xs[i] ?? 150 + i * 150, value: d.value, name: d.name, tipBase: d.tip }));
+  const maxScale = metrics.maxScale || 22;
+  const scale = (v) => 20 + (v / maxScale) * 260;
 
   const stems = [];
   const dots = [];
@@ -349,19 +347,20 @@ function mountLollipop(svg, accent) {
   };
 }
 
-function mountHeatGrid(svg, accent) {
-  const cells = [
-    { x: 76, y: 90, w: 280, h: 130, tipText: "Data Foundation ENTR recovery risk · -48% Y/Y" },
-    { x: 372, y: 90, w: 280, h: 130, tipText: "Analytics coverage concentration · few named SEs" },
-    { x: 76, y: 236, w: 576, h: 100, tipText: "MuleSoft CMRCL commit fragility · low-dollar stack" },
-    { x: 372, y: 90, w: 280, h: 0, hidden: true }
+function mountHeatGrid(svg, accent, metrics = {}) {
+  const tips = metrics.tips && metrics.tips.length ? metrics.tips : [
+    "Data Foundation ENTR recovery risk",
+    "Analytics coverage concentration",
+    "MuleSoft CMRCL commit fragility",
+    "Backloaded October exposure",
+    "Commit depth pockets"
   ];
   const rects = [
-    tip(svgEl("rect", { class: "shape", x: 76, y: 90, width: 280, height: 130, rx: 14, fill: accent, opacity: 0.35 }), cells[0].tipText),
-    tip(svgEl("rect", { class: "shape", x: 372, y: 90, width: 280, height: 130, rx: 14, fill: accent, opacity: 0.35 }), cells[1].tipText),
-    tip(svgEl("rect", { class: "shape", x: 76, y: 236, width: 576, height: 96, rx: 14, fill: accent, opacity: 0.25 }), cells[2].tipText),
-    tip(svgEl("rect", { class: "shape", x: 76, y: 348, width: 280, height: 46, rx: 12, fill: accent, opacity: 0.2 }), "Backloaded October exposure"),
-    tip(svgEl("rect", { class: "shape", x: 372, y: 348, width: 280, height: 46, rx: 12, fill: accent, opacity: 0.2 }), "Commit depth pockets")
+    tip(svgEl("rect", { class: "shape", x: 76, y: 90, width: 280, height: 130, rx: 14, fill: accent, opacity: 0.35 }), tips[0]),
+    tip(svgEl("rect", { class: "shape", x: 372, y: 90, width: 280, height: 130, rx: 14, fill: accent, opacity: 0.35 }), tips[1]),
+    tip(svgEl("rect", { class: "shape", x: 76, y: 236, width: 576, height: 96, rx: 14, fill: accent, opacity: 0.25 }), tips[2]),
+    tip(svgEl("rect", { class: "shape", x: 76, y: 348, width: 280, height: 46, rx: 12, fill: accent, opacity: 0.2 }), tips[3]),
+    tip(svgEl("rect", { class: "shape", x: 372, y: 348, width: 280, height: 46, rx: 12, fill: accent, opacity: 0.2 }), tips[4])
   ];
   rects.forEach((r) => svg.appendChild(r));
 
@@ -377,17 +376,18 @@ function mountHeatGrid(svg, accent) {
   };
 }
 
-function mountBump(svg, accent) {
+function mountBump(svg, accent, metrics = {}) {
   const baseline = 380;
   const dim = "#d7dae3";
   const cwX = 260, opX = 560;
-  const rows = [
+  const rows = metrics.rows && metrics.rows.length ? metrics.rows : [
     { name: "Paul Burdick", cw: 2.15, op: 0.6, tipCw: "Paul Burdick CW · $2.15M", tipOp: "Paul Burdick OP · $0.6M" },
     { name: "Lauren Leonard", cw: 1.87, op: 0.9, tipCw: "Lauren Leonard CW · $1.87M", tipOp: "Lauren Leonard OP · $0.9M" },
     { name: "Mary Love", cw: 0.4, op: 3.58, tipCw: "Mary Love CW · $0.4M", tipOp: "Mary Love OP · $3.58M" },
-    { name: "Roll-up rows", cw: 0.3, op: 2.1, tipCw: "Roll-up CW (attribution gap)", tipOp: "Roll-up OP (attribution gap)" }
+    { name: "Roll-up rows", cw: 0.3, op: 2.1, tipCw: "Roll-up CW (attribution gap)", tipOp: "Roll-up OP (attribution gap)", isRollup: true }
   ];
-  const yOf = (v) => baseline - 30 - (v / 3.6) * 250;
+  const maxScale = metrics.maxScale || 3.6;
+  const yOf = (v) => baseline - 30 - (v / maxScale) * 250;
 
   const elements = rows.map((row, i) => {
     const cwY = yOf(row.cw);
@@ -397,7 +397,7 @@ function mountBump(svg, accent) {
     const cwDot = tip(svgEl("circle", { class: "shape", cx: cwX + i * 6 - 42, cy: cwY, r: 14, fill: accent, opacity: 0.9 }), row.tipCw);
     const opDot = tip(svgEl("circle", { class: "shape", cx: opX + i * 6 - 42, cy: opY, r: 10, fill: accent, opacity: 0.45 }), row.tipOp);
     [cwStem, opStem, cwDot, opDot].forEach((n) => svg.appendChild(n));
-    return { cwStem, opStem, cwDot, opDot, cwY, opY, dashed: row.name === "Roll-up rows" };
+    return { cwStem, opStem, cwDot, opDot, cwY, opY, dashed: Boolean(row.isRollup) };
   });
 
   const colLabelCw = svgEl("text", { x: cwX - 42, y: baseline + 34, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#565b6b", "font-family": "Inter, sans-serif" });
@@ -430,15 +430,17 @@ function mountBump(svg, accent) {
   };
 }
 
-function mountTimeline(svg, accent) {
+function mountTimeline(svg, accent, metrics = {}) {
   const y = 235;
   const dim = "#d7dae3";
-  const nodes = [
-    { x: 150, label: "Jul 2 · DF priorities", tipText: "Jul 2 Data Foundation priorities post" },
-    { x: 330, label: "Jul 2 · TMT priorities", tipText: "Jul 2 TMT priorities post" },
-    { x: 480, label: "Trend", tipText: "Day-1 commit and pipe-gen trend" },
-    { x: 630, label: "Jul 27 · MNW", tipText: "Jul 27 MNW forecast snippet (Brian Ford)" }
+  const xs = [150, 330, 480, 630];
+  const nodeData = metrics.nodes && metrics.nodes.length ? metrics.nodes : [
+    { label: "Jul 2 · DF priorities", tip: "Jul 2 Data Foundation priorities post" },
+    { label: "Jul 2 · TMT priorities", tip: "Jul 2 TMT priorities post" },
+    { label: "Trend", tip: "Day-1 commit and pipe-gen trend" },
+    { label: "Jul 27 · MNW", tip: "Jul 27 MNW forecast snippet (Brian Ford)" }
   ];
+  const nodes = nodeData.map((n, i) => ({ x: xs[i] ?? 150 + i * 150, label: n.label, tipText: n.tip }));
   const line = svgEl("line", { class: "shape-static", x1: 90, y1: y, x2: 700, y2: y, stroke: "#e6e3dc", "stroke-width": 3 });
   svg.appendChild(line);
 
@@ -470,7 +472,7 @@ function mountTimeline(svg, accent) {
   };
 }
 
-function mountTrendLine(svg, accent) {
+function mountTrendLine(svg, accent, metrics = {}) {
   const path = svgEl("path", {
     class: "shape-static",
     d: "M70,270 C170,270 170,120 270,120 C340,120 350,290 450,290 C530,290 550,190 640,190 C700,190 710,250 700,250",
@@ -481,11 +483,13 @@ function mountTrendLine(svg, accent) {
   });
   svg.appendChild(path);
 
+  const defaultTips = ["Closed ACV", "Day-1 Commit anchor", "FQ2 commit reference", "Anthropic urgency node"];
+  const tips = metrics.tips && metrics.tips.length ? metrics.tips : defaultTips;
   const points = [
-    { cx: 270, cy: 120, tipText: "Closed ACV · $7.07M" },
-    { cx: 450, cy: 290, tipText: "Day-1 Commit anchor · $112.4M" },
-    { cx: 640, cy: 190, tipText: "FQ2 commit reference · $198M" },
-    { cx: 640, cy: 190, tipText: "Anthropic urgency node" }
+    { cx: 270, cy: 120, tipText: tips[0] },
+    { cx: 450, cy: 290, tipText: tips[1] },
+    { cx: 640, cy: 190, tipText: tips[2] },
+    { cx: 640, cy: 190, tipText: tips[3] }
   ];
   const dots = points.map((p) =>
     tip(svgEl("circle", { class: "shape", cx: p.cx, cy: p.cy, r: 9, fill: accent, opacity: 0.45 }), p.tipText)
@@ -494,7 +498,7 @@ function mountTrendLine(svg, accent) {
 
   const label = svgEl("text", { x: 380, y: 60, "text-anchor": "middle", "font-size": 30, "font-weight": 700, fill: "#12141c", "font-family": "Fraunces, serif" });
   svg.appendChild(label);
-  const labels = ["$7.07M", "$112.4M", "$198M"];
+  const labels = metrics.labels && metrics.labels.length ? metrics.labels : ["$7.07M", "$112.4M", "$198M"];
 
   return function update(phaseIndex) {
     label.textContent = labels[phaseIndex];
@@ -505,14 +509,16 @@ function mountTrendLine(svg, accent) {
   };
 }
 
-function mountLadder(svg, accent) {
-  const points = [
-    { x: 120, y: 260, tipText: "Anthropic Headless · $20.0M · Commit" },
-    { x: 290, y: 140, tipText: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
-    { x: 450, y: 210, tipText: "DoorDash · $18.4M · Best Case / Aug 31" },
-    { x: 570, y: 300, tipText: "Green Dot · $1.6M · Stage 03" },
-    { x: 680, y: 330, tipText: "NVIDIA · early bet" }
+function mountLadder(svg, accent, metrics = {}) {
+  const coords = [[120, 260], [290, 140], [450, 210], [570, 300], [680, 330]];
+  const dealData = metrics.deals && metrics.deals.length ? metrics.deals : [
+    { tip: "Anthropic Headless · $20.0M · Commit" },
+    { tip: "Uber Renewal · $21.1M · Stage 01 / Aug 31" },
+    { tip: "DoorDash · $18.4M · Best Case / Aug 31" },
+    { tip: "Green Dot · $1.6M · Stage 03" },
+    { tip: "NVIDIA · early bet" }
   ];
+  const points = dealData.map((d, i) => ({ x: coords[i]?.[0] ?? 120 + i * 120, y: coords[i]?.[1] ?? 260, tipText: d.tip }));
   const d = `M${points.map((p) => `${p.x},${p.y}`).join(" L")}`;
   const path = svgEl("path", { class: "shape-static", d, fill: "none", stroke: "#c9cee0", "stroke-width": 3 });
   svg.appendChild(path);
@@ -535,7 +541,7 @@ function mountLadder(svg, accent) {
   };
 }
 
-function mountMatrix(svg, accent) {
+function mountMatrix(svg, accent, metrics = {}) {
   const x0 = 110, y0 = 70, w = 560, h = 300;
   const grid = svgEl("rect", { class: "shape-static", x: x0, y: y0, width: w, height: h, rx: 16, fill: "#faf9f6", stroke: "#e6e3dc" });
   svg.appendChild(grid);
@@ -550,11 +556,17 @@ function mountMatrix(svg, accent) {
   xLabel.textContent = "Likelihood →";
   svg.appendChild(xLabel);
 
-  const items = [
-    { tipText: "High: ENTR recovery dependency", pos: [[560, 130], [560, 130], [530, 110]] },
-    { tipText: "High: August commit concentration", pos: [[500, 160], [500, 160], [470, 140]] },
-    { tipText: "High: Uber stage/date misalignment", pos: [[440, 200], [460, 190], [330, 260]] }
+  const positions = [
+    [[560, 130], [560, 130], [530, 110]],
+    [[500, 160], [500, 160], [470, 140]],
+    [[440, 200], [460, 190], [330, 260]]
   ];
+  const riskData = metrics.risks && metrics.risks.length ? metrics.risks : [
+    { tip: "High: ENTR recovery dependency" },
+    { tip: "High: August commit concentration" },
+    { tip: "High: Uber stage/date misalignment" }
+  ];
+  const items = riskData.map((r, i) => ({ tipText: r.tip, pos: positions[i] ?? positions[positions.length - 1] }));
   const dots = items.map((item) => tip(svgEl("circle", { class: "shape", cx: item.pos[0][0], cy: item.pos[0][1], r: 20, fill: accent, opacity: 0.75 }), item.tipText));
   const halos = items.map(() => svgEl("circle", { class: "shape", cx: 0, cy: 0, r: 0, fill: "none", stroke: accent, "stroke-width": 2, opacity: 0 }));
   halos.forEach((n, i) => {
@@ -574,14 +586,16 @@ function mountMatrix(svg, accent) {
   };
 }
 
-function mountNetwork(svg, accent) {
+function mountNetwork(svg, accent, metrics = {}) {
   const hub = { x: 380, y: 235 };
-  const sats = [
-    { x: 190, y: 120, tipText: "Tableau Closed ACV" },
-    { x: 570, y: 120, tipText: "Salesforce Org62 pipeline" },
-    { x: 200, y: 340, tipText: "Tableau Specialist coverage" },
-    { x: 570, y: 340, tipText: "Slack strategic framing" }
+  const coords = [[190, 120], [570, 120], [200, 340], [570, 340]];
+  const sourceData = metrics.sources && metrics.sources.length ? metrics.sources : [
+    { tip: "Tableau Closed ACV" },
+    { tip: "Salesforce Org62 pipeline" },
+    { tip: "Tableau Specialist coverage" },
+    { tip: "Slack strategic framing" }
   ];
+  const sats = sourceData.map((s, i) => ({ x: coords[i]?.[0] ?? 190, y: coords[i]?.[1] ?? 120, tipText: s.tip }));
   const spokes = sats.map((s) => svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: s.x, y2: s.y, stroke: accent, "stroke-width": 2, opacity: 0.25 }));
   spokes.forEach((n) => svg.appendChild(n));
   const satDots = sats.map((s) => tip(svgEl("circle", { class: "shape", cx: s.x, cy: s.y, r: 42, fill: accent, opacity: 0.55 }), s.tipText));
@@ -603,17 +617,19 @@ function mountNetwork(svg, accent) {
   };
 }
 
-function mountRoadmap(svg, accent) {
+function mountRoadmap(svg, accent, metrics = {}) {
   const y = 235;
   const dim = "#d7dae3";
-  const steps = [
-    { x: 110, tipText: "1. Close Anthropic" },
-    { x: 220, tipText: "2. Clarify Uber stage/date" },
-    { x: 330, tipText: "3. Advance DoorDash + Anthropic Upside" },
-    { x: 440, tipText: "4. Move Green Dot to Commit" },
-    { x: 550, tipText: "5. Pressure-test NVIDIA path" },
-    { x: 660, tipText: "6. Build Dreamforce pipeline" }
+  const xs = [110, 220, 330, 440, 550, 660];
+  const stepData = metrics.steps && metrics.steps.length ? metrics.steps : [
+    { tip: "1. Close Anthropic" },
+    { tip: "2. Clarify Uber stage/date" },
+    { tip: "3. Advance DoorDash + Anthropic Upside" },
+    { tip: "4. Move Green Dot to Commit" },
+    { tip: "5. Pressure-test NVIDIA path" },
+    { tip: "6. Build Dreamforce pipeline" }
   ];
+  const steps = stepData.map((s, i) => ({ x: xs[i] ?? 110 + i * 110, tipText: s.tip }));
   const track = svgEl("rect", { class: "shape-static", x: 90, y: y - 3, width: 610, height: 6, rx: 3, fill: "#e6e3dc" });
   svg.appendChild(track);
   const fill = svgEl("rect", { class: "shape", x: 90, y: y - 3, width: 0, height: 6, rx: 3, fill: accent, opacity: 0.9 });
@@ -649,6 +665,7 @@ const dotsRoot = document.getElementById("progress-dots");
 const tooltip = document.getElementById("chart-tooltip");
 const modeBadge = document.getElementById("mode-badge");
 const toggleBtn = document.getElementById("toggle-mode-btn");
+const dataBadge = document.getElementById("data-badge");
 
 const infoPanel = document.createElement("div");
 infoPanel.className = "info-panel";
@@ -656,12 +673,12 @@ document.body.appendChild(infoPanel);
 
 const ENTRANCE_VARIANTS = ["pan-left", "pan-right", "rise"];
 
-function buildChapters() {
+function buildChapters(chapters) {
   storyRoot.innerHTML = "";
   dotsRoot.innerHTML = "";
   state.chapters = [];
 
-  CHAPTERS.forEach((chapter, index) => {
+  chapters.forEach((chapter, index) => {
     const section = document.createElement("section");
     section.className = `chapter ${ENTRANCE_VARIANTS[index % ENTRANCE_VARIANTS.length]}`;
     section.id = `chapter-${chapter.id}`;
@@ -733,7 +750,8 @@ function buildChapters() {
     section.appendChild(stage);
     storyRoot.appendChild(section);
 
-    const update = chapter.chart(svg, chapter.accent);
+    const renderChart = CHART_RENDERERS[chapter.chartType];
+    const update = renderChart(svg, chapter.accent, chapter.metrics || {});
     update(0);
     Array.from(svg.querySelectorAll(".shape, .shape-static")).forEach((el, i) => {
       el.style.transitionDelay = `${Math.min(i * 45, 480)}ms`;
@@ -882,7 +900,21 @@ function setMode(mode) {
 
 toggleBtn.addEventListener("click", () => setMode(state.mode === "trusted" ? "direct" : "trusted"));
 
+/* ---------------------------------- Data indicator ------------------------ */
+
+function renderDataBadge(meta) {
+  if (!dataBadge) return;
+  const isLive = meta.dataMode === "live";
+  dataBadge.textContent = meta.dataModeLabel || (isLive ? "Live · Tableau MCP" : "Mock snapshot");
+  dataBadge.classList.toggle("live", isLive);
+  dataBadge.title = meta.generatedAt ? `Generated ${new Date(meta.generatedAt).toLocaleString()}${meta.note ? `\n${meta.note}` : ""}` : meta.note || "";
+}
+
 /* ---------------------------------- Boot ---------------------------------- */
 
-buildChapters();
-observeChapters();
+loadBrief().then((brief) => {
+  state.meta = brief.meta || {};
+  renderDataBadge(state.meta);
+  buildChapters(brief.chapters);
+  observeChapters();
+});
