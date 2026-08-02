@@ -11,11 +11,35 @@
   --accent: #4c6fff;
   --shadow-sm: 0 1px 2px rgba(18, 20, 28, 0.06);
   --shadow-lg: 0 24px 60px -20px rgba(18, 20, 28, 0.28);
+  --tooltip-bg: var(--ink);
+  --tooltip-ink: #ffffff;
+  --tooltip-border: none;
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
   --ease-alt-1: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-alt-2: cubic-bezier(0.22, 0.61, 0.36, 1);
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --theme-transition: background-color 0.55s var(--ease), color 0.55s var(--ease), border-color 0.55s var(--ease), box-shadow 0.55s var(--ease);
+}
+
+/* Dark theme — tied 1:1 to the existing "See it without Tableau's Knowledge
+   Layer" toggle (body.direct-mode). Deliberately reusing that single class
+   as the theme trigger rather than adding a second one: direct-only mode
+   and dark mode are always the same state in this prototype, so one class
+   keeps the mode/theme mapping unambiguous. Every color below is chosen to
+   read as a deliberate, premium dark surface (not just an inverted light
+   theme) while keeping the same restrained, editorial palette. */
+body.direct-mode {
+  --ink: #eef0f6;
+  --ink-soft: #a7aec2;
+  --paper: #121319;
+  --paper-raised: #1b1d27;
+  --line: rgba(255, 255, 255, 0.12);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --tooltip-bg: #2a2d3a;
+  --tooltip-ink: #ffffff;
+  --tooltip-border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 html {
@@ -28,6 +52,7 @@ body {
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
+  transition: var(--theme-transition);
 }
 
 /* ---------------- Topbar ---------------- */
@@ -40,9 +65,10 @@ body {
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1.75rem;
-  background: rgba(251, 250, 247, 0.82);
+  background: color-mix(in srgb, var(--paper) 82%, transparent);
   backdrop-filter: blur(14px) saturate(1.1);
   border-bottom: 1px solid var(--line);
+  transition: var(--theme-transition);
 }
 
 .topbar-id {
@@ -92,8 +118,11 @@ body {
 }
 
 .mode-badge.direct {
-  color: #b5432b;
-  background: rgba(181, 67, 43, 0.1);
+  /* Only ever shown while dark mode is active, so this is tuned directly
+     for legibility against the dark topbar rather than needing a separate
+     light/dark variant. */
+  color: #ff8a68;
+  background: rgba(255, 138, 104, 0.14);
 }
 
 .data-badge {
@@ -106,6 +135,7 @@ body {
   padding: 0.32rem 0.65rem;
   border-radius: 100px;
   cursor: default;
+  transition: var(--theme-transition);
 }
 
 .data-badge.live {
@@ -124,7 +154,7 @@ body {
   border-radius: 100px;
   padding: 0.5rem 1rem;
   cursor: pointer;
-  transition: border-color 0.25s, transform 0.15s, box-shadow 0.25s;
+  transition: border-color 0.25s, transform 0.15s, box-shadow 0.25s, background-color 0.55s var(--ease), color 0.55s var(--ease);
 }
 
 .ghost-btn:hover {
@@ -172,8 +202,8 @@ body {
   right: 20px;
   top: 50%;
   transform: translateY(-50%) translateX(6px);
-  background: var(--ink);
-  color: #fff;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
   font-size: 0.72rem;
   font-weight: 600;
   padding: 0.35rem 0.65rem;
@@ -231,6 +261,7 @@ body {
   font-size: 1.08rem;
   line-height: 1.6;
   margin: 0;
+  transition: color 0.55s var(--ease);
 }
 
 .hero-cue {
@@ -333,42 +364,7 @@ body {
   text-transform: uppercase;
   color: var(--ink-soft);
   font-weight: 700;
-}
-
-/* Chapter-level trust badge — the "trust signal on every row" element.
-   Green is reserved for trusted mode; direct mode recolors per the tier
-   assigned to that chapter in data/brief.json's directMode block. */
-.trust-badge {
-  font-size: 0.64rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  padding: 0.22rem 0.6rem;
-  border-radius: 100px;
-  white-space: nowrap;
-  cursor: help;
-  background: rgba(22, 163, 74, 0.12);
-  color: #16a34a;
-  transition: background 0.35s ease, color 0.35s ease;
-}
-
-.trust-badge.tier-yellow {
-  background: rgba(201, 138, 31, 0.15);
-  color: #8a6318;
-}
-
-.trust-badge.tier-red {
-  background: rgba(181, 67, 43, 0.12);
-  color: #b5432b;
-}
-
-.trust-badge.tier-grey {
-  background: rgba(154, 166, 178, 0.2);
-  color: #576273;
-}
-
-.trust-badge.tier-mixed {
-  background: linear-gradient(90deg, rgba(201, 138, 31, 0.16), rgba(181, 67, 43, 0.14));
-  color: #8a4a1f;
+  transition: color 0.55s var(--ease);
 }
 
 .chapter-title {
@@ -415,6 +411,7 @@ body {
   font-size: 0.92rem;
   color: var(--ink-soft);
   min-height: 1.3em;
+  transition: color 0.55s var(--ease);
 }
 
 .chart-caption:empty {
@@ -512,8 +509,13 @@ body {
   transition: opacity 0.5s ease, stroke 0.5s ease;
 }
 
-/* Info trigger on each chart */
-
+/* Info trigger on each chart — also carries the chapter's live-governed
+   trust signal (see updateTrustIndicator in app.js), consolidated here
+   instead of a separate badge pill so the viewer gets both the trust tier
+   (glanceable via this button's ring color + corner dot) and the
+   detail-on-demand (via its existing hover/tap info panel) from one
+   compact control. Tier color comes from data-tier, set per chapter;
+   defaults to a neutral ink-soft ring before JS assigns one. */
 .info-trigger {
   position: absolute;
   top: 0.4rem;
@@ -522,9 +524,9 @@ body {
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  border: 1px solid var(--line);
+  border: 1.5px solid color-mix(in srgb, var(--tier-color, var(--ink-soft)) 55%, var(--line));
   background: var(--paper-raised);
-  color: var(--ink-soft);
+  color: var(--tier-color, var(--ink-soft));
   font-family: var(--font-display);
   font-size: 0.78rem;
   font-style: italic;
@@ -532,7 +534,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: help;
-  transition: border-color 0.2s, color 0.2s, transform 0.2s;
+  transition: border-color 0.3s ease, color 0.3s ease, background-color 0.55s var(--ease), transform 0.2s;
 }
 
 .info-trigger:hover,
@@ -541,6 +543,38 @@ body {
   color: var(--chapter-accent, var(--accent));
   transform: scale(1.08);
 }
+
+/* Corner trust dot — a second, always-visible read of the same tier signal
+   so it survives even at sizes/contexts where the ring color alone might
+   be too subtle to notice (e.g. 360px). "Mixed" tier renders as a split
+   swatch of the two blended tiers rather than a single flat color. */
+.info-trigger::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--tier-color, var(--ink-soft));
+  border: 1.5px solid var(--paper-raised);
+  transition: background-color 0.35s ease, border-color 0.55s var(--ease);
+}
+
+.info-trigger[data-tier="mixed"]::before {
+  background: linear-gradient(135deg, #e5ac4d 50%, #ff7a5c 50%);
+}
+
+/* Tier → color mapping, set via data-tier (see updateTrustIndicator in
+   app.js). Green is trusted-only so it's tuned for the light theme; the
+   other three only ever render while dark mode is active (direct-only
+   mode and dark mode are the same state here) so they match the
+   DIRECT_TIER_COLORS already used on the charts themselves. */
+.info-trigger[data-tier="green"] { --tier-color: #16a34a; }
+.info-trigger[data-tier="yellow"],
+.info-trigger[data-tier="mixed"] { --tier-color: #e5ac4d; }
+.info-trigger[data-tier="red"] { --tier-color: #ff7a5c; }
+.info-trigger[data-tier="grey"] { --tier-color: #b7c0d1; }
 
 /* Invisible tap-target extension — enlarges the hit area to a comfortable
    ~44px touch target without changing the button's visible 26px size. */
@@ -636,7 +670,8 @@ body {
   background: var(--paper-raised);
   border: 1px solid var(--line);
   min-width: 108px;
-  transition: border-color 0.3s ease, background 0.3s ease;
+  max-width: 210px;
+  transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
 .chip[data-tip] {
@@ -692,34 +727,51 @@ body {
   font-size: 0.8rem;
   line-height: 1.25;
   transition: color 0.3s ease;
+  overflow-wrap: break-word;
+}
+
+/* Secondary chip line — the deal name / second figure that used to be
+   crammed into chip-value as "$25.0M · DoorDash + Green Dot". Smaller and
+   muted so the headline value still reads first, but on its own line so
+   the combination never has to fight for space on one row. */
+.chip-detail {
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.66rem;
+  line-height: 1.3;
+  transition: color 0.55s var(--ease);
+  overflow-wrap: break-word;
 }
 
 /* Direct-mode chip trust tiers — only ever applied to chips whose value
-   has been overridden by a chapter's directMode block, so untouched chips
-   stay visually neutral (correctly signaling "this one didn't change"). */
+   has been overridden by a chapter's directMode block, which only happens
+   while dark mode is active — so these colors are tuned directly for
+   legibility against the dark surface rather than needing a separate
+   light/dark variant. Untouched chips stay visually neutral (correctly
+   signaling "this one didn't change"). */
 .chip.tier-yellow {
-  border-color: rgba(201, 138, 31, 0.5);
-  background: rgba(201, 138, 31, 0.06);
+  border-color: rgba(229, 172, 77, 0.55);
+  background: rgba(229, 172, 77, 0.1);
 }
 .chip.tier-yellow .chip-value {
-  color: #8a6318;
+  color: #e5ac4d;
 }
 
 .chip.tier-red {
-  border-color: rgba(181, 67, 43, 0.5);
-  background: rgba(181, 67, 43, 0.05);
+  border-color: rgba(255, 122, 92, 0.5);
+  background: rgba(255, 122, 92, 0.1);
 }
 .chip.tier-red .chip-value {
-  color: #b5432b;
+  color: #ff8a68;
 }
 
 .chip.tier-grey {
   border-style: dashed;
-  border-color: rgba(154, 166, 178, 0.7);
-  background: rgba(154, 166, 178, 0.08);
+  border-color: rgba(183, 192, 209, 0.6);
+  background: rgba(183, 192, 209, 0.1);
 }
 .chip.tier-grey .chip-value {
-  color: #576273;
+  color: #b7c0d1;
 }
 
 /* Side detail panel — quick take + accumulating full-paragraph detail */
@@ -749,6 +801,7 @@ body {
   border-radius: 10px;
   border-left: 4px solid var(--chapter-accent, var(--accent));
   background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 9%, var(--paper-raised));
+  transition: var(--theme-transition);
 }
 
 .standfirst-eyebrow {
@@ -777,6 +830,7 @@ body {
   font-size: 1.16rem;
   line-height: 1.45;
   color: var(--ink);
+  transition: color 0.55s var(--ease);
 }
 
 .detail-brief {
@@ -787,6 +841,7 @@ body {
   margin: 0 0 1.15rem;
   padding-bottom: 1.15rem;
   border-bottom: 1px solid var(--line);
+  transition: border-color 0.55s var(--ease), color 0.55s var(--ease);
 }
 
 .detail-paragraph {
@@ -794,6 +849,7 @@ body {
   font-size: 0.96rem;
   color: var(--ink-soft);
   line-height: 1.75;
+  transition: color 0.55s var(--ease);
 }
 
 .detail-paragraph .seg {
@@ -835,11 +891,16 @@ body.direct-mode .direct-breakdown {
   margin-top: 1rem;
 }
 
+/* This card only ever renders while dark mode is active (see
+   body.direct-mode .direct-breakdown above), so — like the tier colors
+   above — it's tuned directly for the dark surface rather than needing a
+   separate light/dark variant. */
 .direct-breakdown-card {
   border-radius: 12px;
-  border: 1px solid rgba(181, 67, 43, 0.25);
-  background: rgba(181, 67, 43, 0.045);
+  border: 1px solid rgba(255, 122, 92, 0.3);
+  background: rgba(255, 122, 92, 0.07);
   padding: 0.8rem 0.95rem 0.9rem;
+  transition: var(--theme-transition);
 }
 
 .db-heading {
@@ -848,12 +909,12 @@ body.direct-mode .direct-breakdown {
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #b5432b;
+  color: #ff8a68;
 }
 
 .db-row {
   padding: 0.4rem 0;
-  border-top: 1px solid rgba(181, 67, 43, 0.14);
+  border-top: 1px solid rgba(255, 122, 92, 0.18);
 }
 
 .db-row:first-of-type {
@@ -868,8 +929,8 @@ body.direct-mode .direct-breakdown {
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #8a4a1f;
-  background: rgba(181, 67, 43, 0.12);
+  color: #ffb28f;
+  background: rgba(255, 122, 92, 0.16);
   padding: 0.14rem 0.45rem;
   border-radius: 100px;
   margin-bottom: 0.28rem;
@@ -901,6 +962,7 @@ body.direct-mode .direct-breakdown {
   border-radius: 3px;
   background: var(--line);
   overflow: hidden;
+  transition: background-color 0.55s var(--ease);
 }
 
 .phase-fill {
@@ -918,8 +980,9 @@ body.direct-mode .direct-breakdown {
   position: fixed;
   z-index: 60;
   pointer-events: none;
-  background: var(--ink);
-  color: #fff;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
+  border: var(--tooltip-border);
   font-size: 0.78rem;
   font-weight: 500;
   line-height: 1.35;
@@ -928,7 +991,7 @@ body.direct-mode .direct-breakdown {
   max-width: 240px;
   opacity: 0;
   transform: translate(-50%, calc(-100% - 10px));
-  transition: opacity 0.15s ease;
+  transition: opacity 0.15s ease, background-color 0.55s var(--ease);
   white-space: pre-line;
 }
 
@@ -939,8 +1002,9 @@ body.direct-mode .direct-breakdown {
 .info-panel {
   position: fixed;
   z-index: 61;
-  background: var(--ink);
-  color: #fff;
+  background: var(--tooltip-bg);
+  color: var(--tooltip-ink);
+  border: var(--tooltip-border);
   font-size: 0.78rem;
   line-height: 1.5;
   padding: 0.65rem 0.85rem;
@@ -949,7 +1013,7 @@ body.direct-mode .direct-breakdown {
   opacity: 0;
   transform: translateY(-6px);
   pointer-events: none;
-  transition: opacity 0.18s ease, transform 0.18s ease;
+  transition: opacity 0.18s ease, transform 0.18s ease, background-color 0.55s var(--ease);
   white-space: pre-line;
 }
 
@@ -996,6 +1060,7 @@ body.direct-mode .direct-breakdown {
   border: 1px solid var(--line);
   border-radius: 16px;
   padding: 1.5rem;
+  transition: var(--theme-transition);
 }
 
 .closing-mark {
@@ -1022,6 +1087,7 @@ body.direct-mode .direct-breakdown {
   color: var(--ink-soft);
   font-size: 0.92rem;
   line-height: 1.55;
+  transition: color 0.55s var(--ease);
 }
 
 .inline-info {
@@ -1032,6 +1098,7 @@ body.direct-mode .direct-breakdown {
   height: 16px;
   border-radius: 50%;
   border: 1px solid var(--ink-soft);
+  transition: border-color 0.55s var(--ease);
   font-size: 0.62rem;
   font-style: italic;
   font-family: var(--font-display);
@@ -1041,8 +1108,8 @@ body.direct-mode .direct-breakdown {
 /* ---------------- Direct-only compare mode ---------------- */
 
 body.direct-mode .topbar-dot {
-  background: #b5432b;
-  box-shadow: 0 0 0 4px rgba(181, 67, 43, 0.15);
+  background: #ff8a68;
+  box-shadow: 0 0 0 4px rgba(255, 138, 104, 0.18);
 }
 
 /* Chart shapes are content-reactive in direct mode (recolored/hollowed per
@@ -1050,6 +1117,53 @@ body.direct-mode .topbar-dot {
    for uniformly-tiered chapters — see app.js resolveRenderAccent /
    applyDirectTier). No blanket filter here on purpose: it would mute the
    tier colors that are themselves the signal. */
+
+/* ---- Dark-mode SVG legibility pass ----
+   Chart shapes/text set their fill/stroke as literal SVG presentation
+   attributes in app.js (baked in at render time, independent of theme —
+   see SIGNAL_POSITIVE/SIGNAL_RISK and the ink/paper literals used across
+   the mount* functions). Presentation attributes have zero CSS specificity,
+   so a plain attribute selector here reliably repaints only the specific
+   colors that would otherwise be illegible (near-black ink, near-white
+   grid lines/backgrounds) or too dull (the signal tones) against the dark
+   chart backdrop — without touching the chart-generation code, and without
+   affecting any color that already reads fine on dark (chapter accents,
+   the lighter greys, DIRECT_TIER_COLORS, which only ever render while this
+   same dark theme is active and so are defined dark-safe already). Scoped
+   to svg so it can never affect non-chart UI. */
+body.direct-mode svg [fill="#12141c"] { fill: #eef0f6; }
+body.direct-mode svg [fill="#565b6b"] { fill: #aab0c2; }
+body.direct-mode svg [stroke="#565b6b"] { stroke: #aab0c2; }
+body.direct-mode svg [fill="#6b7180"] { fill: #b7bccb; }
+
+/* Near-white grid/baseline/backdrop colors — inverted to subtle light
+   marks on the dark surface instead of the (now blinding) near-white they
+   were tuned for on paper. */
+body.direct-mode svg [fill="#faf9f6"] { fill: #1b1d27; }
+body.direct-mode svg [stroke="#e6e3dc"] { stroke: rgba(255, 255, 255, 0.18); }
+body.direct-mode svg [stroke="#efece4"] { stroke: rgba(255, 255, 255, 0.09); }
+body.direct-mode svg [stroke="#f0eee7"] { stroke: rgba(255, 255, 255, 0.09); }
+body.direct-mode svg [stroke="#c9cee0"] { stroke: rgba(255, 255, 255, 0.3); }
+
+/* Primary-label chip (mountPrimaryLabel) — the one always-on data label per
+   chart. Its background/border/leader are painted with literal
+   white/near-black rgba so they read as a light paper chip regardless of
+   theme; dark mode gets its own chip surface instead. */
+body.direct-mode svg [fill="rgba(255,255,255,0.95)"] { fill: rgba(30, 33, 43, 0.96); }
+body.direct-mode svg [fill="rgba(238,240,243,0.95)"] { fill: rgba(46, 49, 61, 0.96); }
+body.direct-mode svg [stroke="rgba(18,20,28,0.12)"] { stroke: rgba(255, 255, 255, 0.22); }
+body.direct-mode svg [stroke="rgba(18,20,28,0.4)"] { stroke: rgba(255, 255, 255, 0.5); }
+
+/* Sentiment tones (SIGNAL_POSITIVE/SIGNAL_RISK) are genuinely mode-spanning
+   — they render in trusted (light) mode too wherever a metric carries real
+   good/bad valence — so unlike the tier colors above they need an explicit
+   dark-mode-only brightened variant to stay legible and vivid rather than
+   muddy against the dark backdrop. */
+body.direct-mode svg [fill="#1F8A70"] { fill: #35c79a; }
+body.direct-mode svg [stroke="#1F8A70"] { stroke: #35c79a; }
+body.direct-mode svg [fill="#C1440E"] { fill: #ff7a52; }
+body.direct-mode svg [stroke="#C1440E"] { stroke: #ff7a52; }
+body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
 
 @media (max-width: 760px) {
   .closing-grid {
@@ -1126,12 +1240,6 @@ body.direct-mode .topbar-dot {
     font-size: 0.62rem;
     padding: 0.3rem 0.55rem;
     white-space: nowrap;
-  }
-  .trust-badge {
-    font-size: 0.58rem;
-    padding: 0.18rem 0.5rem;
-    white-space: normal;
-    text-align: center;
   }
   .ghost-btn {
     font-size: 0.72rem;

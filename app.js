@@ -66,7 +66,11 @@ function tintHex(hex, alphaHex) {
    distinct (recolored, or hollowed-out with a dashed stroke) regardless of
    which chart type renders them. */
 
-const DIRECT_TIER_COLORS = { yellow: "#c98a1f", red: "#b5432b", grey: "#9aa6b2" };
+/* Tuned directly for legibility against the dark theme: a directTier only
+   ever gets applied while direct-only mode is active, and direct-only mode
+   and dark mode are the same state in this prototype (see body.direct-mode
+   in styles.css) — so there's no separate light-mode value to preserve. */
+const DIRECT_TIER_COLORS = { yellow: "#e5ac4d", red: "#ff7a5c", grey: "#b7c0d1" };
 
 /* --------------------------- Sentiment/signal color system --------------- */
 /* Orthogonal to DIRECT_TIER_COLORS above: those encode *data trust*
@@ -664,22 +668,26 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Aug 31 commit anchor",
-            "value": "Anthropic Headless · $20.0M",
+            "value": "$20.0M",
+            "detail": "Anthropic Headless",
             "marker": 1
           },
           {
             "label": "2nd commit deal",
-            "value": "Uber CSG · $9.4M · Sep 25",
+            "value": "$9.4M",
+            "detail": "Uber CSG · Sep 25",
             "marker": 2
           },
           {
             "label": "Aug Best Case / Pipeline",
-            "value": "$45.2M across 3 deals",
+            "value": "$45.2M",
+            "detail": "across 3 deals",
             "offChart": true
           },
           {
             "label": "Backloaded into October",
-            "value": "Thomson Reuters, Apple, WarnerMedia",
+            "value": "3 deals",
+            "detail": "Thomson Reuters, Apple, WarnerMedia",
             "offChart": true
           }
         ]
@@ -774,12 +782,14 @@ const FALLBACK_BRIEF = {
           },
           {
             "label": "Analytics coverage",
-            "value": "Lawrence $1.1K open pipe",
+            "value": "$1.1K",
+            "detail": "Lawrence · open pipe",
             "marker": 2
           },
           {
             "label": "MuleSoft CMRCL",
-            "value": "$700K largest commit",
+            "value": "$700K",
+            "detail": "largest commit",
             "marker": 3
           }
         ]
@@ -990,37 +1000,44 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Sales (roll-up)",
-            "value": "$13.9M CW / $769.7M OP",
+            "value": "$13.9M CW",
+            "detail": "$769.7M OP",
             "offChart": true
           },
           {
             "label": "Other (roll-up)",
-            "value": "$15.6M CW / $308.3M OP",
+            "value": "$15.6M CW",
+            "detail": "$308.3M OP",
             "offChart": true
           },
           {
             "label": "Service (roll-up)",
-            "value": "$6.2M CW / $239.3M OP",
+            "value": "$6.2M CW",
+            "detail": "$239.3M OP",
             "offChart": true
           },
           {
             "label": "Integration (roll-up)",
-            "value": "$4.4M CW / $423.2M OP",
+            "value": "$4.4M CW",
+            "detail": "$423.2M OP",
             "offChart": true
           },
           {
             "label": "Core Success Plans (roll-up)",
-            "value": "$3.1M CW / $119.6M OP",
+            "value": "$3.1M CW",
+            "detail": "$119.6M OP",
             "offChart": true
           },
           {
             "label": "Salesforce Platform (roll-up)",
-            "value": "$1.4M CW / $46.6M OP",
+            "value": "$1.4M CW",
+            "detail": "$46.6M OP",
             "offChart": true
           },
           {
             "label": "Informatica (roll-up)",
-            "value": "$1.4M CW / $311.3M OP",
+            "value": "$1.4M CW",
+            "detail": "$311.3M OP",
             "offChart": true
           }
         ],
@@ -1214,12 +1231,14 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Top performer",
-            "value": "Julie Nemirovsky +145% Y/Y",
+            "value": "+145% Y/Y",
+            "detail": "Julie Nemirovsky",
             "marker": 1
           },
           {
             "label": "TMT Strat",
-            "value": "$97.7M · 974% of plan",
+            "value": "$97.7M",
+            "detail": "974% of plan",
             "marker": 2
           },
           {
@@ -1392,32 +1411,38 @@ const FALLBACK_BRIEF = {
           },
           {
             "label": "Top specialist CW",
-            "value": "Burdick · $2.15M",
+            "value": "$2.15M",
+            "detail": "Burdick",
             "offChart": true
           },
           {
             "label": "Analytics OP leader",
-            "value": "Love · $3.58M",
+            "value": "$3.58M",
+            "detail": "Love",
             "offChart": true
           },
           {
             "label": "Largest pipeline deal",
-            "value": "Uber Renewal · $21.1M",
+            "value": "$21.1M",
+            "detail": "Uber Renewal",
             "offChart": true
           },
           {
             "label": "Largest commit deal",
-            "value": "Anthropic Headless · $20.0M",
+            "value": "$20.0M",
+            "detail": "Anthropic Headless",
             "offChart": true
           },
           {
             "label": "2nd commit deal",
-            "value": "Uber CSG · $9.4M",
+            "value": "$9.4M",
+            "detail": "Uber CSG",
             "offChart": true
           },
           {
             "label": "Largest MuleSoft commit",
-            "value": "MS-ABB · $700K",
+            "value": "$700K",
+            "detail": "MS-ABB",
             "offChart": true
           },
           {
@@ -1963,17 +1988,20 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Steps 1–2 at stake",
-            "value": "$41.1M · Anthropic + Uber",
+            "value": "$41.1M",
+            "detail": "Anthropic + Uber",
             "marker": "1–2"
           },
           {
             "label": "Steps 3–4 at stake",
-            "value": "$25.0M · DoorDash + Green Dot",
+            "value": "$25.0M",
+            "detail": "DoorDash + Green Dot",
             "marker": "3–4"
           },
           {
             "label": "Steps 5–6 at stake",
-            "value": "$7.5M · NVIDIA Strat bets",
+            "value": "$7.5M",
+            "detail": "NVIDIA Strat bets",
             "marker": "5–6"
           }
         ]
@@ -2783,7 +2811,7 @@ function mountTimeline(svg, accent, metrics = {}) {
   // forcing a hover to identify a node at all) — brightening to full
   // opacity only for the active node(s).
   const labels = nodes.map((n) => {
-    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: n.wiped ? "#b5432b" : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0.4 });
+    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: n.wiped ? DIRECT_TIER_COLORS.red : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0.4 });
     t.textContent = n.label;
     svg.appendChild(t);
     return t;
@@ -2796,7 +2824,7 @@ function mountTimeline(svg, accent, metrics = {}) {
      than only on hover/tap. */
   let wipedBanner = null;
   if (metrics.allWiped) {
-    wipedBanner = svgEl("text", { x: 380, y: 56, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#b5432b", "font-family": "Inter, sans-serif" });
+    wipedBanner = svgEl("text", { x: 380, y: 56, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: DIRECT_TIER_COLORS.red, "font-family": "Inter, sans-serif" });
     wipedBanner.textContent = metrics.wipedBannerText || "No Salesforce equivalent for any of these signals";
     svg.appendChild(wipedBanner);
   }
@@ -2821,7 +2849,7 @@ function mountTimeline(svg, accent, metrics = {}) {
       const isActive = activeSet.includes(i);
       const node = nodes[i];
       if (node.wiped) {
-        setAttrs(d.dot, { r: isActive ? 19 : 11, fill: "none", stroke: "#b5432b", "stroke-width": 2, "stroke-dasharray": "4 3", opacity: isActive ? 0.6 : 0.32 });
+        setAttrs(d.dot, { r: isActive ? 19 : 11, fill: "none", stroke: DIRECT_TIER_COLORS.red, "stroke-width": 2, "stroke-dasharray": "4 3", opacity: isActive ? 0.6 : 0.32 });
         setAttrs(d.tick, { height: 0, opacity: 0 });
       } else {
         // Signal encoding: an active node's dot picks up its own
@@ -3429,6 +3457,18 @@ function renderChips(chips, note) {
     value.textContent = c.value;
     chip.appendChild(label);
     chip.appendChild(value);
+    // Optional secondary line — for chips whose real content is two
+    // distinct facts (a dollar figure plus the deal/name it belongs to,
+    // or two combined numbers) rather than one, so that combination
+    // renders as a clearly separated sub-line instead of one crammed
+    // "$25.0M · DoorDash + Green Dot"-style string with no room to wrap
+    // cleanly at narrow widths.
+    if (c.detail) {
+      const detail = document.createElement("span");
+      detail.className = "chip-detail";
+      detail.textContent = c.detail;
+      chip.appendChild(detail);
+    }
     list.appendChild(chip);
   });
   row.appendChild(list);
@@ -3481,22 +3521,25 @@ function renderDirectBreakdown(breakdown) {
   return card;
 }
 
-/* Chapter-level trust badge — the "trust signal on every row" ask.
-   Trusted mode always reads 🟢 (governed regardless of underlying source,
-   since even Org62 direct reads made through the trusted Tableau MCP path
-   are hierarchy-scoped and lineage-tracked). Direct mode shows the tier a
-   chapter's directMode data was assigned, grounded in the research doc. */
-function updateTrustBadge(entry) {
+/* Chapter-level trust signal — the "trust signal on every row" ask.
+   Trusted mode always reads green (governed regardless of underlying
+   source, since even Org62 direct reads made through the trusted Tableau
+   MCP path are hierarchy-scoped and lineage-tracked). Direct mode shows
+   the tier a chapter's directMode data was assigned, grounded in the
+   research doc. Consolidated onto the chart's info-trigger icon (a
+   data-tier attribute drives its ring/corner-dot color in CSS) rather than
+   a separate badge pill — the full text is still available in full via
+   that same icon's existing hover/tap info panel (see bindInfoTrigger),
+   so no signal is lost, it's just not permanently occupying its own row. */
+function updateTrustIndicator(entry) {
   const dm = entry.chapter.directMode;
+  const trigger = entry.infoTrigger;
   if (state.mode !== "direct" || !dm) {
-    entry.badgeEl.textContent = "🟢 Live · governed · sourced";
-    entry.badgeEl.className = "trust-badge tier-green";
-    entry.badgeEl.title = "Read via the trusted Tableau MCP brief — every number here traces to a governed Tableau semantic definition or a hierarchy-scoped Org62 query.";
+    trigger.dataset.tier = "green";
+    trigger.setAttribute("aria-label", "Data quality info — live, governed, sourced");
   } else {
-    const tierClass = dm.tier === "mixed" ? "tier-mixed" : `tier-${dm.tier}`;
-    entry.badgeEl.textContent = dm.badgeDirect || "🟡 Ungoverned";
-    entry.badgeEl.className = `trust-badge ${tierClass}`;
-    entry.badgeEl.title = dm.badgeTip || dm.note || "";
+    trigger.dataset.tier = dm.tier || "yellow";
+    trigger.setAttribute("aria-label", `Data quality info — ${dm.badgeDirect || "ungoverned in direct-only mode"}`);
   }
 }
 
@@ -3530,11 +3573,13 @@ function buildChapters(chapters) {
     const kickerEl = document.createElement("span");
     kickerEl.className = "chapter-kicker";
     kickerEl.textContent = chapter.kicker;
-    const badgeEl = document.createElement("span");
-    badgeEl.className = "trust-badge";
     kickerRow.appendChild(indexEl);
     kickerRow.appendChild(kickerEl);
-    kickerRow.appendChild(badgeEl);
+    // The chapter's live/governed trust signal is no longer its own kicker
+    // pill — it's consolidated onto the chart's info-trigger icon instead
+    // (see updateTrustIndicator + bindInfoTrigger below), so it stops
+    // eating a second line of chrome while staying glanceable via the
+    // icon's ring/corner-dot color and fully explained in its tooltip.
 
     const title = document.createElement("h2");
     title.className = "chapter-title";
@@ -3601,7 +3646,7 @@ function buildChapters(chapters) {
       section,
       stage,
       backdrop,
-      badgeEl,
+      infoTrigger,
       svg,
       chartCol,
       captionEl: caption,
@@ -3690,7 +3735,7 @@ function renderChapterMode(entry) {
     entry.breakdownEl.appendChild(renderDirectBreakdown(dm.breakdown));
   }
 
-  updateTrustBadge(entry);
+  updateTrustIndicator(entry);
 }
 
 /* Timing is staggered per chapter (deterministic, seeded by index) so all
@@ -3783,10 +3828,15 @@ function bindInfoTrigger(trigger, chapter) {
   const text = `Freshness: ${chapter.freshness}\nSource: ${chapter.source}\nDashboard: ${chapter.dashboard}\nDatasource: ${chapter.datasource}`;
   const show = () => {
     const dm = chapter.directMode;
-    const directNote = dm
-      ? `\n\n${dm.badgeDirect || "Direct-only mode"}\n${dm.note || "Semantic normalization skipped — compare only."}`
-      : "\n\nDirect-only mode: semantic normalization skipped — compare only.";
-    infoPanel.textContent = state.mode === "direct" ? `${text}${directNote}` : text;
+    // Full trust-tier read for the info panel — this is where the old
+    // standalone badge's text lives now that the badge itself has been
+    // folded into this icon's ring/corner-dot color (see
+    // updateTrustIndicator). Trusted mode gets an explicit green line for
+    // the same at-a-glance parity direct mode already had via badgeDirect.
+    const trustLine = state.mode === "direct"
+      ? `\n\n${dm ? dm.badgeDirect || "🟡 Ungoverned" : "🟡 Ungoverned"}\n${dm ? dm.note || "Semantic normalization skipped — compare only." : "Semantic normalization skipped — compare only."}`
+      : "\n\n🟢 Live · governed · sourced — traces to a governed Tableau semantic definition or a hierarchy-scoped Org62 query.";
+    infoPanel.textContent = `${text}${trustLine}`;
     const rect = trigger.getBoundingClientRect();
     infoPanel.style.left = `${Math.min(rect.left - 240, window.innerWidth - 280)}px`;
     infoPanel.style.top = `${rect.bottom + 8}px`;

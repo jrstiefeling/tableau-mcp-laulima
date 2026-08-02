@@ -29,10 +29,16 @@ as you reach each section — modeled on [Flourish](https://flourish.studio)'s s
 - A minimal **progress dot rail** on the right edge tracks which of the 11 sections is active;
   click any dot to jump there.
 - Every chart has a small **`i` info trigger** (hover or tap) that surfaces freshness, source,
-  dashboard, and datasource — the trust metadata lives in a tooltip, never on the main canvas.
+  dashboard, and datasource, plus the chapter's live/governed trust tier — the trigger's ring and
+  corner dot recolor to that tier (green = trusted, yellow/red/grey/mixed = the specific gap in
+  direct-only mode) so the signal is glanceable without a separate badge taking up its own row; the
+  full explanation is still one hover/tap away, never permanently on the main canvas.
 - The **"See it without Tableau's Knowledge Layer"** toggle in the top bar re-labels the whole brief
-  as an ungoverned, direct-only pass: charts desaturate, the accent shifts to a warning red, and
-  captions flag the unverified path — a fast way to show what's lost without Tableau's semantic layer.
+  as an ungoverned, direct-only pass **and switches the entire page to a dark theme** (a smooth CSS
+  transition, not an instant flip): charts recolor per research-grounded trust tier, sentiment tones
+  brighten for legibility on the dark surface, and a per-chapter breakdown card spells out exactly
+  what's missing, what it costs, and which thesis theme it traces back to — a fast way to show what's
+  lost without Tableau's semantic layer, and see it, not just read about it.
 
 11 distinct chart types are used (bubble cluster, radial progress rings, lollipop/dot-stem, heat
 grid, bump/slope dots, timeline, animated trend line, stage ladder, severity matrix, network hub,
