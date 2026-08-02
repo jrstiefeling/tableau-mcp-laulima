@@ -185,6 +185,7 @@ const FALLBACK_BRIEF = {
       "accent": "#4C6FFF",
       "kicker": "Executive Summary",
       "title": "Day 1 foundation is strong but concentrated",
+      "standfirst": "Day 1 opens at $7.07M in closed ACV — a credible foundation, but concentrated in just a few lines.",
       "freshness": "Aug 1, 2026 · 2:25 PM PT",
       "source": "Tableau ACV + Specialist + Org62 + Slack",
       "dashboard": "EVP, Sales Intelligence Brief",
@@ -208,6 +209,7 @@ const FALLBACK_BRIEF = {
         "closedACVLabel": "$7.07M",
         "commitACVLabel": "$112.4M",
         "entrDeclineLabel": "-48% Y/Y",
+        "namedTopLabel": "$2.15M",
         "tips": {
           "c1": "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M",
           "c2": "Day-1 Commit · $112.4M vs. FQ2 close-day Commit $198.0M reference anchor",
@@ -295,6 +297,7 @@ const FALLBACK_BRIEF = {
       "accent": "#00B8A9",
       "kicker": "Q1 · Cloud + Segment Mix",
       "title": "ENTR dominates with ~90% of closed ACV",
+      "standfirst": "Fifteen cloud and segment lines add up to $7.07M closed — and ENTR alone carries about 90% of it.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau Closed Business ACV (RLS)",
       "dashboard": "Closed Business ACV",
@@ -324,12 +327,12 @@ const FALLBACK_BRIEF = {
         "labels": [
           "$7.07M",
           "90% / 10%",
-          "Cloud mix"
+          "51% of ENTR"
         ],
         "subs": [
           "Total closed ACV",
           "ENTR vs CMRCL",
-          "within ENTR"
+          "Other/ENTR — largest line"
         ],
         "subRings": [
           {
@@ -431,6 +434,7 @@ const FALLBACK_BRIEF = {
       "accent": "#FF6B6B",
       "kicker": "Q2 · Open Pipeline Concentration",
       "title": "Large August deals carry quarter-shaping risk",
+      "standfirst": "Fifteen open deals total $142.1M, led by Uber's $21.1M and Anthropic Headless's $20.0M Commit-category renewal.",
       "freshness": "Aug 1, 2026",
       "source": "Salesforce Org62",
       "dashboard": "TMT hierarchy opportunity view",
@@ -647,6 +651,7 @@ const FALLBACK_BRIEF = {
       "accent": "#FFB020",
       "kicker": "Q3 · Segment Gaps & Quarter-Close Risk",
       "title": "ENTR recovery and commit depth define risk posture",
+      "standfirst": "Data Foundation's ENTR line has fallen 48% year-over-year, and its nearest-term recovery bet is just $1.6M.",
       "freshness": "Aug 1, 2026",
       "source": "Org62 + Lenore Jul 2 posts",
       "dashboard": "Segment risk synthesis",
@@ -673,6 +678,20 @@ const FALLBACK_BRIEF = {
           "MuleSoft CMRCL commit stack: MS-ABB Early Renewal $700K, MS-BCI Miami $175K, MS-WTA Tour $116K, MS-Nestle Organic $50K — mostly sub-$200K deals at Stages 02–04.",
           "Q3 open pipe is backloaded into October: Thomson Reuters $13.4M, Apple SMB $9.8M, WarnerMedia $8.1M — all Best Case.",
           "Analytics pipe gen is a bright spot even with thin named-SE coverage: FQ2 $340M, +15% QoQ."
+        ],
+        "rectLabels": [
+          "-48% Y/Y",
+          "$1.1K open pipe",
+          "$700K largest commit",
+          "",
+          ""
+        ],
+        "rectCaptions": [
+          "Data Foundation ENTR",
+          "Elizabeth Lawrence coverage",
+          "MuleSoft commit stack",
+          "",
+          ""
         ],
         "chips": [
           {
@@ -730,6 +749,7 @@ const FALLBACK_BRIEF = {
       "accent": "#7C5CFC",
       "kicker": "Q4 · Specialist Closed Won + Open Pipe",
       "title": "Named specialist wins are strong, coverage is uneven",
+      "standfirst": "Three named specialists — Burdick, Leonard, and Walcott — lead closed-won, but coverage across the rest is uneven.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau Specialist ACV Insights",
       "dashboard": "Specialist ACV Insights",
@@ -759,7 +779,11 @@ const FALLBACK_BRIEF = {
             "op": 1.067198,
             "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745",
             "tipOp": "Paul Burdick (AI and Data) · Open Pipe $1,067,198",
-            "tier": "hero"
+            "tier": "hero",
+            "labelValue": "$2.15M",
+            "labelCaption": "Top named specialist",
+            "labelPhase": 0,
+            "labelSeries": "cw"
           },
           {
             "name": "Lauren Leonard",
@@ -795,7 +819,11 @@ const FALLBACK_BRIEF = {
             "op": 0.001104,
             "tipCw": "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596",
             "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3",
-            "tier": "gap"
+            "tier": "gap",
+            "labelValue": "$1.1K",
+            "labelCaption": "Coverage gap — open pipe",
+            "labelPhase": 2,
+            "labelSeries": "op"
           },
           {
             "name": "Derek Freitag",
@@ -849,7 +877,11 @@ const FALLBACK_BRIEF = {
             "op": 3.58,
             "tipCw": "Mary Love (Analytics) · Closed Won $248K",
             "tipOp": "Mary Love (Analytics) · Open Pipe $3.58M — the strongest Analytics pipe holder in the named-SE set",
-            "tier": "bet"
+            "tier": "bet",
+            "labelValue": "$3.58M",
+            "labelCaption": "Analytics Q3 bet — open pipe",
+            "labelPhase": 1,
+            "labelSeries": "op"
           },
           {
             "name": "Rick Hibbert",
@@ -1026,6 +1058,7 @@ const FALLBACK_BRIEF = {
       "accent": "#FF5C93",
       "kicker": "Slack Signals",
       "title": "Strategic priorities are explicit at quarter start",
+      "standfirst": "Lenore's own Slack posts show June finishing 10% below commit, with two reps posting standout year-over-year gains.",
       "freshness": "Jul 2 + Jul 27 context",
       "source": "Lenore posts + Brian Ford snippet",
       "dashboard": "Slack org channels",
@@ -1049,19 +1082,27 @@ const FALLBACK_BRIEF = {
         "nodes": [
           {
             "label": "Jul 2 · DF priorities",
-            "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%."
+            "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%.",
+            "heroValue": "+145% Y/Y",
+            "heroCaption": "Julie Nemirovsky — top performer"
           },
           {
             "label": "Jul 2 · TMT priorities",
-            "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce."
+            "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce.",
+            "heroValue": "$97.7M · 974%",
+            "heroCaption": "TMT Strat vs. plan"
           },
           {
             "label": "Trend",
-            "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%)."
+            "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%).",
+            "heroValue": "$198M → $112.4M",
+            "heroCaption": "Commit trend"
           },
           {
             "label": "Jul 27 · MNW",
-            "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers."
+            "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers.",
+            "heroValue": "$2.06M",
+            "heroCaption": "MNW Q3 commit"
           }
         ],
         "chips": [
@@ -1109,21 +1150,25 @@ const FALLBACK_BRIEF = {
             "0": {
               "label": "∅ no CRM record",
               "wiped": true,
+              "heroValue": "∅ Not available",
               "tip": "🔴 Zero Salesforce equivalent. Salesforce does not store Slack message content — the -48% Y/Y ENTR headwind and named top-performer callouts (Julie Nemirovsky +145% Y/Y) exist nowhere in Org62."
             },
             "1": {
               "label": "∅ no CRM record",
               "wiped": true,
+              "heroValue": "∅ Not available",
               "tip": "🔴 Zero Salesforce equivalent. The $97.7M Strat quarter at 974% of plan and the Zayo/Databricks deal callouts are Slack-only; Org62 has no comparable field."
             },
             "2": {
               "label": "∅ no CRM record",
               "wiped": true,
+              "heroValue": "∅ Not available",
               "tip": "🔴 Zero Salesforce equivalent. The cross-quarter Commit trend ($198M → $112.4M) and pipe-gen swings by cloud are Tableau/Slack-sourced; Org62 has no rolled-up trend with this definition."
             },
             "3": {
               "label": "∅ no CRM record",
               "wiped": true,
+              "heroValue": "∅ Not available",
               "tip": "🔴 Zero Salesforce equivalent. Agentforce going live Aug 4, Rubrik's $5.67M pull-risk, and MNW's $2.06M sub-org Commit are Slack-only signals with no CRM record."
             }
           },
@@ -1157,6 +1202,7 @@ const FALLBACK_BRIEF = {
       "accent": "#2D9CDB",
       "kicker": "KPI Scorecard",
       "title": "Anchor metrics frame the quarter-close lens",
+      "standfirst": "This scorecard anchors the quarter on $7.07M closed against a $112.4M Day-1 Commit target.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau + prior brief + Org62",
       "dashboard": "KPI scorecard",
@@ -1181,6 +1227,11 @@ const FALLBACK_BRIEF = {
           "$7.07M",
           "$112.4M",
           "$198M"
+        ],
+        "labelCaptions": [
+          "Day-1 Closed ACV",
+          "Day-1 Commit anchor",
+          "FQ2 close-day reference"
         ],
         "tips": [
           "Closed ACV · $7.07M",
@@ -1320,6 +1371,7 @@ const FALLBACK_BRIEF = {
       "accent": "#F2554C",
       "kicker": "Deal Spotlight",
       "title": "Top risks cluster around stage and timing readiness",
+      "standfirst": "Five deals carry the most quarter-close risk, led by Anthropic Headless's $20.0M Commit-category renewal.",
       "freshness": "Aug 1, 2026",
       "source": "Salesforce Org62",
       "dashboard": "Top risk deals",
@@ -1343,22 +1395,27 @@ const FALLBACK_BRIEF = {
         "deals": [
           {
             "name": "Anthropic Headless",
+            "value": "$20.0M",
             "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation."
           },
           {
             "name": "Uber Renewal",
+            "value": "$21.1M",
             "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment."
           },
           {
             "name": "DoorDash",
+            "value": "$18.4M",
             "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss."
           },
           {
             "name": "Green Dot",
+            "value": "$1.6M",
             "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days."
           },
           {
             "name": "NVIDIA",
+            "value": "$5.5M",
             "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible."
           }
         ]
@@ -1399,6 +1456,7 @@ const FALLBACK_BRIEF = {
       "accent": "#E8590C",
       "kicker": "Risk Register",
       "title": "Severity is high where concentration meets uncertainty",
+      "standfirst": "Three high-severity risks — ENTR recovery, commit concentration, and a stage/date mismatch — top this week's register.",
       "freshness": "Aug 1, 2026",
       "source": "Org62 + Tableau + Slack + prior runs",
       "dashboard": "Risk register",
@@ -1444,7 +1502,9 @@ const FALLBACK_BRIEF = {
               1,
               1,
               1
-            ]
+            ],
+            "labelValue": "$20M + $9.4M",
+            "labelCaption": "Aug commit concentration — top risk"
           },
           {
             "tip": "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62)",
@@ -1578,6 +1638,7 @@ const FALLBACK_BRIEF = {
       "accent": "#6D5BD0",
       "kicker": "Cross-Dashboard Synthesis",
       "title": "All sources converge on the same strategic pattern",
+      "standfirst": "Tableau, Salesforce, specialist, and Slack data all converge on the same read: Slack/ENTR is this quarter's standout.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau + Org62 + Slack",
       "dashboard": "Cross-dashboard synthesis",
@@ -1614,6 +1675,7 @@ const FALLBACK_BRIEF = {
         ],
         "flag": {
           "label": "Coverage gap",
+          "value": "$423.2M OP",
           "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating."
         }
       },
@@ -1663,6 +1725,7 @@ const FALLBACK_BRIEF = {
       "accent": "#16A34A",
       "kicker": "Recommended Next Steps",
       "title": "Six execution actions for week one",
+      "standfirst": "Six ordered actions turn this week's risks into closed business, starting with Anthropic's close and Uber's date fix.",
       "freshness": "Aug 1, 2026",
       "source": "Brief recommendations",
       "dashboard": "Action roadmap",
@@ -1766,6 +1829,122 @@ async function loadBrief() {
    update(phaseIndex) which mutates attributes only — CSS transitions
    (declared once in styles.css on .shape) do the morphing. */
 
+/* --------------------------- Auto-visible insight label ------------------ */
+/* Every chart carries exactly one permanent, always-visible primary data
+   label — the single most load-bearing number for the chapter's *current*
+   phase, baked directly into the SVG rather than gated behind the
+   hover/tap tooltip system. Built once per chart mount as a small <g>
+   (so it never leaves stale/duplicated nodes behind — renderChapterMode()
+   always clears and remounts the whole <svg> on phase/mode changes), then
+   repositioned/relabeled in place via .render(cfg) from inside each
+   mount's own update(phaseIndex), right alongside the existing per-shape
+   attribute updates.
+   cfg: { x, y, value, caption, tier, compact }
+     x, y      — anchor point (SVG user units) closest to the shape this
+                 label is annotating for the current phase.
+     value     — the bold headline number/text (required; omit cfg to hide).
+     caption   — optional small context line under the value; auto-hidden
+                 on narrow viewports so the one primary number always wins.
+     tier      — optional "yellow" | "red" | "grey" direct-mode trust tier;
+                 recolors the chip to match the same legend used elsewhere
+                 (applyDirectTier) without ever silently keeping a
+                 trusted-only color once a chapter's data has been
+                 re-rendered for direct-only mode.
+     compact   — slightly smaller type for charts with tight canvases. */
+function mountPrimaryLabel(svg) {
+  const group = svgEl("g", { class: "primary-label", "pointer-events": "none" });
+  const bg = svgEl("rect", { class: "primary-label-bg" });
+  const valueText = svgEl("text", {
+    class: "primary-label-value",
+    "text-anchor": "middle",
+    "font-family": "Fraunces, serif",
+    "font-weight": 700
+  });
+  const capText = svgEl("text", {
+    class: "primary-label-caption",
+    "text-anchor": "middle",
+    "font-family": "Inter, sans-serif",
+    "font-weight": 700
+  });
+  group.appendChild(bg);
+  group.appendChild(valueText);
+  group.appendChild(capText);
+  svg.appendChild(group);
+
+  function render(cfg) {
+    if (!cfg || cfg.value == null || cfg.value === "") {
+      setAttrs(group, { opacity: 0 });
+      return;
+    }
+    const narrow = window.innerWidth <= 480;
+    const showCaption = Boolean(cfg.caption) && !narrow;
+    const valueSize = cfg.compact ? 19 : 26;
+    const capSize = 10.5;
+    const tierColor = cfg.tier ? DIRECT_TIER_COLORS[cfg.tier] : null;
+
+    valueText.textContent = cfg.value;
+    setAttrs(valueText, {
+      x: cfg.x,
+      y: showCaption ? cfg.y - 3 : cfg.y + valueSize * 0.3,
+      "font-size": valueSize,
+      fill: tierColor || cfg.color || "#12141c"
+    });
+
+    capText.textContent = showCaption ? cfg.caption : "";
+    setAttrs(capText, {
+      x: cfg.x,
+      y: cfg.y + capSize + 9,
+      "font-size": capSize,
+      opacity: showCaption ? 0.85 : 0,
+      fill: tierColor || "#565b6b"
+    });
+
+    const vb = valueText.getBBox();
+    const cb = showCaption ? capText.getBBox() : null;
+    const padX = 13;
+    const topPad = 8;
+    const bottomPad = showCaption ? 10 : 8;
+    const width = Math.max(vb.width, cb ? cb.width : 0) + padX * 2;
+    const topY = vb.y - topPad;
+    const bottomY = (showCaption ? cb.y + cb.height : vb.y + vb.height) + bottomPad;
+    setAttrs(bg, {
+      x: cfg.x - width / 2,
+      y: topY,
+      width,
+      height: Math.max(bottomY - topY, 4),
+      rx: 9,
+      ry: 9,
+      fill: cfg.tier === "grey" ? "rgba(238,240,243,0.95)" : "rgba(255,255,255,0.95)",
+      stroke: tierColor || "rgba(18,20,28,0.12)",
+      "stroke-width": cfg.tier ? 1.6 : 1
+    });
+    // setAttrs intentionally skips null/undefined values rather than
+    // clearing them (see setAttrs above), so a dash pattern set while this
+    // same label was "grey" on an earlier phase needs an explicit
+    // removeAttribute here once the tier changes to red/yellow/none —
+    // otherwise it would silently persist across phase/mode transitions.
+    if (cfg.tier === "grey") bg.setAttribute("stroke-dasharray", "4 3");
+    else bg.removeAttribute("stroke-dasharray");
+    setAttrs(group, { opacity: 1 });
+    // classList (not a full setAttribute("class", ...) overwrite) so an
+    // externally-toggled "breathing" class (added once autoplay settles,
+    // see revealChapter()) survives any later render() call, e.g. from a
+    // resize-triggered re-layout.
+    group.className.baseVal
+      .split(/\s+/)
+      .filter((c) => c.startsWith("tier-"))
+      .forEach((c) => group.classList.remove(c));
+    if (cfg.tier) group.classList.add(`tier-${cfg.tier}`);
+  }
+
+  return {
+    render,
+    markAsHero() {
+      group.classList.add("chart-hero");
+    }
+  };
+}
+
 function mountBubbles(svg, accent, metrics = {}) {
   const dim = "#d7dae3";
   const tips = metrics.tips || {};
@@ -1783,6 +1962,18 @@ function mountBubbles(svg, accent, metrics = {}) {
   ];
 
   const tiers = metrics.directTiers || {};
+  const primaryLabel = mountPrimaryLabel(svg);
+  // Phase 0 → Day-1 closed ACV (c1, the base signal). Phase 1 → the top
+  // named specialist backing "confidence" (c4's coverage-dependency
+  // circle). Phase 2 → the ENTR recovery headwind that decides August
+  // (c3). Anchored to whichever bubble is largest/most prominent in that
+  // phase's state, matching the story the shapes themselves are telling.
+  const labelByPhase = [
+    { value: metrics.closedACVLabel || "$7.07M", caption: "Day-1 closed ACV", tierKey: "c1" },
+    { value: metrics.namedTopLabel || "$2.15M", caption: "Top named specialist", tierKey: "c4" },
+    { value: metrics.entrDeclineLabel || "-48% Y/Y", caption: "Data Foundation ENTR", tierKey: "c3" }
+  ];
+  const labelAnchorShape = [c1, c1, core];
 
   return function update(phaseIndex) {
     const s = states[phaseIndex];
@@ -1795,6 +1986,19 @@ function mountBubbles(svg, accent, metrics = {}) {
     applyDirectTier(c2, tiers.c2, { opacity: s.c2.opacity });
     applyDirectTier(c3, tiers.c3, { opacity: s.c3.opacity });
     applyDirectTier(c4, tiers.c4, { opacity: s.c4.opacity });
+
+    const cfg = labelByPhase[phaseIndex];
+    const anchor = labelAnchorShape[phaseIndex];
+    const ax = Number(anchor.getAttribute("cx"));
+    const ay = Number(anchor.getAttribute("cy"));
+    const ar = Number(anchor.getAttribute("r"));
+    primaryLabel.render({
+      x: ax,
+      y: Math.max(30, ay - ar - 16),
+      value: cfg.value,
+      caption: cfg.caption,
+      tier: tiers[cfg.tierKey]
+    });
   };
 }
 
@@ -1843,17 +2047,26 @@ function mountRadialRings(svg, accent, metrics = {}) {
   svg.appendChild(ringEntr);
   svg.appendChild(ringCmrcl);
 
-  const label = markHero(svgEl("text", { x: cx, y: cy - 6, "text-anchor": "middle", "font-size": 34, "font-weight": 700, fill: "#12141c", "font-family": "Fraunces, serif" }));
-  const sub = svgEl("text", { x: cx, y: cy + 22, "text-anchor": "middle", "font-size": 13, fill: "#565b6b", "font-family": "Inter, sans-serif", "font-weight": 600 });
-  svg.appendChild(label);
-  svg.appendChild(sub);
+  // The always-visible primary label lives at ring-center for every phase —
+  // the one spot every sub-ring naturally frames. Phase 2 swaps the generic
+  // "Cloud mix" caption for the actual load-bearing number (Other/ENTR's
+  // 51% share, the largest single line) and picks up that line's
+  // direct-mode tier straight from its subRing definition.
+  const primaryLabel = mountPrimaryLabel(svg);
+  primaryLabel.markAsHero();
 
-  const labels = metrics.labels || [metrics.totalACVLabel || "", "", "Cloud mix"];
-  const subs = metrics.subs || ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"];
+  const labels = metrics.labels || [metrics.totalACVLabel || "", "", "51% of ENTR"];
+  const subs = metrics.subs || ["Total closed ACV", "ENTR vs CMRCL", "Other/ENTR — largest line"];
+  const phase2Tier = subRingDefs[0] && subRingDefs[0].directTier;
 
   return function update(phaseIndex) {
-    label.textContent = labels[phaseIndex];
-    sub.textContent = subs[phaseIndex];
+    primaryLabel.render({
+      x: cx,
+      y: cy - 6,
+      value: labels[phaseIndex],
+      caption: subs[phaseIndex],
+      tier: phaseIndex === 2 ? phase2Tier : null
+    });
     if (phaseIndex === 0) {
       setAttrs(ringTotal, { opacity: 1 });
       setAttrs(ringEntr, { opacity: 0 });
@@ -1903,15 +2116,33 @@ function mountLollipop(svg, accent, metrics = {}) {
     svg.appendChild(stem);
     svg.appendChild(dot);
     if (i === 0) markHero(stem);
-    return { stem, dot, emphasis, base: base_, hero };
+    return { x, h, value: d.value, name: d.name, stem, dot, emphasis, base: base_, hero };
   });
 
+  // Primary label follows whichever deal is the largest-dollar one
+  // actively emphasized in the current phase — the top August close
+  // (phase 0), the Commit anchor (phase 1), or the deal that most needs
+  // to move (phase 2).
+  const primaryLabel = mountPrimaryLabel(svg);
+
   return function update(phaseIndex) {
-    nodes.forEach(({ stem, dot, emphasis, base: baseR, hero }) => {
-      const on = Boolean(emphasis[phaseIndex]);
-      setAttrs(dot, { r: on ? hero : baseR, opacity: on ? 0.94 : 0.32, fill: on ? accent : dim });
-      setAttrs(stem, { opacity: on ? 0.7 : 0.25 });
+    let top = null;
+    nodes.forEach((nd) => {
+      const on = Boolean(nd.emphasis[phaseIndex]);
+      setAttrs(nd.dot, { r: on ? nd.hero : nd.base, opacity: on ? 0.94 : 0.32, fill: on ? accent : dim });
+      setAttrs(nd.stem, { opacity: on ? 0.7 : 0.25 });
+      if (on && (!top || nd.value > top.value)) top = nd;
     });
+    if (top) {
+      primaryLabel.render({
+        x: top.x,
+        y: Math.max(24, baseline - top.h - top.hero - 16),
+        value: `$${top.value.toFixed(1)}M`,
+        caption: top.name || "Largest active deal"
+      });
+    } else {
+      primaryLabel.render(null);
+    }
   };
 }
 
@@ -1939,12 +2170,33 @@ function mountHeatGrid(svg, accent, metrics = {}) {
   ];
   const tierMarks = metrics.tierMarks || {};
 
+  // Each phase spotlights a different rectangle (ENTR recovery risk →
+  // Analytics coverage gap → MuleSoft commit stack); the primary label
+  // follows the currently-emphasized rect's center and picks up that
+  // rect's direct-mode tier so the flagged/unflagged states are visible
+  // without any hover.
+  const rectCenters = rects.map((r) => ({
+    x: Number(r.getAttribute("x")) + Number(r.getAttribute("width")) / 2,
+    y: Number(r.getAttribute("y")) + Number(r.getAttribute("height")) / 2
+  }));
+  const rectLabels = metrics.rectLabels && metrics.rectLabels.length ? metrics.rectLabels : ["-48% Y/Y", "$1.1K open pipe", "$700K largest commit", "", ""];
+  const rectCaptions = metrics.rectCaptions && metrics.rectCaptions.length ? metrics.rectCaptions : ["Data Foundation ENTR", "Elizabeth Lawrence coverage", "MuleSoft commit stack", "", ""];
+  const primaryLabel = mountPrimaryLabel(svg);
+
   return function update(phaseIndex) {
     const s = states[phaseIndex];
     rects.forEach((r, i) => {
       setAttrs(r, { opacity: s[i], fill: accent });
       const tier = tierMarks[String(i)];
       if (tier) applyDirectTier(r, tier, { opacity: Math.max(s[i], tier === "grey" ? 0.4 : 0.55) });
+    });
+    const heroIdx = phaseIndex;
+    primaryLabel.render({
+      x: rectCenters[heroIdx].x,
+      y: rectCenters[heroIdx].y,
+      value: rectLabels[heroIdx],
+      caption: rectCaptions[heroIdx],
+      tier: tierMarks[String(heroIdx)]
     });
   };
 }
@@ -2020,7 +2272,12 @@ function mountBump(svg, accent, metrics = {}) {
     const opDot = padHit(tip(svgEl("circle", { class: "shape", cx: opX + opJitter[i], cy: opY, r: 6, fill: accent, opacity: 0.22 }), row.tipOp), 7);
     [cwStem, opStem, cwDot, opDot].forEach((n) => svg.appendChild(n));
     if (i === 0) markHero(cwStem);
-    return { cwStem, opStem, cwDot, opDot, tier, directTier: row.directTier };
+    return {
+      cwStem, opStem, cwDot, opDot, tier, directTier: row.directTier,
+      cwX: cwX + cwJitter[i], cwY, opX: opX + opJitter[i], opY,
+      labelValue: row.labelValue, labelCaption: row.labelCaption,
+      labelPhase: row.labelPhase, labelSeries: row.labelSeries
+    };
   });
 
   const colLabelCw = svgEl("text", { x: cwX, y: baseline + 34, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#565b6b", "font-family": "Inter, sans-serif" });
@@ -2029,6 +2286,14 @@ function mountBump(svg, accent, metrics = {}) {
   colLabelOp.textContent = "Open Pipe";
   svg.appendChild(colLabelCw);
   svg.appendChild(colLabelOp);
+
+  // One named row per phase carries a permanently-visible label: the top
+  // closed-won specialist (phase 0), the Analytics open-pipe bet (phase 1),
+  // and Elizabeth Lawrence's near-zero coverage gap (phase 2) — the exact
+  // three numbers the phase headlines call out, each picking up its row's
+  // own direct-mode tier.
+  const primaryLabel = mountPrimaryLabel(svg);
+  const labelRows = elements.filter((el) => el.labelValue);
 
   return function update(phaseIndex) {
     elements.forEach(({ cwStem, opStem, cwDot, opDot, tier, directTier }) => {
@@ -2042,6 +2307,17 @@ function mountBump(svg, accent, metrics = {}) {
         applyDirectTier(opDot, directTier, { opacity: directTier === "red" ? Math.min(s.opOp, 0.3) : Math.max(s.opOp, 0.5), strokeWidth: 1.5 });
       }
     });
+    const active = labelRows.find((row) => row.labelPhase === phaseIndex) || labelRows[0];
+    if (active) {
+      const isCw = active.labelSeries !== "op";
+      primaryLabel.render({
+        x: isCw ? active.cwX : active.opX,
+        y: (isCw ? active.cwY : active.opY) - 22,
+        value: active.labelValue,
+        caption: active.labelCaption,
+        tier: active.directTier
+      });
+    }
   };
 }
 
@@ -2055,7 +2331,7 @@ function mountTimeline(svg, accent, metrics = {}) {
     { label: "Trend", tip: "Day-1 commit and pipe-gen trend" },
     { label: "Jul 27 · MNW", tip: "Jul 27 MNW forecast snippet (Brian Ford)" }
   ];
-  const nodes = nodeData.map((n, i) => ({ x: xs[i] ?? 150 + i * 150, label: n.label, tipText: n.tip, wiped: !!n.wiped }));
+  const nodes = nodeData.map((n, i) => ({ x: xs[i] ?? 150 + i * 150, label: n.label, tipText: n.tip, wiped: !!n.wiped, heroValue: n.heroValue, heroCaption: n.heroCaption }));
   const line = markHero(svgEl("line", { class: "shape-static", x1: 90, y1: y, x2: 700, y2: y, stroke: "#e6e3dc", "stroke-width": 3 }));
   svg.appendChild(line);
 
@@ -2087,6 +2363,11 @@ function mountTimeline(svg, accent, metrics = {}) {
   }
 
   const active = [[0], [1], [2, 3]];
+  // Phase 0/1 label the single active node; phase 2 activates two nodes
+  // (trend + MNW) so the label follows MNW's concrete $2.06M commit
+  // figure — the more load-bearing of the pair.
+  const labelNodeByPhase = [0, 1, 3];
+  const primaryLabel = mountPrimaryLabel(svg);
 
   return function update(phaseIndex) {
     const activeSet = active[phaseIndex];
@@ -2102,6 +2383,20 @@ function mountTimeline(svg, accent, metrics = {}) {
       }
     });
     labels.forEach((l, i) => setAttrs(l, { opacity: activeSet.includes(i) ? (nodes[i].wiped ? 0.65 : 1) : 0 }));
+
+    const heroIdx = labelNodeByPhase[phaseIndex];
+    const heroNode = nodes[heroIdx];
+    if (heroNode && heroNode.heroValue) {
+      primaryLabel.render({
+        x: heroNode.x,
+        y: y - 22 - 18,
+        value: heroNode.heroValue,
+        caption: heroNode.heroCaption,
+        tier: heroNode.wiped ? "red" : null
+      });
+    } else {
+      primaryLabel.render(null);
+    }
   };
 }
 
@@ -2129,15 +2424,23 @@ function mountTrendLine(svg, accent, metrics = {}) {
   );
   dots.forEach((d) => svg.appendChild(d));
 
-  const label = markHero(svgEl("text", { x: 380, y: 60, "text-anchor": "middle", "font-size": 30, "font-weight": 700, fill: "#12141c", "font-family": "Fraunces, serif" }));
-  svg.appendChild(label);
+  const primaryLabel = mountPrimaryLabel(svg);
+  primaryLabel.markAsHero();
   const labels = metrics.labels && metrics.labels.length ? metrics.labels : ["$7.07M", "$112.4M", "$198M"];
+  const labelCaptions = metrics.labelCaptions && metrics.labelCaptions.length
+    ? metrics.labelCaptions
+    : ["Day-1 Closed ACV", "Day-1 Commit anchor", "FQ2 close-day reference"];
   const labelTiers = metrics.labelTiers || {};
   const tierMarks = metrics.tierMarks || {};
 
   return function update(phaseIndex) {
-    label.textContent = labels[phaseIndex];
-    label.setAttribute("fill", DIRECT_TIER_COLORS[labelTiers[String(phaseIndex)]] || "#12141c");
+    primaryLabel.render({
+      x: 380,
+      y: 60,
+      value: labels[phaseIndex],
+      caption: labelCaptions[phaseIndex],
+      tier: labelTiers[String(phaseIndex)]
+    });
     dots.forEach((d, i) => {
       const active = i === phaseIndex || (phaseIndex === 2 && i === 3);
       setAttrs(d, { r: active ? 16 : 8, opacity: active ? 1 : 0.35, fill: accent, stroke: "none", "stroke-dasharray": null });
@@ -2156,7 +2459,14 @@ function mountLadder(svg, accent, metrics = {}) {
     { tip: "Green Dot · $1.6M · Stage 03" },
     { tip: "NVIDIA · early bet" }
   ];
-  const points = dealData.map((d, i) => ({ x: coords[i]?.[0] ?? 120 + i * 120, y: coords[i]?.[1] ?? 260, tipText: d.tip }));
+  const points = dealData.map((d, i) => ({
+    x: coords[i]?.[0] ?? 120 + i * 120,
+    y: coords[i]?.[1] ?? 260,
+    tipText: d.tip,
+    name: d.name,
+    value: d.value,
+    valueNum: d.value ? parseFloat(String(d.value).replace(/[^0-9.]/g, "")) || 0 : 0
+  }));
   const d = `M${points.map((p) => `${p.x},${p.y}`).join(" L")}`;
   const path = markHero(svgEl("path", { class: "shape-static", d, fill: "none", stroke: "#c9cee0", "stroke-width": 3 }));
   svg.appendChild(path);
@@ -2169,12 +2479,22 @@ function mountLadder(svg, accent, metrics = {}) {
   dots.forEach((n) => svg.appendChild(n));
 
   const groups = [[0], [1, 2], [3, 4]];
+  // Each phase's group can hold 1-2 deals; the label follows whichever one
+  // carries the larger dollar figure (Anthropic, then Uber, then NVIDIA).
+  const primaryLabel = mountPrimaryLabel(svg);
 
   return function update(phaseIndex) {
     const activeSet = groups[phaseIndex];
     dots.forEach((n, i) => {
       const isActive = activeSet.includes(i);
       setAttrs(n, { r: isActive ? 18 : 9, fill: isActive ? accent : "#c9cee0", opacity: isActive ? 1 : 0.45 });
+    });
+    const top = activeSet.map((i) => points[i]).reduce((a, b) => (b.valueNum > a.valueNum ? b : a));
+    primaryLabel.render({
+      x: top.x,
+      y: Math.max(24, top.y - 30),
+      value: top.value,
+      caption: top.name
     });
   };
 }
@@ -2206,7 +2526,9 @@ function mountMatrix(svg, accent, metrics = {}) {
     pos: Array.isArray(r.pos) ? r.pos : defaultPositions[i] ?? [380, 200],
     emphasis: r.emphasis && r.emphasis.length === 3 ? r.emphasis : [i < 3 ? 1 : 0, 1, i < 3 ? 1 : 0],
     fill: severityTint[r.severity] || accent,
-    directTier: r.directTier
+    directTier: r.directTier,
+    labelValue: r.labelValue,
+    labelCaption: r.labelCaption
   }));
   const dots = items.map((item) => padHit(tip(svgEl("circle", { class: "shape", cx: item.pos[0], cy: item.pos[1], r: 12, fill: item.fill, opacity: 0.4 }), item.tipText)));
   const halos = items.map((item) => svgEl("circle", { class: "shape", cx: item.pos[0], cy: item.pos[1], r: 0, fill: "none", stroke: item.fill, "stroke-width": 2, opacity: 0 }));
@@ -2215,6 +2537,15 @@ function mountMatrix(svg, accent, metrics = {}) {
   const alwaysOnIdx = items.findIndex((item) => item.emphasis.every(Boolean));
   if (halos[alwaysOnIdx] != null) markHero(halos[alwaysOnIdx]);
   else if (halos[0]) markHero(halos[0]);
+
+  // The register's single standout risk — the one item emphasized in
+  // every phase (August's commit concentration, by design) — carries a
+  // permanent label; severity doesn't change scene to scene, so neither
+  // does this annotation.
+  const topRiskIdx = items.findIndex((item) => item.labelValue) >= 0
+    ? items.findIndex((item) => item.labelValue)
+    : alwaysOnIdx;
+  const primaryLabel = mountPrimaryLabel(svg);
 
   return function update(phaseIndex) {
     items.forEach((item, i) => {
@@ -2226,6 +2557,16 @@ function mountMatrix(svg, accent, metrics = {}) {
         setAttrs(halos[i], { stroke: DIRECT_TIER_COLORS[item.directTier] });
       }
     });
+    const topRisk = items[topRiskIdx];
+    if (topRisk && topRisk.labelValue) {
+      primaryLabel.render({
+        x: topRisk.pos[0],
+        y: Math.max(24, topRisk.pos[1] - 40),
+        value: topRisk.labelValue,
+        caption: topRisk.labelCaption,
+        tier: topRisk.directTier
+      });
+    }
   };
 }
 
@@ -2251,6 +2592,7 @@ function mountNetwork(svg, accent, metrics = {}) {
   const warn = "#b5432b";
   const flagIsGreyedOut = metrics.flag && metrics.flag.directTier === "grey";
   let flagNode = null;
+  let primaryLabel = null;
   if (metrics.flag) {
     const fx = 380, fy = 68;
     const flagColor = flagIsGreyedOut ? DIRECT_TIER_COLORS.grey : warn;
@@ -2258,9 +2600,18 @@ function mountNetwork(svg, accent, metrics = {}) {
     svg.appendChild(flagSpoke);
     flagNode = padHit(tip(svgEl("circle", { class: "shape", cx: fx, cy: fy, r: flagIsGreyedOut ? 16 : 24, fill: flagIsGreyedOut ? "none" : flagColor, opacity: flagIsGreyedOut ? 0.35 : 0.8, stroke: flagColor, "stroke-width": 2, "stroke-dasharray": "4 3" }), metrics.flag.tip));
     svg.appendChild(flagNode);
-    const flagLabel = svgEl("text", { x: fx, y: fy - 32, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: flagColor, opacity: flagIsGreyedOut ? 0.55 : 1, "font-family": "Inter, sans-serif" });
-    flagLabel.textContent = flagIsGreyedOut ? "Coverage gap — invisible" : metrics.flag.label || "Coverage gap";
-    svg.appendChild(flagLabel);
+    // The coverage-gap dollar figure — synthesis's core finding — is
+    // permanently visible above the hub regardless of phase, carrying the
+    // same grey "requires reconstruction" tier already used for the flag
+    // node itself in direct mode.
+    primaryLabel = mountPrimaryLabel(svg);
+    primaryLabel.render({
+      x: fx,
+      y: fy - 42,
+      value: metrics.flag.value || metrics.flag.label || "Coverage gap",
+      caption: flagIsGreyedOut ? "Coverage gap — invisible" : metrics.flag.label || "Coverage gap",
+      tier: metrics.flag.directTier
+    });
   }
 
   const states = [
@@ -2303,6 +2654,13 @@ function mountRoadmap(svg, accent, metrics = {}) {
 
   const widths = [220, 440, 610];
   const groups = [[0, 1], [2, 3], [4, 5]];
+  // The chip row below the chart already carries the exact dollar figure
+  // at stake for each phase's step pair — reused here, in-canvas, above
+  // the currently-active pair of steps, worst-tier-first if either step
+  // in the pair has been flagged in direct mode.
+  const TIER_RANK = { red: 3, grey: 2, yellow: 1 };
+  const chipData = metrics.chips && metrics.chips.length ? metrics.chips : [];
+  const primaryLabel = mountPrimaryLabel(svg);
 
   return function update(phaseIndex) {
     setAttrs(fill, { width: widths[phaseIndex] });
@@ -2313,6 +2671,21 @@ function mountRoadmap(svg, accent, metrics = {}) {
       setAttrs(n, { r: isActive ? 16 : 10, fill: isActive || isDone ? accent : dim, stroke: "none", "stroke-dasharray": null, opacity: isActive ? 1 : isDone ? 0.7 : 0.4 });
       if (steps[i].directTier) applyDirectTier(n, steps[i].directTier, { opacity: isActive ? 0.85 : 0.5 });
     });
+    const chip = chipData[phaseIndex];
+    if (chip) {
+      const worstTier = activeSet
+        .map((i) => steps[i].directTier)
+        .filter(Boolean)
+        .sort((a, b) => (TIER_RANK[b] || 0) - (TIER_RANK[a] || 0))[0];
+      const midX = (xs[activeSet[0]] + xs[activeSet[activeSet.length - 1]]) / 2;
+      primaryLabel.render({
+        x: midX,
+        y: y - 42,
+        value: chip.value,
+        caption: chip.label,
+        tier: worstTier
+      });
+    }
   };
 }
 
@@ -2444,6 +2817,7 @@ function buildChapters(chapters) {
     const detailCol = document.createElement("div");
     detailCol.className = "detail-col";
     detailCol.innerHTML = `
+      <div class="detail-standfirst"><span class="standfirst-eyebrow">In short</span><p class="standfirst-text"></p></div>
       <p class="detail-brief"></p>
       <p class="detail-paragraph"></p>
       <p class="detail-direct-note"></p>
@@ -2481,6 +2855,7 @@ function buildChapters(chapters) {
       svg,
       chartCol,
       chipsContainer: null,
+      standfirstEl: detailCol.querySelector(".standfirst-text"),
       detailBriefEl: detailCol.querySelector(".detail-brief"),
       paragraphEl: detailCol.querySelector(".detail-paragraph"),
       notesEl: detailCol.querySelector(".detail-direct-note"),
@@ -2533,6 +2908,16 @@ function renderChapterMode(entry) {
     bindTooltips(entry.chipsContainer);
   }
 
+  const dm = chapter.directMode;
+
+  // "So what" standfirst — a one-sentence lede that primes the reader
+  // before the phase-0 headline/detail unfolds. Trusted mode uses the
+  // chapter's authored standfirst; direct mode reuses the same dm.note
+  // already written for the info-panel/notes strip rather than inventing
+  // a third near-duplicate summary of the same governance framing.
+  entry.standfirstEl.textContent =
+    state.mode === "direct" && dm && dm.note ? dm.note : chapter.standfirst || "";
+
   entry.detailBriefEl.innerHTML = eff.phases[0].headline;
   entry.paragraphEl.innerHTML = "";
   eff.phases.forEach((phase, i) => {
@@ -2543,7 +2928,6 @@ function renderChapterMode(entry) {
     if (i < eff.phases.length - 1) entry.paragraphEl.appendChild(document.createTextNode(" "));
   });
 
-  const dm = chapter.directMode;
   entry.notesEl.textContent =
     state.mode === "direct"
       ? (dm && dm.note) || "Direct-only mode: semantic normalization skipped — compare only, not a decision source."
@@ -2739,6 +3123,21 @@ function renderDataBadge(meta) {
   dataBadge.classList.toggle("live", isLive);
   dataBadge.title = meta.generatedAt ? `Generated ${new Date(meta.generatedAt).toLocaleString()}${meta.note ? `\n${meta.note}` : ""}` : meta.note || "";
 }
+
+/* Re-runs each chart's own update(phase) (not a full renderChapterMode
+   remount) on resize so the primary label's narrow-viewport caption
+   handling reacts if the window crosses the 480px breakpoint — cheap,
+   since update() only mutates attributes it already owns. */
+let resizeRaf = null;
+window.addEventListener("resize", () => {
+  if (resizeRaf) return;
+  resizeRaf = window.requestAnimationFrame(() => {
+    resizeRaf = null;
+    state.chapters.forEach((entry) => {
+      if (entry.update) entry.update(entry.phase);
+    });
+  });
+});
 
 /* ---------------------------------- Boot ---------------------------------- */
 

@@ -529,6 +529,23 @@ body {
   inset: -9px;
 }
 
+/* Auto-visible insight label — the one permanent, always-on data label per
+   chart (see mountPrimaryLabel in app.js). Deliberately NOT part of the
+   hover/tap tooltip system: no data-tip attribute, pointer-events:none,
+   so it never intercepts the shapes it annotates. */
+.primary-label {
+  transition: opacity 0.35s ease;
+}
+
+.primary-label-bg {
+  transition: x 0.4s var(--ease), y 0.4s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease), stroke 0.35s ease, fill 0.35s ease;
+}
+
+.primary-label-value,
+.primary-label-caption {
+  transition: x 0.4s var(--ease), y 0.4s var(--ease), fill 0.35s ease, opacity 0.35s ease;
+}
+
 /* Idle "breathing" pulse on the chart's hero shape once auto-play settles,
    so sections don't feel completely static after they've revealed. */
 .chart-hero {
@@ -639,6 +656,34 @@ body {
 .chapter.in-view .detail-col {
   opacity: 1;
   transform: translateX(0);
+}
+
+/* Executive-summary "standfirst" — a short, always-distinct lede that
+   primes the reader before the phase-0 headline/detail unfolds. Visually
+   separated from detail-brief (uppercase eyebrow + italic serif lede)
+   so it reads as a framing sentence, not more body copy. */
+.detail-standfirst {
+  margin: 0 0 1rem;
+}
+
+.standfirst-eyebrow {
+  display: block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--chapter-accent, var(--accent));
+  margin-bottom: 0.35rem;
+}
+
+.standfirst-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.02rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
 }
 
 .detail-brief {

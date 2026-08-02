@@ -14,6 +14,7 @@
       "accent": "#4C6FFF",
       "kicker": "Executive Summary",
       "title": "Day 1 foundation is strong but concentrated",
+      "standfirst": "Day 1 opens at $7.07M in closed ACV — a credible foundation, but concentrated in just a few lines.",
       "freshness": "Aug 1, 2026 · 2:25 PM PT",
       "source": "Tableau ACV + Specialist + Org62 + Slack",
       "dashboard": "EVP, Sales Intelligence Brief",
@@ -28,6 +29,7 @@
         "closedACVLabel": "$7.07M",
         "commitACVLabel": "$112.4M",
         "entrDeclineLabel": "-48% Y/Y",
+        "namedTopLabel": "$2.15M",
         "tips": {
           "c1": "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M",
           "c2": "Day-1 Commit · $112.4M vs. FQ2 close-day Commit $198.0M reference anchor",
@@ -82,6 +84,7 @@
       "accent": "#00B8A9",
       "kicker": "Q1 · Cloud + Segment Mix",
       "title": "ENTR dominates with ~90% of closed ACV",
+      "standfirst": "Fifteen cloud and segment lines add up to $7.07M closed — and ENTR alone carries about 90% of it.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau Closed Business ACV (RLS)",
       "dashboard": "Closed Business ACV",
@@ -99,8 +102,8 @@
         "entrFrac": 0.9,
         "entrLabel": "ENTR · $6.35M (90%)",
         "cmrclLabel": "CMRCL · $719K (10%)",
-        "labels": ["$7.07M", "90% / 10%", "Cloud mix"],
-        "subs": ["Total closed ACV", "ENTR vs CMRCL", "within ENTR"],
+        "labels": ["$7.07M", "90% / 10%", "51% of ENTR"],
+        "subs": ["Total closed ACV", "ENTR vs CMRCL", "Other/ENTR — largest line"],
         "subRings": [
           { "frac": 0.5117, "tone": "accent", "tip": "Other/ENTR · $3,247,533 (51% of ENTR) — likely a multi-cloud line, needs Finplan normalization" },
           { "frac": 0.3011, "tone": "light", "tip": "Slack/ENTR · $1,911,461 (30% of ENTR)" },
@@ -152,6 +155,7 @@
       "accent": "#FF6B6B",
       "kicker": "Q2 · Open Pipeline Concentration",
       "title": "Large August deals carry quarter-shaping risk",
+      "standfirst": "Fifteen open deals total $142.1M, led by Uber's $21.1M and Anthropic Headless's $20.0M Commit-category renewal.",
       "freshness": "Aug 1, 2026",
       "source": "Salesforce Org62",
       "dashboard": "TMT hierarchy opportunity view",
@@ -210,6 +214,7 @@
       "accent": "#FFB020",
       "kicker": "Q3 · Segment Gaps & Quarter-Close Risk",
       "title": "ENTR recovery and commit depth define risk posture",
+      "standfirst": "Data Foundation's ENTR line has fallen 48% year-over-year, and its nearest-term recovery bet is just $1.6M.",
       "freshness": "Aug 1, 2026",
       "source": "Org62 + Lenore Jul 2 posts",
       "dashboard": "Segment risk synthesis",
@@ -228,6 +233,8 @@
           "Q3 open pipe is backloaded into October: Thomson Reuters $13.4M, Apple SMB $9.8M, WarnerMedia $8.1M — all Best Case.",
           "Analytics pipe gen is a bright spot even with thin named-SE coverage: FQ2 $340M, +15% QoQ."
         ],
+        "rectLabels": ["-48% Y/Y", "$1.1K open pipe", "$700K largest commit", "", ""],
+        "rectCaptions": ["Data Foundation ENTR", "Elizabeth Lawrence coverage", "MuleSoft commit stack", "", ""],
         "chips": [
           { "label": "1 · Data Foundation ENTR", "value": "-48% Y/Y" },
           { "label": "2 · Analytics coverage", "value": "Lawrence $1.1K open pipe" },
@@ -269,6 +276,7 @@
       "accent": "#7C5CFC",
       "kicker": "Q4 · Specialist Closed Won + Open Pipe",
       "title": "Named specialist wins are strong, coverage is uneven",
+      "standfirst": "Three named specialists — Burdick, Leonard, and Walcott — lead closed-won, but coverage across the rest is uneven.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau Specialist ACV Insights",
       "dashboard": "Specialist ACV Insights",
@@ -282,17 +290,17 @@
       "metrics": {
         "maxScale": 3.6,
         "rows": [
-          { "name": "Paul Burdick", "cloud": "AI and Data", "cw": 2.149745, "op": 1.067198, "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745", "tipOp": "Paul Burdick (AI and Data) · Open Pipe $1,067,198", "tier": "hero" },
+          { "name": "Paul Burdick", "cloud": "AI and Data", "cw": 2.149745, "op": 1.067198, "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745", "tipOp": "Paul Burdick (AI and Data) · Open Pipe $1,067,198", "tier": "hero", "labelValue": "$2.15M", "labelCaption": "Top named specialist", "labelPhase": 0, "labelSeries": "cw" },
           { "name": "Lauren Leonard", "cloud": "Slack", "cw": 1.871660, "op": 1.517300, "tipCw": "Lauren Leonard (Slack) · Closed Won $1,871,660", "tipOp": "Lauren Leonard (Slack) · Open Pipe $1,517,300", "tier": "hero" },
           { "name": "Todd Walcott", "cloud": "Service", "cw": 1.829700, "op": 1.030362, "tipCw": "Todd Walcott (Service) · Closed Won $1,829,700", "tipOp": "Todd Walcott (Service) · Open Pipe $1,030,362", "tier": "hero" },
           { "name": "Kirk VanDervort", "cloud": "Salesforce Platform", "cw": 1.803131, "op": 1.465117, "tipCw": "Kirk VanDervort (Salesforce Platform) · Closed Won $1,803,131", "tipOp": "Kirk VanDervort (Salesforce Platform) · Open Pipe $1,465,117", "tier": "named" },
-          { "name": "Elizabeth Lawrence", "cloud": "Analytics", "cw": 1.707596, "op": 0.001104, "tipCw": "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596", "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3", "tier": "gap" },
+          { "name": "Elizabeth Lawrence", "cloud": "Analytics", "cw": 1.707596, "op": 0.001104, "tipCw": "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596", "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3", "tier": "gap", "labelValue": "$1.1K", "labelCaption": "Coverage gap — open pipe", "labelPhase": 2, "labelSeries": "op" },
           { "name": "Derek Freitag", "cloud": "Service", "cw": 1.258274, "op": 2.064372, "tipCw": "Derek Freitag (Service) · Closed Won $1,258,274", "tipOp": "Derek Freitag (Service) · Open Pipe $2,064,372", "tier": "named" },
           { "name": "Christian Farrell", "cloud": "Salesforce Platform", "cw": 0.883542, "op": 1.803189, "tipCw": "Christian Farrell (Salesforce Platform) · Closed Won $883,542", "tipOp": "Christian Farrell (Salesforce Platform) · Open Pipe $1,803,189", "tier": "named" },
           { "name": "Anthony Cesano", "cloud": "Service", "cw": 0.864174, "op": 1.808072, "tipCw": "Anthony Cesano (Service) · Closed Won $864,174", "tipOp": "Anthony Cesano (Service) · Open Pipe $1,808,072", "tier": "named" },
           { "name": "Monica Thibeaux", "cloud": "Slack", "cw": 0.693055, "op": 2.483801, "tipCw": "Monica Thibeaux (Slack) · Closed Won $693,055", "tipOp": "Monica Thibeaux (Slack) · Open Pipe $2,483,801", "tier": "named" },
           { "name": "Domingos Dias", "cloud": "Marketing", "cw": 0.591268, "op": 1.855260, "tipCw": "Domingos Dias (Marketing) · Closed Won $591,268", "tipOp": "Domingos Dias (Marketing) · Open Pipe $1,855,260", "tier": "named" },
-          { "name": "Mary Love", "cloud": "Analytics", "cw": 0.248, "op": 3.58, "tipCw": "Mary Love (Analytics) · Closed Won $248K", "tipOp": "Mary Love (Analytics) · Open Pipe $3.58M — the strongest Analytics pipe holder in the named-SE set", "tier": "bet" },
+          { "name": "Mary Love", "cloud": "Analytics", "cw": 0.248, "op": 3.58, "tipCw": "Mary Love (Analytics) · Closed Won $248K", "tipOp": "Mary Love (Analytics) · Open Pipe $3.58M — the strongest Analytics pipe holder in the named-SE set", "tier": "bet", "labelValue": "$3.58M", "labelCaption": "Analytics Q3 bet — open pipe", "labelPhase": 1, "labelSeries": "op" },
           { "name": "Rick Hibbert", "cloud": "Analytics", "cw": 0.337, "op": 0.157, "tipCw": "Rick Hibbert (Analytics) · Closed Won $337K", "tipOp": "Rick Hibbert (Analytics) · Open Pipe $157K", "tier": "named" },
           { "name": "David Lunney", "cloud": "Analytics", "cw": 0.301, "op": 0.087, "tipCw": "David Lunney (Analytics) · Closed Won $301K", "tipOp": "David Lunney (Analytics) · Open Pipe $87K", "tier": "named" }
         ],
@@ -358,6 +366,7 @@
       "accent": "#FF5C93",
       "kicker": "Slack Signals",
       "title": "Strategic priorities are explicit at quarter start",
+      "standfirst": "Lenore's own Slack posts show June finishing 10% below commit, with two reps posting standout year-over-year gains.",
       "freshness": "Jul 2 + Jul 27 context",
       "source": "Lenore posts + Brian Ford snippet",
       "dashboard": "Slack org channels",
@@ -370,10 +379,10 @@
       ],
       "metrics": {
         "nodes": [
-          { "label": "Jul 2 · DF priorities", "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%." },
-          { "label": "Jul 2 · TMT priorities", "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce." },
-          { "label": "Trend", "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%)." },
-          { "label": "Jul 27 · MNW", "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers." }
+          { "label": "Jul 2 · DF priorities", "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%.", "heroValue": "+145% Y/Y", "heroCaption": "Julie Nemirovsky — top performer" },
+          { "label": "Jul 2 · TMT priorities", "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce.", "heroValue": "$97.7M · 974%", "heroCaption": "TMT Strat vs. plan" },
+          { "label": "Trend", "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%).", "heroValue": "$198M → $112.4M", "heroCaption": "Commit trend" },
+          { "label": "Jul 27 · MNW", "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers.", "heroValue": "$2.06M", "heroCaption": "MNW Q3 commit" }
         ],
         "chips": [
           { "label": "Top performer", "value": "Julie Nemirovsky +145% Y/Y" },
@@ -405,10 +414,10 @@
           "allWiped": true,
           "wipedBannerText": "∅ No Salesforce equivalent for any of these 4 signals",
           "nodes": {
-            "0": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. Salesforce does not store Slack message content — the -48% Y/Y ENTR headwind and named top-performer callouts (Julie Nemirovsky +145% Y/Y) exist nowhere in Org62." },
-            "1": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. The $97.7M Strat quarter at 974% of plan and the Zayo/Databricks deal callouts are Slack-only; Org62 has no comparable field." },
-            "2": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. The cross-quarter Commit trend ($198M → $112.4M) and pipe-gen swings by cloud are Tableau/Slack-sourced; Org62 has no rolled-up trend with this definition." },
-            "3": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. Agentforce going live Aug 4, Rubrik's $5.67M pull-risk, and MNW's $2.06M sub-org Commit are Slack-only signals with no CRM record." }
+            "0": { "label": "∅ no CRM record", "wiped": true, "heroValue": "∅ Not available", "tip": "🔴 Zero Salesforce equivalent. Salesforce does not store Slack message content — the -48% Y/Y ENTR headwind and named top-performer callouts (Julie Nemirovsky +145% Y/Y) exist nowhere in Org62." },
+            "1": { "label": "∅ no CRM record", "wiped": true, "heroValue": "∅ Not available", "tip": "🔴 Zero Salesforce equivalent. The $97.7M Strat quarter at 974% of plan and the Zayo/Databricks deal callouts are Slack-only; Org62 has no comparable field." },
+            "2": { "label": "∅ no CRM record", "wiped": true, "heroValue": "∅ Not available", "tip": "🔴 Zero Salesforce equivalent. The cross-quarter Commit trend ($198M → $112.4M) and pipe-gen swings by cloud are Tableau/Slack-sourced; Org62 has no rolled-up trend with this definition." },
+            "3": { "label": "∅ no CRM record", "wiped": true, "heroValue": "∅ Not available", "tip": "🔴 Zero Salesforce equivalent. Agentforce going live Aug 4, Rubrik's $5.67M pull-risk, and MNW's $2.06M sub-org Commit are Slack-only signals with no CRM record." }
           },
           "chips": {
             "0": { "value": "∅ No CRM field", "directTier": "red", "tip": "🔴 Named top-performer callouts are Slack-only." },
@@ -424,6 +433,7 @@
       "accent": "#2D9CDB",
       "kicker": "KPI Scorecard",
       "title": "Anchor metrics frame the quarter-close lens",
+      "standfirst": "This scorecard anchors the quarter on $7.07M closed against a $112.4M Day-1 Commit target.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau + prior brief + Org62",
       "dashboard": "KPI scorecard",
@@ -436,6 +446,7 @@
       ],
       "metrics": {
         "labels": ["$7.07M", "$112.4M", "$198M"],
+        "labelCaptions": ["Day-1 Closed ACV", "Day-1 Commit anchor", "FQ2 close-day reference"],
         "tips": [
           "Closed ACV · $7.07M",
           "Day-1 Commit anchor · $112.4M",
@@ -503,6 +514,7 @@
       "accent": "#F2554C",
       "kicker": "Deal Spotlight",
       "title": "Top risks cluster around stage and timing readiness",
+      "standfirst": "Five deals carry the most quarter-close risk, led by Anthropic Headless's $20.0M Commit-category renewal.",
       "freshness": "Aug 1, 2026",
       "source": "Salesforce Org62",
       "dashboard": "Top risk deals",
@@ -515,11 +527,11 @@
       ],
       "metrics": {
         "deals": [
-          { "name": "Anthropic Headless", "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation." },
-          { "name": "Uber Renewal", "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment." },
-          { "name": "DoorDash", "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss." },
-          { "name": "Green Dot", "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days." },
-          { "name": "NVIDIA", "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible." }
+          { "name": "Anthropic Headless", "value": "$20.0M", "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation." },
+          { "name": "Uber Renewal", "value": "$21.1M", "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment." },
+          { "name": "DoorDash", "value": "$18.4M", "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss." },
+          { "name": "Green Dot", "value": "$1.6M", "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days." },
+          { "name": "NVIDIA", "value": "$5.5M", "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible." }
         ]
       },
       "directMode": {
@@ -548,6 +560,7 @@
       "accent": "#E8590C",
       "kicker": "Risk Register",
       "title": "Severity is high where concentration meets uncertainty",
+      "standfirst": "Three high-severity risks — ENTR recovery, commit concentration, and a stage/date mismatch — top this week's register.",
       "freshness": "Aug 1, 2026",
       "source": "Org62 + Tableau + Slack + prior runs",
       "dashboard": "Risk register",
@@ -561,7 +574,7 @@
       "metrics": {
         "risks": [
           { "tip": "High: Data Foundation ENTR down -48% Y/Y — recovery depends on Informatica Strat deals advancing (Slack Jul 2)", "severity": "high", "pos": [190, 120], "emphasis": [1, 1, 0] },
-          { "tip": "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62)", "severity": "high", "pos": [310, 108], "emphasis": [1, 1, 1] },
+          { "tip": "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62)", "severity": "high", "pos": [310, 108], "emphasis": [1, 1, 1], "labelValue": "$20M + $9.4M", "labelCaption": "Aug commit concentration — top risk" },
           { "tip": "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62)", "severity": "high", "pos": [420, 132], "emphasis": [1, 1, 1] },
           { "tip": "Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS)", "severity": "medium", "pos": [230, 268], "emphasis": [0, 1, 0] },
           { "tip": "High: Q3 open pipe heavily backloaded in October with limited Commit-category deals (Salesforce Org62)", "severity": "high", "pos": [530, 152], "emphasis": [0, 1, 0] },
@@ -604,6 +617,7 @@
       "accent": "#6D5BD0",
       "kicker": "Cross-Dashboard Synthesis",
       "title": "All sources converge on the same strategic pattern",
+      "standfirst": "Tableau, Salesforce, specialist, and Slack data all converge on the same read: Slack/ENTR is this quarter's standout.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau + Org62 + Slack",
       "dashboard": "Cross-dashboard synthesis",
@@ -621,7 +635,7 @@
           { "tip": "Tableau Specialist coverage — Service specialists hold 5 of the top 15 named-SE closed-won lines. Mary Love's $3.58M open pipe is the real Analytics Q3 bet." },
           { "tip": "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever." }
         ],
-        "flag": { "label": "Coverage gap", "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating." }
+        "flag": { "label": "Coverage gap", "value": "$423.2M OP", "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating." }
       },
       "directMode": {
         "tier": "mixed",
@@ -660,6 +674,7 @@
       "accent": "#16A34A",
       "kicker": "Recommended Next Steps",
       "title": "Six execution actions for week one",
+      "standfirst": "Six ordered actions turn this week's risks into closed business, starting with Anthropic's close and Uber's date fix.",
       "freshness": "Aug 1, 2026",
       "source": "Brief recommendations",
       "dashboard": "Action roadmap",
