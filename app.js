@@ -233,10 +233,10 @@ const FALLBACK_BRIEF = {
         "entrDeclineLabel": "-48% Y/Y",
         "namedTopLabel": "$2.15M",
         "tips": {
-          "c1": "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M",
+          "c1": "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M — resolved against Tableau's certified ACV definition, not a guessed CRM formula.",
           "c2": "Day-1 Commit · $112.4M vs. FQ2 close-day Commit $198.0M reference anchor",
           "c3": "Data Foundation ENTR -48% Y/Y in June, vs. TMT Strat +1070% Y/Y spike",
-          "c4": "Top named specialists: Burdick $2.15M · Leonard $1.87M · Walcott $1.83M — but roll-ups (Sales $13.9M, Other $15.6M, Service $6.2M, Integration $4.4M) still dwarf named attribution"
+          "c4": "Top named specialists: Burdick $2.15M · Leonard $1.87M · Walcott $1.83M — but roll-ups (Sales $13.9M, Other $15.6M, Service $6.2M, Integration $4.4M) still dwarf named attribution — RLS-scoped to Lenore's hierarchy automatically."
         },
         "chips": [
           {
@@ -262,6 +262,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 Most signals need Tableau or Slack",
         "badgeTip": "Closed ACV's formula, the Commit anchor, named-specialist attribution, and the Slack-sourced Strat/ENTR narrative all require Tableau semantics or Slack context Salesforce doesn't store.",
         "note": "3 of 4 headline signals here have no reliable Salesforce-only equivalent — Org62 alone would surface a smaller, unlabeled number with no narrative.",
+        "breakdown": {
+          "missing": "A governed \"ACV\" field — 4 competing Amount columns, no defined winner",
+          "effect": "The $7.07M headline becomes a guess Lenore can't act on with confidence",
+          "thesisTag": "T1",
+          "thesis": "Metric definitions live in the analysis layer, not raw data — Salesforce alone can't arbitrate which Amount field is \"ACV.\"",
+          "risk": "Present a materially wrong Day-1 number to Lenore as settled fact",
+          "trustCost": "A confident wrong number costs more trust than a flagged unknown"
+        },
         "phases": {
           "0": {
             "headline": "Day 1 opens at <strong>$7.07M</strong> — a number Salesforce can't produce",
@@ -361,7 +369,7 @@ const FALLBACK_BRIEF = {
           {
             "frac": 0.5117,
             "tone": "accent",
-            "tip": "Other/ENTR · $3,247,533 (51% of ENTR) — likely a multi-cloud line, needs Finplan normalization"
+            "tip": "Other/ENTR · $3,247,533 (51% of ENTR) — likely a multi-cloud line, needs Finplan normalization — grouped via Tableau's certified APM L1 cloud taxonomy, the same vocabulary every ACV dashboard uses."
           },
           {
             "frac": 0.3011,
@@ -428,6 +436,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 \"Other\" and \"Analytics\" lines break",
         "badgeTip": "The ENTR/CMRCL segment split holds up reasonably well, but the two most specific insights — the Other/ENTR line and the Analytics/CMRCL split — depend on Tableau's APM L1 cloud taxonomy, which has no Salesforce field equivalent.",
         "note": "The two starred lines below — Other/ENTR and Analytics/CMRCL — are the exact \"would have been wrong or missing\" cases named in the source research.",
+        "breakdown": {
+          "missing": "Other/ENTR's $3.25M line — a Tableau APM L1 residual bucket, no Salesforce field",
+          "effect": "The single largest Day-1 ACV line disappears from the read entirely",
+          "thesisTag": "T4",
+          "thesis": "The cloud/segment taxonomy is semantic capital — years of certified vocabulary Salesforce never encoded.",
+          "risk": "Miss the biggest closed line and misjudge where the quarter's revenue came from",
+          "trustCost": "Silence on the largest line reads as completeness, not omission"
+        },
         "phases": {
           "0": {
             "headline": "<strong>$7.07M</strong> assumes a formula Salesforce doesn't define",
@@ -501,8 +517,8 @@ const FALLBACK_BRIEF = {
           },
           {
             "name": "Anthropic Headless Early Renewal",
-            "value": 20.0,
-            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Close Aug 31 — highest-urgency committable deal",
+            "value": 20,
+            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Close Aug 31 — highest-urgency committable deal — Tableau's RLS scopes this to Lenore's hierarchy automatically, no manual SOQL traversal needed.",
             "emphasis": [
               1,
               1,
@@ -606,7 +622,7 @@ const FALLBACK_BRIEF = {
           },
           {
             "name": "Verizon Connect RFP",
-            "value": 6.0,
+            "value": 6,
             "tip": "Verizon Connect RFP - CSG · $6.0M · Stage 02 / Scoping · Best Case · Close Oct 30",
             "emphasis": [
               0,
@@ -626,7 +642,7 @@ const FALLBACK_BRIEF = {
           },
           {
             "name": "Anthropic Headless Upside",
-            "value": 5.0,
+            "value": 5,
             "tip": "Anthropic Headless Upside · $5.0M · Stage 05 / Negotiate · Best Case · Close Aug 31",
             "emphasis": [
               1,
@@ -673,6 +689,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🟡 Works, but hierarchy-fragile",
         "badgeTip": "This table is the one section the source research says would still basically work Salesforce-only — but only with correct SOQL traversal across Lenore's sub-org hierarchy.",
         "note": "This section is directly reproducible from Salesforce Org62 — but only with correct SOQL hierarchy traversal. A naive query risks returning only Lenore's directly-owned opportunities, not the full $142.1M across 15 deals.",
+        "breakdown": {
+          "missing": "RLS's automatic scoping to Lenore's hierarchy",
+          "effect": "A naive SOQL query risks returning a handful of deals, not the full $142.1M",
+          "thesisTag": "T1",
+          "thesis": "Governance is inherited by RLS at query time — Salesforce needs it hand-built into every query instead.",
+          "risk": "Read the pipeline as thin when it's really a query gap, and under-forecast the quarter",
+          "trustCost": "A silently incomplete deal list still looks like a complete one"
+        },
         "phases": {
           "0": {
             "body": "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals. This table is directly queryable from Org62 — but only with the right hierarchy traversal; a naive query without Lenore's sub-org IDs would likely return a handful of directly-owned deals, not all 15."
@@ -715,8 +739,8 @@ const FALLBACK_BRIEF = {
       ],
       "metrics": {
         "tips": [
-          "Data Foundation ENTR closed $22M in June (-48% Y/Y). Q3 pipe: NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M — all Stage 02. Green Dot $1.6M (Stage 03, Aug 31) is the nearest-term bet.",
-          "Analytics closed book is $115K CMRCL on Day 1. Elizabeth Lawrence: $1.71M closed won, $1.1K open pipe. Mary Love carries the Q3 bet with $3.58M open pipe.",
+          "Data Foundation ENTR closed $22M in June (-48% Y/Y). Q3 pipe: NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M — all Stage 02. Green Dot $1.6M (Stage 03, Aug 31) is the nearest-term bet. Same certified ACV rollup both quarters, so the Y/Y comparison is apples-to-apples.",
+          "Analytics closed book is $115K CMRCL on Day 1. Elizabeth Lawrence: $1.71M closed won, $1.1K open pipe. Mary Love carries the Q3 bet with $3.58M open pipe. Named-SE attribution here comes from Tableau's Specialist RLS join, not a manually-updated CRM field.",
           "MuleSoft CMRCL commit stack: MS-ABB Early Renewal $700K, MS-BCI Miami $175K, MS-WTA Tour $116K, MS-Nestle Organic $50K — mostly sub-$200K deals at Stages 02–04.",
           "Q3 open pipe is backloaded into October: Thomson Reuters $13.4M, Apple SMB $9.8M, WarnerMedia $8.1M — all Best Case.",
           "Analytics pipe gen is a bright spot even with thin named-SE coverage: FQ2 $340M, +15% QoQ."
@@ -765,6 +789,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 3 of 5 signals need Tableau or Slack",
         "badgeTip": "The MuleSoft deal list and the backloaded-October view survive a direct Org62 query. The ENTR trend, the Analytics coverage gap, and the pipe-gen QoQ trend do not.",
         "note": "This chapter is genuinely mixed: the MuleSoft deal list and October backlog survive a direct query, but the ENTR trend and Analytics coverage-gap insight do not.",
+        "breakdown": {
+          "missing": "The Specialist RLS join behind the Analytics coverage-gap read",
+          "effect": "Elizabeth Lawrence's $1.1K open-pipe warning most likely never appears at all",
+          "thesisTag": "T4",
+          "thesis": "This coverage-gap claim only exists because Specialist and ACV datasets share one certified Cloud taxonomy.",
+          "risk": "Read Elizabeth Lawrence as underperforming rather than under-covered",
+          "trustCost": "A missing warning reads as \"no risk\" — the costliest kind of silence"
+        },
         "phases": {
           "0": {
             "headline": "Data Foundation ENTR's <strong>-48%</strong> story disappears",
@@ -830,7 +862,7 @@ const FALLBACK_BRIEF = {
             "cloud": "AI and Data",
             "cw": 2.149745,
             "op": 1.067198,
-            "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745",
+            "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745 — attributed automatically via Tableau's Specialist RLS, not a manually-updated CRM field.",
             "tipOp": "Paul Burdick (AI and Data) · Open Pipe $1,067,198",
             "tier": "hero",
             "labelValue": "$2.15M",
@@ -871,7 +903,7 @@ const FALLBACK_BRIEF = {
             "cw": 1.707596,
             "op": 0.001104,
             "tipCw": "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596",
-            "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3",
+            "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3. Visible only because Specialist and ACV share one certified Cloud taxonomy.",
             "tier": "gap",
             "labelValue": "$1.1K",
             "labelCaption": "Coverage gap — open pipe",
@@ -999,6 +1031,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "⚪ Mostly unmapped — coverage gap disappears",
         "badgeTip": "Every named-specialist row here depends on the Tableau Specialist RLS dataset. Most could only be approximated from a manually-maintained Org62 field; Elizabeth Lawrence's specific coverage-gap warning would most likely be missing entirely.",
         "note": "Every named-SE row here is now unverifiable at best; Elizabeth Lawrence's coverage-gap flag is the one line the source research names as \"most likely missing entirely.\"",
+        "breakdown": {
+          "missing": "Specialist RLS — the join that makes named-SE closed-won ↔ open-pipe possible",
+          "effect": "13 named specialists collapse into unmapped, unattributed roll-up rows",
+          "thesisTag": "T4",
+          "thesis": "This leaderboard runs on Tableau's shared Cloud taxonomy — Salesforce has no equivalent field.",
+          "risk": "Read strong named performance as weak, faceless roll-up activity",
+          "trustCost": "Losing named attribution quietly erases credit specialists actually earned"
+        },
         "phases": {
           "0": {
             "headline": "Burdick, Leonard, Walcott — unverifiable without Tableau",
@@ -1158,7 +1198,7 @@ const FALLBACK_BRIEF = {
           },
           {
             "label": "Trend",
-            "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%).",
+            "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%). Both Commit figures share the same governed Forecasting SDM definition, so the trend compares like with like.",
             "heroValue": "$198M → $112.4M",
             "heroCaption": "Commit trend — down from FQ2 close",
             "tone": "risk"
@@ -1199,6 +1239,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 Zero Salesforce equivalent",
         "badgeTip": "Salesforce does not store Slack message content. None of these four signals — priorities, performance callouts, trend context, or deal-risk notes — exist as a CRM field.",
         "note": "Every one of this chapter's four signals has zero Salesforce equivalent — the clearest, most complete failure case in the source research.",
+        "breakdown": {
+          "missing": "All 4 signals — Slack message content has zero Salesforce equivalent",
+          "effect": "June's 10%-below-commit finish and TMT's 974%-of-plan quarter both vanish",
+          "thesisTag": "T4",
+          "thesis": "Slack context resolves against Tableau's certified definitions via MCP — Salesforce never sees it at all.",
+          "risk": "Assume the quarter opened clean, missing two live signals that actually matter",
+          "trustCost": "Total silence on 4 real signals reads as \"nothing to report,\" not \"can't see it\""
+        },
         "phases": {
           "0": {
             "headline": "Zero of these signals exist in Salesforce",
@@ -1308,7 +1356,7 @@ const FALLBACK_BRIEF = {
             "label": "$112.4M",
             "caption": "Day-1 Commit anchor",
             "tone": "neutral",
-            "tip": "Day-1 Commit anchor · $112.4M",
+            "tip": "Day-1 Commit anchor · $112.4M — a certified Tableau Forecasting SDM rollup, not Salesforce's per-deal ForecastCategory status.",
             "isTarget": true
           },
           {
@@ -1316,7 +1364,7 @@ const FALLBACK_BRIEF = {
             "label": "$198M",
             "caption": "FQ2 close-day reference",
             "tone": "neutral",
-            "tip": "FQ2 commit reference · $198M"
+            "tip": "FQ2 commit reference · $198M — same governed Commit definition as this quarter's anchor, making the comparison meaningful."
           },
           {
             "value": 20,
@@ -1390,6 +1438,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 Commit figures don't match Salesforce",
         "badgeTip": "The Day-1 Commit ($112.4M) and FQ2 reference ($198M) are Tableau Forecasting SDM rollups with no Salesforce equivalent — the clearest \"different number, not a missing one\" case in the brief.",
         "note": "The Commit figure is this brief's cleanest \"different number, not a missing one\" example.",
+        "breakdown": {
+          "missing": "The governed Commit definition — a Tableau Forecasting SDM rollup",
+          "effect": "$112.4M becomes an unreproducible figure, not simply a smaller correct one",
+          "thesisTag": "T1",
+          "thesis": "ForecastCategory captures one deal's status — the analysis layer, not Salesforce, defines a quarter-level Commit.",
+          "risk": "Anchor the quarter to a fabricated Commit number instead of flagging the gap",
+          "trustCost": "A different-but-confident number costs more than an admitted gap"
+        },
         "phases": {
           "0": {
             "headline": "<strong>$7.07M</strong> is a governed number Salesforce can't produce",
@@ -1498,7 +1554,7 @@ const FALLBACK_BRIEF = {
           {
             "name": "Anthropic Headless",
             "value": "$20.0M",
-            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation.",
+            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation. Stage/Commit status is RLS-scoped to Lenore's hierarchy automatically, the same governance every deal below inherits.",
             "tone": "positive"
           },
           {
@@ -1532,6 +1588,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🟡 Workable, but hierarchy-fragile",
         "badgeTip": "All five deals here are raw Org62 Opportunity records — directly reproducible, but only with hierarchy-scoped SOQL. Unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
         "note": "All five deals here are raw Org62 Opportunity records — reproducible directly, but only with correct hierarchy-scoped SOQL; unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
+        "breakdown": {
+          "missing": "RLS's automatic hierarchy scoping — same dependency as the pipeline table",
+          "effect": "These 5 deals stay correct only if SOQL hierarchy traversal is hand-built right",
+          "thesisTag": "T1",
+          "thesis": "Inherited RLS governance vs. hand-built hierarchy logic, rebuilt in every single query.",
+          "risk": "Silently drop a real risk deal because one sub-org was missed",
+          "trustCost": "A shorter deal list looks clean, not incomplete"
+        },
         "phases": {
           "0": {
             "body": "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31. This record is a direct Org62 read, workable without Tableau — but only if the query correctly scopes to Lenore's hierarchy."
@@ -1628,7 +1692,7 @@ const FALLBACK_BRIEF = {
             ]
           },
           {
-            "tip": "Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS)",
+            "tip": "Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS) — visible because Specialist attribution runs through the same certified Cloud taxonomy as the rest of the brief.",
             "severity": "medium",
             "pos": [
               230,
@@ -1699,6 +1763,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🟡 Mostly intact — 2 of 8 risks need Tableau/Slack",
         "badgeTip": "Six of eight risks are plain Org62 (or prior-run) reads and stay reproducible. The Slack-sourced ENTR dependency and the Tableau Specialist-sourced Analytics coverage-gap risk do not.",
         "note": "Six of eight risks below are reproducible directly from Salesforce Org62. The Slack-sourced ENTR dependency and the Tableau Specialist coverage-gap risk are the two that don't survive.",
+        "breakdown": {
+          "missing": "The Slack-sourced ENTR driver and the Specialist RLS coverage-gap risk",
+          "effect": "2 of these 8 risks — including the Analytics coverage gap — most likely disappear",
+          "thesisTag": "T4",
+          "thesis": "The coverage-gap risk only exists because Specialist and ACV share one certified taxonomy.",
+          "risk": "Call the register \"clean\" at 6 risks instead of the real 8",
+          "trustCost": "A shorter risk register reads as lower risk, not lower visibility"
+        },
         "phases": {
           "0": {
             "headline": "Two of three \"red zone\" items don't survive intact",
@@ -1789,7 +1861,7 @@ const FALLBACK_BRIEF = {
         "flag": {
           "label": "Coverage gap",
           "value": "$423.2M OP",
-          "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating."
+          "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating. Visible only because all four sources resolve against one shared Tableau Cloud taxonomy — the same vocabulary every chapter in this brief uses."
         }
       },
       "directMode": {
@@ -1797,6 +1869,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🔴 3 of 4 sources vanish without Tableau/Slack",
         "badgeTip": "Only the Salesforce Org62 pipeline satellite would exist on its own. Closed ACV, Specialist coverage, and Slack framing all require Tableau semantics or Slack context — and the cross-source coverage-gap flag disappears entirely.",
         "note": "This chapter's entire premise — cross-source synthesis — depends on shared semantic vocabulary. Without it, three of four satellites disconnect and the coverage-gap flag disappears.",
+        "breakdown": {
+          "missing": "The shared Cloud taxonomy tying Tableau, Org62, and Slack into one read",
+          "effect": "3 of 4 sources go dark, and the $423.2M coverage-gap flag disappears with them",
+          "thesisTag": "T3",
+          "thesis": "Tableau is the governance layer federating these platforms — no single source gets there alone.",
+          "risk": "Treat two disconnected numbers as if they told one coherent story",
+          "trustCost": "A synthesis quietly missing 3 of 4 sources still looks like a synthesis"
+        },
         "phases": {
           "0": {
             "headline": "Three of four sources vanish without Tableau",
@@ -1874,7 +1954,7 @@ const FALLBACK_BRIEF = {
             "tip": "4. Advance Green Dot INFA MDM to Commit — $1.6M Stage 03 / Pipeline, Aug 31. Needs a concrete mutual plan in the next 10 days."
           },
           {
-            "tip": "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. Advance with a milestone this month, or move to Q4 now."
+            "tip": "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. Advance with a milestone this month, or move to Q4 now. \"ENTR Strat\" is a certified Tableau segment tag, not an ad hoc list, so targeting stays consistent quarter to quarter."
           },
           {
             "tip": "6. Build Dreamforce pipeline — confirm customer registration targets across TMT Strat and Data Foundation accounts as a demand-gen and deal-acceleration lever."
@@ -1903,6 +1983,14 @@ const FALLBACK_BRIEF = {
         "badgeDirect": "🟡 4 of 6 steps stay actionable",
         "badgeTip": "Steps 1-4 are individual Org62 deals and remain fully actionable. Steps 5-6 lean on Tableau/Slack cloud-and-segment framing that doesn't translate directly to a Salesforce-only view.",
         "note": "4 of 6 steps here are individual Org62 deals and stay fully actionable; the two steps that lean on cloud/segment framing (NVIDIA's \"ENTR Strat\" tag, and the TMT/Data Foundation account split for Dreamforce) don't translate directly.",
+        "breakdown": {
+          "missing": "The \"ENTR Strat\" and \"TMT vs. Data Foundation\" account groupings",
+          "effect": "Steps 5-6 need rebuilding around raw account lists, not certified segments",
+          "thesisTag": "T2",
+          "thesis": "These groupings are context that should carry forward from analysis into action, not restart from zero.",
+          "risk": "Target the wrong accounts for Dreamforce because the segment framing didn't survive",
+          "trustCost": "Confidently wrong targeting wastes the exact effort it claims to focus"
+        },
         "phases": {
           "2": {
             "headline": "Steps 5–6 need reframing without Tableau",
@@ -3347,6 +3435,52 @@ function renderChips(chips, note) {
   return row;
 }
 
+/* Direct-only breakdown card — the second half of the "See it without
+   Tableau's Knowledge Layer" mode. Every chapter's directMode.breakdown
+   carries the same 5-part shape (what's missing, the concrete effect on
+   this brief, which thesis theme the gap traces back to, the bad decision
+   risk, and the trust cost of surfacing a wrong number confidently) so the
+   degraded-mode read is consistently structured chapter to chapter, not a
+   one-off paragraph. Kept as short labeled rows (fragments, not prose) —
+   same "label above short value" idea as the chip system — so it stays
+   legible at 360px without wrapping into a wall of text. Rebuilt on every
+   renderChapterMode() call (see chipsContainer for the same pattern), so
+   toggling modes repeatedly never leaves stale rows behind. */
+const BREAKDOWN_ROWS = [
+  { key: "missing", label: "Missing", rowClass: "db-missing" },
+  { key: "effect", label: "Effect here", rowClass: "db-effect" },
+  { key: "thesis", label: null, rowClass: "db-thesis" },
+  { key: "risk", label: "Risk", rowClass: "db-risk" },
+  { key: "trustCost", label: "Trust cost", rowClass: "db-trust" }
+];
+
+function renderDirectBreakdown(breakdown) {
+  const card = document.createElement("div");
+  card.className = "direct-breakdown-card";
+  const heading = document.createElement("p");
+  heading.className = "db-heading";
+  heading.textContent = "Without Tableau's Knowledge Layer";
+  card.appendChild(heading);
+
+  BREAKDOWN_ROWS.forEach(({ key, label, rowClass }) => {
+    const text = breakdown[key];
+    if (!text) return;
+    const row = document.createElement("div");
+    row.className = `db-row ${rowClass}`;
+    const tag = document.createElement("span");
+    tag.className = "db-tag";
+    tag.textContent = key === "thesis" ? breakdown.thesisTag || "Thesis" : label;
+    const value = document.createElement("span");
+    value.className = "db-text";
+    value.textContent = text;
+    row.appendChild(tag);
+    row.appendChild(value);
+    card.appendChild(row);
+  });
+
+  return card;
+}
+
 /* Chapter-level trust badge — the "trust signal on every row" ask.
    Trusted mode always reads 🟢 (governed regardless of underlying source,
    since even Org62 direct reads made through the trusted Tableau MCP path
@@ -3436,7 +3570,7 @@ function buildChapters(chapters) {
       <div class="detail-standfirst"><span class="standfirst-eyebrow">In short</span><p class="standfirst-text"></p></div>
       <p class="detail-brief"></p>
       <p class="detail-paragraph"></p>
-      <p class="detail-direct-note"></p>
+      <div class="direct-breakdown"></div>
       <div class="detail-meta"><div class="phase-track"><div class="phase-fill"></div></div></div>
     `;
 
@@ -3475,7 +3609,7 @@ function buildChapters(chapters) {
       standfirstEl: detailCol.querySelector(".standfirst-text"),
       detailBriefEl: detailCol.querySelector(".detail-brief"),
       paragraphEl: detailCol.querySelector(".detail-paragraph"),
-      notesEl: detailCol.querySelector(".detail-direct-note"),
+      breakdownEl: detailCol.querySelector(".direct-breakdown"),
       fillEl: detailCol.querySelector(".phase-fill"),
       dot,
       update: null,
@@ -3551,10 +3685,10 @@ function renderChapterMode(entry) {
     if (i < eff.phases.length - 1) entry.paragraphEl.appendChild(document.createTextNode(" "));
   });
 
-  entry.notesEl.textContent =
-    state.mode === "direct"
-      ? (dm && dm.note) || "Direct-only mode: semantic normalization skipped — compare only, not a decision source."
-      : "";
+  entry.breakdownEl.innerHTML = "";
+  if (state.mode === "direct" && dm && dm.breakdown) {
+    entry.breakdownEl.appendChild(renderDirectBreakdown(dm.breakdown));
+  }
 
   updateTrustBadge(entry);
 }
@@ -3725,9 +3859,9 @@ function setMode(mode) {
   if (state.mode === mode) return;
   state.mode = mode;
   document.body.classList.toggle("direct-mode", mode === "direct");
-  modeBadge.textContent = mode === "trusted" ? "Trusted · Tableau MCP" : "Direct-only · Ungoverned";
+  modeBadge.textContent = mode === "trusted" ? "Trusted · Tableau MCP" : "Direct-only · No Knowledge Layer";
   modeBadge.classList.toggle("direct", mode === "direct");
-  toggleBtn.textContent = mode === "trusted" ? "See it without governance" : "Return to trusted view";
+  toggleBtn.textContent = mode === "trusted" ? "See it without Tableau's Knowledge Layer" : "Return to trusted view";
   // Every chapter is content-reactive to mode: re-renders its chart from
   // merged trusted/direct metrics (preserving whatever autoplay phase it's
   // currently on), its chips, its headline/paragraph copy, and its trust

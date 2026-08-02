@@ -821,17 +821,70 @@ body {
   }
 }
 
-.detail-direct-note {
+/* Direct-only breakdown card — the structured "what breaks, why, and what
+   it costs" component that replaces a single italic note in direct-only
+   mode (see renderDirectBreakdown in app.js). Rows are stacked
+   label-over-text fragments (not prose sentences) so the card stays
+   legible without horizontal overflow all the way down to 360px. */
+.direct-breakdown {
   display: none;
-  margin: 1rem 0 0;
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #b5432b;
-  line-height: 1.5;
 }
 
-body.direct-mode .detail-direct-note {
+body.direct-mode .direct-breakdown {
   display: block;
+  margin-top: 1rem;
+}
+
+.direct-breakdown-card {
+  border-radius: 12px;
+  border: 1px solid rgba(181, 67, 43, 0.25);
+  background: rgba(181, 67, 43, 0.045);
+  padding: 0.8rem 0.95rem 0.9rem;
+}
+
+.db-heading {
+  margin: 0 0 0.55rem;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b5432b;
+}
+
+.db-row {
+  padding: 0.4rem 0;
+  border-top: 1px solid rgba(181, 67, 43, 0.14);
+}
+
+.db-row:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.db-tag {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #8a4a1f;
+  background: rgba(181, 67, 43, 0.12);
+  padding: 0.14rem 0.45rem;
+  border-radius: 100px;
+  margin-bottom: 0.28rem;
+}
+
+.db-row.db-thesis .db-tag {
+  color: var(--chapter-accent, var(--accent));
+  background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 18%, transparent);
+}
+
+.db-text {
+  display: block;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  color: var(--ink-soft);
 }
 
 .detail-meta {
@@ -1083,5 +1136,11 @@ body.direct-mode .topbar-dot {
   .ghost-btn {
     font-size: 0.72rem;
     padding: 0.45rem 0.85rem;
+  }
+  .direct-breakdown-card {
+    padding: 0.7rem 0.8rem 0.8rem;
+  }
+  .db-text {
+    font-size: 0.74rem;
   }
 }

@@ -30,9 +30,9 @@ as you reach each section — modeled on [Flourish](https://flourish.studio)'s s
   click any dot to jump there.
 - Every chart has a small **`i` info trigger** (hover or tap) that surfaces freshness, source,
   dashboard, and datasource — the trust metadata lives in a tooltip, never on the main canvas.
-- The **"See it without governance"** toggle in the top bar re-labels the whole brief as an
-  ungoverned, direct-only pass: charts desaturate, the accent shifts to a warning red, and captions
-  flag the unverified path — a fast way to show what's lost without semantic governance.
+- The **"See it without Tableau's Knowledge Layer"** toggle in the top bar re-labels the whole brief
+  as an ungoverned, direct-only pass: charts desaturate, the accent shifts to a warning red, and
+  captions flag the unverified path — a fast way to show what's lost without Tableau's semantic layer.
 
 11 distinct chart types are used (bubble cluster, radial progress rings, lollipop/dot-stem, heat
 grid, bump/slope dots, timeline, animated trend line, stage ladder, severity matrix, network hub,
@@ -53,7 +53,7 @@ data/
                                # SDM utterances, and SOQL templates
 ```
 
-A small **data badge** in the top bar (next to the governance toggle) shows which mode is active —
+A small **data badge** in the top bar (next to the Knowledge Layer toggle) shows which mode is active —
 "Mock snapshot" today, "Live · Tableau MCP" once switched over — sourced from `meta.dataMode` in
 `brief.json`.
 
@@ -114,7 +114,7 @@ Then open `http://localhost:8765/index.html` and scroll.
 3. **Introduce trust differentiation**
    Hover the `i` on any chart to reveal source, dashboard, and freshness.
 4. **Prove semantic governance**
-   Flip "See it without governance" to show the same brief stripped of Tableau's semantic layer.
+   Flip "See it without Tableau's Knowledge Layer" to show the same brief stripped of Tableau's semantic layer.
 5. **Show blended intelligence**
    Point out sections that fuse Tableau, Salesforce Org62, and Slack in one read (Synthesis,
    Slack Signals, Risk Register).
@@ -127,7 +127,7 @@ Then open `http://localhost:8765/index.html` and scroll.
 - "This number is certified, not computed ad hoc in this dashboard."
 - "Anyone viewing this sees the same KPI definition and grain."
 - "I can share this confidently because lineage and freshness are explicit — hover to check."
-- "Watch what happens when I strip out governance." *(toggle direct-only mode)*
+- "Watch what happens when I strip out Tableau's Knowledge Layer." *(toggle direct-only mode)*
 - "The visual layer is cloud-native, but trust comes from Tableau semantics."
 
 ## Optional next prototype enhancements
