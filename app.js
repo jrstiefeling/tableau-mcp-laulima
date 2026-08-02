@@ -53,6 +53,100 @@ function tintHex(hex, alphaHex) {
   return `${hex}${alphaHex}`;
 }
 
+/* --------------------------- Direct-mode trust tiers --------------------- */
+/* Every chart element can carry a "directTier" ("yellow" | "red" | "grey")
+   sourced from a chapter's directMode.metrics overrides (see
+   data/brief.json). These map to the research's four-tier legend:
+     🟢 Live, governed, sourced        — trusted mode only, never a tier here
+     🟡 Available but ungoverned       — yellow
+     🔴 Not available / wrong number   — red
+     ⚪ Requires manual reconstruction — grey (rendered hollow/dashed)
+   applyDirectTier mutates a shape's attrs in place after its normal
+   phase-state attrs have been applied, so tiered elements read as visually
+   distinct (recolored, or hollowed-out with a dashed stroke) regardless of
+   which chart type renders them. */
+
+const DIRECT_TIER_COLORS = { yellow: "#c98a1f", red: "#b5432b", grey: "#9aa6b2" };
+
+function applyDirectTier(node, tier, opts = {}) {
+  if (!tier) {
+    if (opts.clearWhenAbsent) setAttrs(node, { "stroke-dasharray": null });
+    return;
+  }
+  const color = DIRECT_TIER_COLORS[tier] || DIRECT_TIER_COLORS.grey;
+  if (tier === "grey") {
+    setAttrs(node, {
+      fill: opts.strokeShape ? "none" : "#eef0f3",
+      stroke: color,
+      "stroke-width": opts.strokeWidth || 2,
+      "stroke-dasharray": "4 3",
+      opacity: opts.opacity ?? 0.55
+    });
+  } else {
+    setAttrs(node, {
+      fill: opts.strokeShape ? "none" : color,
+      stroke: opts.strokeShape ? color : "none",
+      "stroke-width": opts.strokeShape ? opts.strokeWidth || 3 : 0,
+      "stroke-dasharray": null,
+      opacity: opts.opacity ?? 0.82
+    });
+  }
+}
+
+/* Generic deep-merge for a chapter's directMode.metrics overrides onto its
+   trusted metrics. Arrays are merged index-wise via a sparse {"0": {...}}
+   map (partial field overrides, or a full replacement value at that index)
+   so chapter authors only need to specify what actually changes; a plain
+   array value instead replaces the whole array (used for e.g. chip lists
+   swapped wholesale). Plain objects merge key-by-key recursively. Anything
+   else is a full scalar replacement. */
+function applyDirectOverrides(base, overrides) {
+  if (overrides === undefined) return base;
+  if (Array.isArray(base)) {
+    if (Array.isArray(overrides)) return overrides;
+    if (overrides && typeof overrides === "object") {
+      return base.map((item, i) => {
+        const o = overrides[String(i)];
+        if (o === undefined) return item;
+        if (o && typeof o === "object" && !Array.isArray(o) && item && typeof item === "object") {
+          return { ...item, ...o };
+        }
+        return o;
+      });
+    }
+    return base;
+  }
+  if (base && typeof base === "object" && overrides && typeof overrides === "object") {
+    const merged = { ...base };
+    Object.keys(overrides).forEach((k) => {
+      merged[k] = applyDirectOverrides(base[k], overrides[k]);
+    });
+    return merged;
+  }
+  return overrides;
+}
+
+function buildEffectiveChapter(chapter, mode) {
+  if (mode !== "direct" || !chapter.directMode) return chapter;
+  const dm = chapter.directMode;
+  const phases = applyDirectOverrides(chapter.phases, dm.phases);
+  const metrics = applyDirectOverrides(chapter.metrics || {}, dm.metrics || {});
+  return { ...chapter, phases, metrics };
+}
+
+/* Chapters whose directMode.tier is a single value (not "mixed") get their
+   whole chart's primary accent swapped to that tier's color — a strong,
+   uniform visual signal for chapters that are wholesale one tier ("q2" and
+   "deals" are workable-but-ungoverned yellow; "slack" is a hard red wipe).
+   "mixed" chapters keep their normal accent and rely on per-element
+   directTier overrides instead, since only specific rows/shapes change. */
+function resolveRenderAccent(chapter, mode) {
+  if (mode !== "direct" || !chapter.directMode) return chapter.accent;
+  const tier = chapter.directMode.tier;
+  if (tier && tier !== "mixed" && DIRECT_TIER_COLORS[tier]) return DIRECT_TIER_COLORS[tier];
+  return chapter.accent;
+}
+
 /* --------------------------- Chapter copy + data ------------------------ */
 /* Content and per-chart metrics live in data/brief.json so the brief can be
    regenerated from live Tableau MCP / Salesforce Org62 / Slack sources
@@ -76,1027 +170,1577 @@ const CHART_RENDERERS = {
 };
 
 const FALLBACK_BRIEF = {
-  meta: {
-    subjectName: "Lenore Lang",
-    subjectTitle: "EVP, Sales",
-    fiscalPeriod: "FQ3 FY2027",
-    generatedAt: "2026-08-01T14:25:00-07:00",
-    dataMode: "mock",
-    dataModeLabel: "Mock snapshot",
-    note: "Illustrative snapshot mirroring the Aug 1 Lenore Lang brief. See data/tableau-source-catalog.json for the live-query runbook that regenerates this file from Tableau MCP + Salesforce Org62 + Slack."
+  "meta": {
+    "subjectName": "Lenore Lang",
+    "subjectTitle": "EVP, Sales",
+    "fiscalPeriod": "FQ3 FY2027",
+    "generatedAt": "2026-08-01T14:25:00-07:00",
+    "dataMode": "mock",
+    "dataModeLabel": "Mock snapshot",
+    "note": "Illustrative snapshot mirroring the Aug 1 Lenore Lang brief. See data/tableau-source-catalog.json for the live-query runbook that regenerates this file from Tableau MCP + Salesforce Org62 + Slack."
   },
-  chapters: [
+  "chapters": [
     {
-      id: "exec",
-      accent: "#4C6FFF",
-      kicker: "Executive Summary",
-      title: "Day 1 foundation is strong but concentrated",
-      freshness: "Aug 1, 2026 · 2:25 PM PT",
-      source: "Tableau ACV + Specialist + Org62 + Slack",
-      dashboard: "EVP, Sales Intelligence Brief",
-      datasource: "Combined Tableau RLS + Org62 + Slack signals",
-      chartType: "bubbles",
-      phases: [
+      "id": "exec",
+      "accent": "#4C6FFF",
+      "kicker": "Executive Summary",
+      "title": "Day 1 foundation is strong but concentrated",
+      "freshness": "Aug 1, 2026 · 2:25 PM PT",
+      "source": "Tableau ACV + Specialist + Org62 + Slack",
+      "dashboard": "EVP, Sales Intelligence Brief",
+      "datasource": "Combined Tableau RLS + Org62 + Slack signals",
+      "chartType": "bubbles",
+      "phases": [
         {
-          headline: "Day 1 opens at <strong>$7.07M</strong> closed ACV",
-          body: "Lenore starts Q3 with $7.07M in Day-1 closed ACV, led by a $3.25M Other/ENTR line and $1.91M in Slack/ENTR — a credible pull-forward foundation, but concentrated in a few lines."
+          "headline": "Day 1 opens at <strong>$7.07M</strong> closed ACV",
+          "body": "Lenore starts Q3 with $7.07M in Day-1 closed ACV, led by a $3.25M Other/ENTR line and $1.91M in Slack/ENTR — a credible pull-forward foundation, but concentrated in a few lines."
         },
         {
-          headline: "Confidence rides on two signals",
-          body: "Named specialists are already producing: Paul Burdick ($2.15M), Lauren Leonard ($1.87M), and Todd Walcott ($1.83M) lead — but roll-up rows like Sales ($13.9M) and Other ($15.6M) dwarf named attribution this early."
+          "headline": "Confidence rides on two signals",
+          "body": "Named specialists are already producing: Paul Burdick ($2.15M), Lauren Leonard ($1.87M), and Todd Walcott ($1.83M) lead — but roll-up rows like Sales ($13.9M) and Other ($15.6M) dwarf named attribution this early."
         },
         {
-          headline: "Quality of progression decides August",
-          body: "TMT carried June with a historic Strat spike (+1070% Y/Y) while Data Foundation ran an ENTR headwind (-48% Y/Y) — August's progression quality, not pipeline volume, decides whether the two portfolios balance."
+          "headline": "Quality of progression decides August",
+          "body": "TMT carried June with a historic Strat spike (+1070% Y/Y) while Data Foundation ran an ENTR headwind (-48% Y/Y) — August's progression quality, not pipeline volume, decides whether the two portfolios balance."
         }
       ],
-      metrics: {
-        closedACVLabel: "$7.07M",
-        commitACVLabel: "$112.4M",
-        entrDeclineLabel: "-48% Y/Y",
-        tips: {
-          c1: "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M",
-          c2: "Day-1 Commit · $112.4M vs. FQ2 close-day Commit $198.0M reference anchor",
-          c3: "Data Foundation ENTR -48% Y/Y in June, vs. TMT Strat +1070% Y/Y spike",
-          c4: "Top named specialists: Burdick $2.15M · Leonard $1.87M · Walcott $1.83M — but roll-ups (Sales $13.9M, Other $15.6M, Service $6.2M, Integration $4.4M) still dwarf named attribution"
+      "metrics": {
+        "closedACVLabel": "$7.07M",
+        "commitACVLabel": "$112.4M",
+        "entrDeclineLabel": "-48% Y/Y",
+        "tips": {
+          "c1": "Day-1 closed ACV · $7.07M — led by Other/ENTR $3.25M + Slack/ENTR $1.91M",
+          "c2": "Day-1 Commit · $112.4M vs. FQ2 close-day Commit $198.0M reference anchor",
+          "c3": "Data Foundation ENTR -48% Y/Y in June, vs. TMT Strat +1070% Y/Y spike",
+          "c4": "Top named specialists: Burdick $2.15M · Leonard $1.87M · Walcott $1.83M — but roll-ups (Sales $13.9M, Other $15.6M, Service $6.2M, Integration $4.4M) still dwarf named attribution"
         },
-        chips: [
+        "chips": [
           {
-            label: "Q3 priority",
-            value: "Run rate discipline"
+            "label": "Q3 priority",
+            "value": "Run rate discipline"
           },
           {
-            label: "Q3 priority",
-            value: "Core Cloud recovery"
+            "label": "Q3 priority",
+            "value": "Core Cloud recovery"
           },
           {
-            label: "Q3 priority",
-            value: "100% pipe gen"
+            "label": "Q3 priority",
+            "value": "100% pipe gen"
           },
           {
-            label: "Q3 priority",
-            value: "Dreamforce execution"
+            "label": "Q3 priority",
+            "value": "Dreamforce execution"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 Most signals need Tableau or Slack",
+        "badgeTip": "Closed ACV's formula, the Commit anchor, named-specialist attribution, and the Slack-sourced Strat/ENTR narrative all require Tableau semantics or Slack context Salesforce doesn't store.",
+        "note": "3 of 4 headline signals here have no reliable Salesforce-only equivalent — Org62 alone would surface a smaller, unlabeled number with no narrative.",
+        "phases": {
+          "0": {
+            "headline": "Day 1 opens at <strong>$7.07M</strong> — a number Salesforce can't produce",
+            "body": "Org62 has no governed \"ACV\" field: Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist on Opportunity with no definition of which one is \"ACV.\" A Salesforce-only brief would guess at a formula, or skip the number entirely."
+          },
+          "1": {
+            "headline": "Named-specialist confidence disappears with Tableau",
+            "body": "Burdick ($2.15M), Leonard ($1.87M), and Walcott ($1.83M) come from the Tableau Specialist RLS dataset. In Org62 alone, SpecialistForecast__c is manually maintained with variable completeness — most of this ACV would show as unmapped roll-up, not named reps."
+          },
+          "2": {
+            "headline": "The Strat spike and ENTR headwind vanish entirely",
+            "body": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind are both Slack-sourced. Salesforce contains zero record of either — a direct-only brief would say nothing about why August's progression quality matters."
+          }
+        },
+        "metrics": {
+          "directTiers": {
+            "c1": "grey",
+            "c2": "red",
+            "c3": "red",
+            "c4": "grey"
+          },
+          "tips": {
+            "c1": "⚪ Direct mode: \"ACV\" isn't a Salesforce field. Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all exist on Opportunity with no definition of which is \"ACV\" — this $7.07M total can't be reliably reproduced.",
+            "c2": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup. Salesforce's ForecastCategory field captures per-deal status, not a quarter-level Commit total with this definition — a different number, not just an unavailable one.",
+            "c3": "🔴 Direct mode: zero Salesforce equivalent. The -48% Y/Y ENTR headwind and +1070% Y/Y TMT Strat spike are Slack-sourced narrative, not CRM fields.",
+            "c4": "⚪ Direct mode: SpecialistForecast__c is a manually-maintained custom object with variable completeness — most of this ACV would show as unmapped roll-up, not named specialists."
+          },
+          "chips": {
+            "0": {
+              "value": "∅ Slack-only, no CRM field",
+              "directTier": "red",
+              "tip": "🔴 Data Foundation's Q3 priorities were posted to Slack on Jul 2 — Org62 has no object that stores strategic priority statements."
+            },
+            "1": {
+              "value": "∅ Slack-only, no CRM field",
+              "directTier": "red",
+              "tip": "🔴 TMT's Q3 priorities are Slack-sourced, same as Data Foundation's — no Salesforce equivalent."
+            },
+            "2": {
+              "value": "Partially inferable from Org62 pipeline",
+              "directTier": "yellow",
+              "tip": "🟡 Pipe-gen volume can be approximated from raw Org62 opportunity creation dates, but the \"100%\" target itself is a Slack-stated goal with no CRM record."
+            },
+            "3": {
+              "value": "∅ Slack-only, no CRM field",
+              "directTier": "red",
+              "tip": "🔴 Dreamforce execution as a stated Q3 priority is Slack-sourced."
+            }
+          }
+        }
       }
     },
     {
-      id: "q1",
-      accent: "#00B8A9",
-      kicker: "Q1 · Cloud + Segment Mix",
-      title: "ENTR dominates with ~90% of closed ACV",
-      freshness: "Aug 1, 2026",
-      source: "Tableau Closed Business ACV (RLS)",
-      dashboard: "Closed Business ACV",
-      datasource: "Tableau ACV RLS",
-      chartType: "radialRings",
-      phases: [
+      "id": "q1",
+      "accent": "#00B8A9",
+      "kicker": "Q1 · Cloud + Segment Mix",
+      "title": "ENTR dominates with ~90% of closed ACV",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau Closed Business ACV (RLS)",
+      "dashboard": "Closed Business ACV",
+      "datasource": "Tableau ACV RLS",
+      "chartType": "radialRings",
+      "phases": [
         {
-          headline: "<strong>$7.07M</strong> closed across all clouds",
-          body: "Total Day-1 closed ACV is $7.07M across 15 cloud/segment lines, headed by Other/ENTR ($3.25M) and Slack/ENTR ($1.91M)."
+          "headline": "<strong>$7.07M</strong> closed across all clouds",
+          "body": "Total Day-1 closed ACV is $7.07M across 15 cloud/segment lines, headed by Other/ENTR ($3.25M) and Slack/ENTR ($1.91M)."
         },
         {
-          headline: "ENTR carries <strong>90%</strong> of the total",
-          body: "ENTR contributes about $6.35M while CMRCL contributes roughly $719K — Analytics is entirely CMRCL at $115K, worth watching as a Q4 specialist-coverage question."
+          "headline": "ENTR carries <strong>90%</strong> of the total",
+          "body": "ENTR contributes about $6.35M while CMRCL contributes roughly $719K — Analytics is entirely CMRCL at $115K, worth watching as a Q4 specialist-coverage question."
         },
         {
-          headline: "Six ENTR lines hold the total",
-          body: "Other, Slack, Marketing, Sales, Salesforce Platform, and Service make up ENTR's $6.35M, with Other/ENTR alone requiring Finplan normalization as a likely multi-cloud line."
+          "headline": "Six ENTR lines hold the total",
+          "body": "Other, Slack, Marketing, Sales, Salesforce Platform, and Service make up ENTR's $6.35M, with Other/ENTR alone requiring Finplan normalization as a likely multi-cloud line."
         }
       ],
-      metrics: {
-        totalACV: 7.07,
-        totalACVLabel: "$7.07M",
-        totalTip: "Total Day-1 closed ACV · $7.07M across 15 cloud/segment lines",
-        entrFrac: 0.9,
-        entrLabel: "ENTR · $6.35M (90%)",
-        cmrclLabel: "CMRCL · $719K (10%)",
-        labels: [
+      "metrics": {
+        "totalACV": 7.07,
+        "totalACVLabel": "$7.07M",
+        "totalTip": "Total Day-1 closed ACV · $7.07M across 15 cloud/segment lines",
+        "entrFrac": 0.9,
+        "entrLabel": "ENTR · $6.35M (90%)",
+        "cmrclLabel": "CMRCL · $719K (10%)",
+        "labels": [
           "$7.07M",
           "90% / 10%",
           "Cloud mix"
         ],
-        subs: [
+        "subs": [
           "Total closed ACV",
           "ENTR vs CMRCL",
           "within ENTR"
         ],
-        subRings: [
+        "subRings": [
           {
-            frac: 0.5117,
-            tone: "accent",
-            tip: "Other/ENTR · $3,247,533 (51% of ENTR) — likely a multi-cloud line, needs Finplan normalization"
+            "frac": 0.5117,
+            "tone": "accent",
+            "tip": "Other/ENTR · $3,247,533 (51% of ENTR) — likely a multi-cloud line, needs Finplan normalization"
           },
           {
-            frac: 0.3011,
-            tone: "light",
-            tip: "Slack/ENTR · $1,911,461 (30% of ENTR)"
+            "frac": 0.3011,
+            "tone": "light",
+            "tip": "Slack/ENTR · $1,911,461 (30% of ENTR)"
           },
           {
-            frac: 0.0915,
-            tone: "faint",
-            tip: "Marketing/ENTR · $580,968 (9% of ENTR)"
+            "frac": 0.0915,
+            "tone": "faint",
+            "tip": "Marketing/ENTR · $580,968 (9% of ENTR)"
           },
           {
-            frac: 0.0513,
-            tone: "grey",
-            tip: "Sales/ENTR · $325,843 (5% of ENTR)"
+            "frac": 0.0513,
+            "tone": "grey",
+            "tip": "Sales/ENTR · $325,843 (5% of ENTR)"
           },
           {
-            frac: 0.0252,
-            tone: "faint",
-            tip: "Salesforce Platform/ENTR · $159,895 (3% of ENTR)"
+            "frac": 0.0252,
+            "tone": "faint",
+            "tip": "Salesforce Platform/ENTR · $159,895 (3% of ENTR)"
           },
           {
-            frac: 0.0194,
-            tone: "grey",
-            tip: "Service/ENTR · $123,435 (2% of ENTR)"
+            "frac": 0.0194,
+            "tone": "grey",
+            "tip": "Service/ENTR · $123,435 (2% of ENTR)"
           }
         ],
-        chips: [
+        "chips": [
           {
-            label: "Sales/CMRCL",
-            value: "$203,778"
+            "label": "Sales/CMRCL",
+            "value": "$203,778"
           },
           {
-            label: "Service/CMRCL",
-            value: "$198,438"
+            "label": "Service/CMRCL",
+            "value": "$198,438"
           },
           {
-            label: "Platform/CMRCL",
-            value: "$140,934"
+            "label": "Platform/CMRCL",
+            "value": "$140,934"
           },
           {
-            label: "Analytics/CMRCL",
-            value: "$115,000"
+            "label": "Analytics/CMRCL",
+            "value": "$115,000"
           },
           {
-            label: "Marketing/CMRCL",
-            value: "$30,250"
+            "label": "Marketing/CMRCL",
+            "value": "$30,250"
           },
           {
-            label: "Slack/CMRCL",
-            value: "$28,144"
+            "label": "Slack/CMRCL",
+            "value": "$28,144"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 \"Other\" and \"Analytics\" lines break",
+        "badgeTip": "The ENTR/CMRCL segment split holds up reasonably well, but the two most specific insights — the Other/ENTR line and the Analytics/CMRCL split — depend on Tableau's APM L1 cloud taxonomy, which has no Salesforce field equivalent.",
+        "note": "The two starred lines below — Other/ENTR and Analytics/CMRCL — are the exact \"would have been wrong or missing\" cases named in the source research.",
+        "phases": {
+          "0": {
+            "headline": "<strong>$7.07M</strong> assumes a formula Salesforce doesn't define",
+            "body": "Total closed ACV of $7.07M assumes a governed formula. Org62 has four different Amount-like fields on Opportunity; without the Tableau SDM, this total is ambiguous or must be estimated with a formula that varies by deal type."
+          },
+          "1": {
+            "headline": "ENTR/CMRCL holds up, but \"Analytics\" breaks",
+            "body": "The ENTR vs. CMRCL segment split is workable from an Account field — but Analytics' $115K, entirely CMRCL, is only correct because Tableau's APM L1 taxonomy groups the right product codes. A Product Family query in Org62 would likely split this differently, or not flag it as a Q4 specialist question at all."
+          },
+          "2": {
+            "headline": "\"Other/ENTR\" $3.25M is functionally invisible",
+            "body": "Other is a Tableau APM L1 residual bucket with no Salesforce field equivalent — the largest single Day-1 ACV line would not appear in a Salesforce-only query at all, let alone with the note that it likely needs Finplan normalization as a multi-cloud line."
+          }
+        },
+        "metrics": {
+          "subRings": {
+            "0": {
+              "directTier": "grey",
+              "tip": "⚪ Direct mode: \"Other\" is a Tableau APM L1 residual bucket — no equivalent grouping field exists on Salesforce Opportunity. This $3.25M line would be invisible or need manual multi-cloud reconstruction, with no basis for the \"likely a multi-cloud line\" observation."
+            }
+          },
+          "chips": {
+            "3": {
+              "value": "$115,000 — split unverifiable",
+              "directTier": "red",
+              "tip": "🔴 Direct mode: \"Analytics is entirely CMRCL\" requires APM L1 taxonomy. A Salesforce-only query grouping by Product Family would return a different, likely incorrect split — or miss the observation entirely."
+            }
+          }
+        }
       }
     },
     {
-      id: "q2",
-      accent: "#FF6B6B",
-      kicker: "Q2 · Open Pipeline Concentration",
-      title: "Large August deals carry quarter-shaping risk",
-      freshness: "Aug 1, 2026",
-      source: "Salesforce Org62",
-      dashboard: "TMT hierarchy opportunity view",
-      datasource: "Org62 opportunities",
-      chartType: "lollipop",
-      phases: [
+      "id": "q2",
+      "accent": "#FF6B6B",
+      "kicker": "Q2 · Open Pipeline Concentration",
+      "title": "Large August deals carry quarter-shaping risk",
+      "freshness": "Aug 1, 2026",
+      "source": "Salesforce Org62",
+      "dashboard": "TMT hierarchy opportunity view",
+      "datasource": "Org62 opportunities",
+      "chartType": "lollipop",
+      "phases": [
         {
-          headline: "Top 15 deals, <strong>$142.1M</strong> combined",
-          body: "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals."
+          "headline": "Top 15 deals, <strong>$142.1M</strong> combined",
+          "body": "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals."
         },
         {
-          headline: "Two Commit deals anchor August",
-          body: "Anthropic Headless ($20.0M) and Uber CSG ($9.4M, Sep 25) are the only two Commit-category deals — three more August deals total $45.2M in Best Case/Pipeline, with no near-term backstop if either Commit deal slips."
+          "headline": "Two Commit deals anchor August",
+          "body": "Anthropic Headless ($20.0M) and Uber CSG ($9.4M, Sep 25) are the only two Commit-category deals — three more August deals total $45.2M in Best Case/Pipeline, with no near-term backstop if either Commit deal slips."
         },
         {
-          headline: "Uber and DoorDash need to move",
-          body: "Uber Renewal sits at Stage 01 with an Aug 31 close — a stage/date misalignment — while DoorDash's Stage 02/Best Case needs meaningful progression this month to stay credible."
+          "headline": "Uber and DoorDash need to move",
+          "body": "Uber Renewal sits at Stage 01 with an Aug 31 close — a stage/date misalignment — while DoorDash's Stage 02/Best Case needs meaningful progression this month to stay credible."
         }
       ],
-      metrics: {
-        maxScale: 21.1,
-        deals: [
+      "metrics": {
+        "maxScale": 21.1,
+        "deals": [
           {
-            name: "Uber Renewal 25 SFA",
-            value: 21.1,
-            tip: "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Close Aug 31 — largest deal, but stage/date misaligned",
-            emphasis: [
+            "name": "Uber Renewal 25 SFA",
+            "value": 21.1,
+            "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Close Aug 31 — largest deal, but stage/date misaligned",
+            "emphasis": [
               1,
               0,
               1
             ]
           },
           {
-            name: "Anthropic Headless Early Renewal",
-            value: 20,
-            tip: "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Close Aug 31 — highest-urgency committable deal",
-            emphasis: [
+            "name": "Anthropic Headless Early Renewal",
+            "value": 20,
+            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Close Aug 31 — highest-urgency committable deal",
+            "emphasis": [
               1,
               1,
               0
             ]
           },
           {
-            name: "DoorDash Renewals Off Cycle",
-            value: 18.4,
-            tip: "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Close Aug 31 — needs stage progression this month",
-            emphasis: [
+            "name": "DoorDash Renewals Off Cycle",
+            "value": 18.4,
+            "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Close Aug 31 — needs stage progression this month",
+            "emphasis": [
               1,
               0,
               1
             ]
           },
           {
-            name: "Thomson Reuters Renewal 10 SFA",
-            value: 13.4,
-            tip: "Thomson Reuters Renewal 10 SFA · $13.4M · Stage 02 / Best Case · Close Oct 31",
-            emphasis: [
+            "name": "Thomson Reuters Renewal 10 SFA",
+            "value": 13.4,
+            "tip": "Thomson Reuters Renewal 10 SFA · $13.4M · Stage 02 / Best Case · Close Oct 31",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Apple - Retail SMB Transformation",
-            value: 9.8,
-            tip: "Apple - Retail SMB Transformation - CSG · $9.8M · Stage 03 / Proposal · Close Oct 28",
-            emphasis: [
+            "name": "Apple - Retail SMB Transformation",
+            "value": 9.8,
+            "tip": "Apple - Retail SMB Transformation - CSG · $9.8M · Stage 03 / Proposal · Close Oct 28",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Uber - Sales Transformation & RCA Migration",
-            value: 9.4,
-            tip: "Uber - Sales Transformation & RCA Migration - CSG · $9.4M · Stage 03 / Proposal · Commit · Close Sep 25 — 2nd Commit-category deal",
-            emphasis: [
+            "name": "Uber - Sales Transformation & RCA Migration",
+            "value": 9.4,
+            "tip": "Uber - Sales Transformation & RCA Migration - CSG · $9.4M · Stage 03 / Proposal · Commit · Close Sep 25 — 2nd Commit-category deal",
+            "emphasis": [
               0,
               1,
               0
             ]
           },
           {
-            name: "WarnerMedia Renewal 44 SFA",
-            value: 8.1,
-            tip: "WarnerMedia Renewal 44 SFA · $8.1M · Stage 02 / Negotiate · Best Case · Close Oct 7",
-            emphasis: [
+            "name": "WarnerMedia Renewal 44 SFA",
+            "value": 8.1,
+            "tip": "WarnerMedia Renewal 44 SFA · $8.1M · Stage 02 / Negotiate · Best Case · Close Oct 7",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Apple - Retail Sales & Service",
-            value: 7.6,
-            tip: "Apple - Retail - Sales & Service (Sugar Replacement) · $7.6M · Stage 04 / Confirming · Best Case · Close Oct 31",
-            emphasis: [
+            "name": "Apple - Retail Sales & Service",
+            "value": 7.6,
+            "tip": "Apple - Retail - Sales & Service (Sugar Replacement) · $7.6M · Stage 04 / Confirming · Best Case · Close Oct 31",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Sophos Limited Renewal",
-            value: 6.6,
-            tip: "Sophos Limited Renewal · $6.6M · Stage 01 / Initiate · Pipeline · Close Oct 10",
-            emphasis: [
+            "name": "Sophos Limited Renewal",
+            "value": 6.6,
+            "tip": "Sophos Limited Renewal · $6.6M · Stage 01 / Initiate · Pipeline · Close Oct 10",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Panasonic Blue Yonder Renewals",
-            value: 6.3,
-            tip: "Panasonic Blue Yonder Renewals · $6.3M · Stage 01 / Initiate · Pipeline · Close Aug 31",
-            emphasis: [
+            "name": "Panasonic Blue Yonder Renewals",
+            "value": 6.3,
+            "tip": "Panasonic Blue Yonder Renewals · $6.3M · Stage 01 / Initiate · Pipeline · Close Aug 31",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Anthropic Renewal 2765 SFA",
-            value: 6.1,
-            tip: "Anthropic Renewal 2765 SFA · $6.1M · Stage 02 / Negotiate · Best Case · Close Oct 13",
-            emphasis: [
+            "name": "Anthropic Renewal 2765 SFA",
+            "value": 6.1,
+            "tip": "Anthropic Renewal 2765 SFA · $6.1M · Stage 02 / Negotiate · Best Case · Close Oct 13",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Verizon Connect RFP",
-            value: 6,
-            tip: "Verizon Connect RFP - CSG · $6.0M · Stage 02 / Scoping · Best Case · Close Oct 30",
-            emphasis: [
+            "name": "Verizon Connect RFP",
+            "value": 6,
+            "tip": "Verizon Connect RFP - CSG · $6.0M · Stage 02 / Scoping · Best Case · Close Oct 30",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "NVIDIA SELA Upside",
-            value: 5.5,
-            tip: "NVIDIA SELA Upside · $5.5M · Stage 02 · Pipeline · Close Oct 31 — largest ENTR Strat deal in Data Foundation open pipe",
-            emphasis: [
+            "name": "NVIDIA SELA Upside",
+            "value": 5.5,
+            "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 · Pipeline · Close Oct 31 — largest ENTR Strat deal in Data Foundation open pipe",
+            "emphasis": [
               0,
               0,
               0
             ]
           },
           {
-            name: "Anthropic Headless Upside",
-            value: 5,
-            tip: "Anthropic Headless Upside · $5.0M · Stage 05 / Negotiate · Best Case · Close Aug 31",
-            emphasis: [
+            "name": "Anthropic Headless Upside",
+            "value": 5,
+            "tip": "Anthropic Headless Upside · $5.0M · Stage 05 / Negotiate · Best Case · Close Aug 31",
+            "emphasis": [
               1,
               0,
               0
             ]
           },
           {
-            name: "Rubrik Renewal",
-            value: 4.7,
-            tip: "Rubrik Renewal · $4.7M · Stage 02 / Negotiate · Best Case · Close Sep 30",
-            emphasis: [
+            "name": "Rubrik Renewal",
+            "value": 4.7,
+            "tip": "Rubrik Renewal · $4.7M · Stage 02 / Negotiate · Best Case · Close Sep 30",
+            "emphasis": [
               0,
               0,
               0
             ]
           }
         ],
-        chips: [
+        "chips": [
           {
-            label: "Aug 31 commit anchor",
-            value: "Anthropic Headless · $20.0M"
+            "label": "Aug 31 commit anchor",
+            "value": "Anthropic Headless · $20.0M"
           },
           {
-            label: "2nd commit deal",
-            value: "Uber CSG · $9.4M · Sep 25"
+            "label": "2nd commit deal",
+            "value": "Uber CSG · $9.4M · Sep 25"
           },
           {
-            label: "Aug Best Case / Pipeline",
-            value: "$45.2M across 3 deals"
+            "label": "Aug Best Case / Pipeline",
+            "value": "$45.2M across 3 deals"
           },
           {
-            label: "Backloaded into October",
-            value: "Thomson Reuters, Apple, WarnerMedia"
+            "label": "Backloaded into October",
+            "value": "Thomson Reuters, Apple, WarnerMedia"
           }
         ]
+      },
+      "directMode": {
+        "tier": "yellow",
+        "badgeDirect": "🟡 Works, but hierarchy-fragile",
+        "badgeTip": "This table is the one section the source research says would still basically work Salesforce-only — but only with correct SOQL traversal across Lenore's sub-org hierarchy.",
+        "note": "This section is directly reproducible from Salesforce Org62 — but only with correct SOQL hierarchy traversal. A naive query risks returning only Lenore's directly-owned opportunities, not the full $142.1M across 15 deals.",
+        "phases": {
+          "0": {
+            "body": "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals. This table is directly queryable from Org62 — but only with the right hierarchy traversal; a naive query without Lenore's sub-org IDs would likely return a handful of directly-owned deals, not all 15."
+          }
+        },
+        "metrics": {
+          "chips": {
+            "3": {
+              "tip": "🟡 Direct mode: reproducible directly from Org62, but every one of these 15 deals depends on correctly traversing Lenore's sub-org hierarchy in SOQL — miss one sub-org and deals silently disappear from the list."
+            }
+          }
+        }
       }
     },
     {
-      id: "q3",
-      accent: "#FFB020",
-      kicker: "Q3 · Segment Gaps & Quarter-Close Risk",
-      title: "ENTR recovery and commit depth define risk posture",
-      freshness: "Aug 1, 2026",
-      source: "Org62 + Lenore Jul 2 posts",
-      dashboard: "Segment risk synthesis",
-      datasource: "Org62 + Slack signal context",
-      chartType: "heatGrid",
-      phases: [
+      "id": "q3",
+      "accent": "#FFB020",
+      "kicker": "Q3 · Segment Gaps & Quarter-Close Risk",
+      "title": "ENTR recovery and commit depth define risk posture",
+      "freshness": "Aug 1, 2026",
+      "source": "Org62 + Lenore Jul 2 posts",
+      "dashboard": "Segment risk synthesis",
+      "datasource": "Org62 + Slack signal context",
+      "chartType": "heatGrid",
+      "phases": [
         {
-          headline: "Data Foundation ENTR is down <strong>48%</strong> Y/Y",
-          body: "ENTR carried 63% of Data Foundation ACV in June but shrank nearly half year-over-year; Q3 open pipe (NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M) is all Stage 02 — Green Dot ($1.6M, Stage 03, Aug 31) is the nearest-term bet."
+          "headline": "Data Foundation ENTR is down <strong>48%</strong> Y/Y",
+          "body": "ENTR carried 63% of Data Foundation ACV in June but shrank nearly half year-over-year; Q3 open pipe (NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M) is all Stage 02 — Green Dot ($1.6M, Stage 03, Aug 31) is the nearest-term bet."
         },
         {
-          headline: "A few named SEs carry Analytics",
-          body: "Analytics closed book is just $115K CMRCL on Day 1; Elizabeth Lawrence shows $1.71M closed won but near-zero open pipe, leaving Mary Love's $3.58M open pipe as the primary Analytics Q3 bet."
+          "headline": "A few named SEs carry Analytics",
+          "body": "Analytics closed book is just $115K CMRCL on Day 1; Elizabeth Lawrence shows $1.71M closed won but near-zero open pipe, leaving Mary Love's $3.58M open pipe as the primary Analytics Q3 bet."
         },
         {
-          headline: "MuleSoft's commit stack runs low-dollar",
-          body: "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines."
+          "headline": "MuleSoft's commit stack runs low-dollar",
+          "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines."
         }
       ],
-      metrics: {
-        tips: [
+      "metrics": {
+        "tips": [
           "Data Foundation ENTR closed $22M in June (-48% Y/Y). Q3 pipe: NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M — all Stage 02. Green Dot $1.6M (Stage 03, Aug 31) is the nearest-term bet.",
           "Analytics closed book is $115K CMRCL on Day 1. Elizabeth Lawrence: $1.71M closed won, $1.1K open pipe. Mary Love carries the Q3 bet with $3.58M open pipe.",
           "MuleSoft CMRCL commit stack: MS-ABB Early Renewal $700K, MS-BCI Miami $175K, MS-WTA Tour $116K, MS-Nestle Organic $50K — mostly sub-$200K deals at Stages 02–04.",
           "Q3 open pipe is backloaded into October: Thomson Reuters $13.4M, Apple SMB $9.8M, WarnerMedia $8.1M — all Best Case.",
           "Analytics pipe gen is a bright spot even with thin named-SE coverage: FQ2 $340M, +15% QoQ."
         ],
-        chips: [
+        "chips": [
           {
-            label: "1 · Data Foundation ENTR",
-            value: "-48% Y/Y"
+            "label": "1 · Data Foundation ENTR",
+            "value": "-48% Y/Y"
           },
           {
-            label: "2 · Analytics coverage",
-            value: "Lawrence $1.1K open pipe"
+            "label": "2 · Analytics coverage",
+            "value": "Lawrence $1.1K open pipe"
           },
           {
-            label: "3 · MuleSoft CMRCL",
-            value: "$700K largest commit"
+            "label": "3 · MuleSoft CMRCL",
+            "value": "$700K largest commit"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 3 of 5 signals need Tableau or Slack",
+        "badgeTip": "The MuleSoft deal list and the backloaded-October view survive a direct Org62 query. The ENTR trend, the Analytics coverage gap, and the pipe-gen QoQ trend do not.",
+        "note": "This chapter is genuinely mixed: the MuleSoft deal list and October backlog survive a direct query, but the ENTR trend and Analytics coverage-gap insight do not.",
+        "phases": {
+          "0": {
+            "headline": "Data Foundation ENTR's <strong>-48%</strong> story disappears",
+            "body": "The Y/Y ENTR decline and Stage-filtered pipe view are Tableau ACV RLS and Slack-sourced. Org62 alone has no governed Y/Y ENTR rollup — a Salesforce-only brief would show today's pipe with no historical comparison or recovery narrative."
+          },
+          "1": {
+            "headline": "Elizabeth Lawrence's coverage gap likely never appears",
+            "body": "This insight needs closed-won ACV and open pipe both attributed to a named SE — from the Tableau Specialist RLS dataset. Org62's SpecialistForecast__c is manually maintained with variable completeness; most likely, this specific low-coverage warning would be missing entirely, not just imprecise."
+          },
+          "2": {
+            "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines. These are individually queryable straight from Org62 Opportunity records — the most Salesforce-friendly insight in this chapter."
+          }
+        },
+        "metrics": {
+          "tips": {
+            "0": "🔴 Direct mode: Data Foundation ENTR's -48% Y/Y comparison and Stage-filtered pipe view require the Tableau ACV RLS trend; Org62 alone has no rolled-up Y/Y ENTR metric with this definition.",
+            "1": "⚪ Direct mode: Elizabeth Lawrence's coverage gap ($1.71M closed / $1.1K open) requires named-SE attribution from Tableau Specialist RLS. Org62's SpecialistForecast__c is manually maintained — this insight would most likely be missing entirely, not just imprecise.",
+            "2": "🟡 Direct mode: MuleSoft's Commit-category deals are individual Org62 Opportunity records — directly queryable, though still ungoverned.",
+            "3": "🟡 Direct mode: backloaded October pipe (Thomson Reuters, Apple, WarnerMedia) is a straightforward Org62 close-date query.",
+            "4": "🔴 Direct mode: Analytics pipe-gen QoQ trend (FQ2 $340M, +15%) is a cross-quarter Tableau/Slack figure with no single-query Org62 equivalent."
+          },
+          "tierMarks": {
+            "0": "red",
+            "1": "grey",
+            "2": "yellow",
+            "3": "yellow",
+            "4": "red"
+          }
+        }
       }
     },
     {
-      id: "q4",
-      accent: "#7C5CFC",
-      kicker: "Q4 · Specialist Closed Won + Open Pipe",
-      title: "Named specialist wins are strong, coverage is uneven",
-      freshness: "Aug 1, 2026",
-      source: "Tableau Specialist ACV Insights",
-      dashboard: "Specialist ACV Insights",
-      datasource: "Tableau Specialist RLS",
-      chartType: "bump",
-      phases: [
+      "id": "q4",
+      "accent": "#7C5CFC",
+      "kicker": "Q4 · Specialist Closed Won + Open Pipe",
+      "title": "Named specialist wins are strong, coverage is uneven",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau Specialist ACV Insights",
+      "dashboard": "Specialist ACV Insights",
+      "datasource": "Tableau Specialist RLS",
+      "chartType": "bump",
+      "phases": [
         {
-          headline: "Burdick, Leonard, and Walcott lead Day-1 CW",
-          body: "Paul Burdick ($2.15M, AI and Data), Lauren Leonard ($1.87M, Slack), and Todd Walcott ($1.83M, Service) are the top three named specialists in closed-won."
+          "headline": "Burdick, Leonard, and Walcott lead Day-1 CW",
+          "body": "Paul Burdick ($2.15M, AI and Data), Lauren Leonard ($1.87M, Slack), and Todd Walcott ($1.83M, Service) are the top three named specialists in closed-won."
         },
         {
-          headline: "Mary Love carries <strong>$3.58M</strong> OP alone",
-          body: "Elizabeth Lawrence's $1.71M closed-won comes with just $1.1K open pipe — Mary Love's $3.58M open pipe is the real Analytics coverage bet for the rest of Q3."
+          "headline": "Mary Love carries <strong>$3.58M</strong> OP alone",
+          "body": "Elizabeth Lawrence's $1.71M closed-won comes with just $1.1K open pipe — Mary Love's $3.58M open pipe is the real Analytics coverage bet for the rest of Q3."
         },
         {
-          headline: "Roll-up rows still hide the map",
-          body: "Unmapped roll-up rows — Sales ($769.7M OP), Other ($308.3M OP), Integration ($423.2M OP) — dwarf every named specialist and may hide real coverage or data-mapping gaps."
+          "headline": "Roll-up rows still hide the map",
+          "body": "Unmapped roll-up rows — Sales ($769.7M OP), Other ($308.3M OP), Integration ($423.2M OP) — dwarf every named specialist and may hide real coverage or data-mapping gaps."
         }
       ],
-      metrics: {
-        maxScale: 3.6,
-        rows: [
+      "metrics": {
+        "maxScale": 3.6,
+        "rows": [
           {
-            name: "Paul Burdick",
-            cloud: "AI and Data",
-            cw: 2.149745,
-            op: 1.067198,
-            tipCw: "Paul Burdick (AI and Data) · Closed Won $2,149,745",
-            tipOp: "Paul Burdick (AI and Data) · Open Pipe $1,067,198",
-            tier: "hero"
+            "name": "Paul Burdick",
+            "cloud": "AI and Data",
+            "cw": 2.149745,
+            "op": 1.067198,
+            "tipCw": "Paul Burdick (AI and Data) · Closed Won $2,149,745",
+            "tipOp": "Paul Burdick (AI and Data) · Open Pipe $1,067,198",
+            "tier": "hero"
           },
           {
-            name: "Lauren Leonard",
-            cloud: "Slack",
-            cw: 1.87166,
-            op: 1.5173,
-            tipCw: "Lauren Leonard (Slack) · Closed Won $1,871,660",
-            tipOp: "Lauren Leonard (Slack) · Open Pipe $1,517,300",
-            tier: "hero"
+            "name": "Lauren Leonard",
+            "cloud": "Slack",
+            "cw": 1.87166,
+            "op": 1.5173,
+            "tipCw": "Lauren Leonard (Slack) · Closed Won $1,871,660",
+            "tipOp": "Lauren Leonard (Slack) · Open Pipe $1,517,300",
+            "tier": "hero"
           },
           {
-            name: "Todd Walcott",
-            cloud: "Service",
-            cw: 1.8297,
-            op: 1.030362,
-            tipCw: "Todd Walcott (Service) · Closed Won $1,829,700",
-            tipOp: "Todd Walcott (Service) · Open Pipe $1,030,362",
-            tier: "hero"
+            "name": "Todd Walcott",
+            "cloud": "Service",
+            "cw": 1.8297,
+            "op": 1.030362,
+            "tipCw": "Todd Walcott (Service) · Closed Won $1,829,700",
+            "tipOp": "Todd Walcott (Service) · Open Pipe $1,030,362",
+            "tier": "hero"
           },
           {
-            name: "Kirk VanDervort",
-            cloud: "Salesforce Platform",
-            cw: 1.803131,
-            op: 1.465117,
-            tipCw: "Kirk VanDervort (Salesforce Platform) · Closed Won $1,803,131",
-            tipOp: "Kirk VanDervort (Salesforce Platform) · Open Pipe $1,465,117",
-            tier: "named"
+            "name": "Kirk VanDervort",
+            "cloud": "Salesforce Platform",
+            "cw": 1.803131,
+            "op": 1.465117,
+            "tipCw": "Kirk VanDervort (Salesforce Platform) · Closed Won $1,803,131",
+            "tipOp": "Kirk VanDervort (Salesforce Platform) · Open Pipe $1,465,117",
+            "tier": "named"
           },
           {
-            name: "Elizabeth Lawrence",
-            cloud: "Analytics",
-            cw: 1.707596,
-            op: 0.001104,
-            tipCw: "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596",
-            tipOp: "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3",
-            tier: "gap"
+            "name": "Elizabeth Lawrence",
+            "cloud": "Analytics",
+            "cw": 1.707596,
+            "op": 0.001104,
+            "tipCw": "Elizabeth Lawrence (Analytics) · Closed Won $1,707,596",
+            "tipOp": "Elizabeth Lawrence (Analytics) · Open Pipe $1,104 — near-zero coverage risk entering Q3",
+            "tier": "gap"
           },
           {
-            name: "Derek Freitag",
-            cloud: "Service",
-            cw: 1.258274,
-            op: 2.064372,
-            tipCw: "Derek Freitag (Service) · Closed Won $1,258,274",
-            tipOp: "Derek Freitag (Service) · Open Pipe $2,064,372",
-            tier: "named"
+            "name": "Derek Freitag",
+            "cloud": "Service",
+            "cw": 1.258274,
+            "op": 2.064372,
+            "tipCw": "Derek Freitag (Service) · Closed Won $1,258,274",
+            "tipOp": "Derek Freitag (Service) · Open Pipe $2,064,372",
+            "tier": "named"
           },
           {
-            name: "Christian Farrell",
-            cloud: "Salesforce Platform",
-            cw: 0.883542,
-            op: 1.803189,
-            tipCw: "Christian Farrell (Salesforce Platform) · Closed Won $883,542",
-            tipOp: "Christian Farrell (Salesforce Platform) · Open Pipe $1,803,189",
-            tier: "named"
+            "name": "Christian Farrell",
+            "cloud": "Salesforce Platform",
+            "cw": 0.883542,
+            "op": 1.803189,
+            "tipCw": "Christian Farrell (Salesforce Platform) · Closed Won $883,542",
+            "tipOp": "Christian Farrell (Salesforce Platform) · Open Pipe $1,803,189",
+            "tier": "named"
           },
           {
-            name: "Anthony Cesano",
-            cloud: "Service",
-            cw: 0.864174,
-            op: 1.808072,
-            tipCw: "Anthony Cesano (Service) · Closed Won $864,174",
-            tipOp: "Anthony Cesano (Service) · Open Pipe $1,808,072",
-            tier: "named"
+            "name": "Anthony Cesano",
+            "cloud": "Service",
+            "cw": 0.864174,
+            "op": 1.808072,
+            "tipCw": "Anthony Cesano (Service) · Closed Won $864,174",
+            "tipOp": "Anthony Cesano (Service) · Open Pipe $1,808,072",
+            "tier": "named"
           },
           {
-            name: "Monica Thibeaux",
-            cloud: "Slack",
-            cw: 0.693055,
-            op: 2.483801,
-            tipCw: "Monica Thibeaux (Slack) · Closed Won $693,055",
-            tipOp: "Monica Thibeaux (Slack) · Open Pipe $2,483,801",
-            tier: "named"
+            "name": "Monica Thibeaux",
+            "cloud": "Slack",
+            "cw": 0.693055,
+            "op": 2.483801,
+            "tipCw": "Monica Thibeaux (Slack) · Closed Won $693,055",
+            "tipOp": "Monica Thibeaux (Slack) · Open Pipe $2,483,801",
+            "tier": "named"
           },
           {
-            name: "Domingos Dias",
-            cloud: "Marketing",
-            cw: 0.591268,
-            op: 1.85526,
-            tipCw: "Domingos Dias (Marketing) · Closed Won $591,268",
-            tipOp: "Domingos Dias (Marketing) · Open Pipe $1,855,260",
-            tier: "named"
+            "name": "Domingos Dias",
+            "cloud": "Marketing",
+            "cw": 0.591268,
+            "op": 1.85526,
+            "tipCw": "Domingos Dias (Marketing) · Closed Won $591,268",
+            "tipOp": "Domingos Dias (Marketing) · Open Pipe $1,855,260",
+            "tier": "named"
           },
           {
-            name: "Mary Love",
-            cloud: "Analytics",
-            cw: 0.248,
-            op: 3.58,
-            tipCw: "Mary Love (Analytics) · Closed Won $248K",
-            tipOp: "Mary Love (Analytics) · Open Pipe $3.58M — the strongest Analytics pipe holder in the named-SE set",
-            tier: "bet"
+            "name": "Mary Love",
+            "cloud": "Analytics",
+            "cw": 0.248,
+            "op": 3.58,
+            "tipCw": "Mary Love (Analytics) · Closed Won $248K",
+            "tipOp": "Mary Love (Analytics) · Open Pipe $3.58M — the strongest Analytics pipe holder in the named-SE set",
+            "tier": "bet"
           },
           {
-            name: "Rick Hibbert",
-            cloud: "Analytics",
-            cw: 0.337,
-            op: 0.157,
-            tipCw: "Rick Hibbert (Analytics) · Closed Won $337K",
-            tipOp: "Rick Hibbert (Analytics) · Open Pipe $157K",
-            tier: "named"
+            "name": "Rick Hibbert",
+            "cloud": "Analytics",
+            "cw": 0.337,
+            "op": 0.157,
+            "tipCw": "Rick Hibbert (Analytics) · Closed Won $337K",
+            "tipOp": "Rick Hibbert (Analytics) · Open Pipe $157K",
+            "tier": "named"
           },
           {
-            name: "David Lunney",
-            cloud: "Analytics",
-            cw: 0.301,
-            op: 0.087,
-            tipCw: "David Lunney (Analytics) · Closed Won $301K",
-            tipOp: "David Lunney (Analytics) · Open Pipe $87K",
-            tier: "named"
+            "name": "David Lunney",
+            "cloud": "Analytics",
+            "cw": 0.301,
+            "op": 0.087,
+            "tipCw": "David Lunney (Analytics) · Closed Won $301K",
+            "tipOp": "David Lunney (Analytics) · Open Pipe $87K",
+            "tier": "named"
           }
         ],
-        chips: [
+        "chips": [
           {
-            label: "Sales (roll-up)",
-            value: "$13.9M CW / $769.7M OP"
+            "label": "Sales (roll-up)",
+            "value": "$13.9M CW / $769.7M OP"
           },
           {
-            label: "Other (roll-up)",
-            value: "$15.6M CW / $308.3M OP"
+            "label": "Other (roll-up)",
+            "value": "$15.6M CW / $308.3M OP"
           },
           {
-            label: "Service (roll-up)",
-            value: "$6.2M CW / $239.3M OP"
+            "label": "Service (roll-up)",
+            "value": "$6.2M CW / $239.3M OP"
           },
           {
-            label: "Integration (roll-up)",
-            value: "$4.4M CW / $423.2M OP"
+            "label": "Integration (roll-up)",
+            "value": "$4.4M CW / $423.2M OP"
           },
           {
-            label: "Core Success Plans (roll-up)",
-            value: "$3.1M CW / $119.6M OP"
+            "label": "Core Success Plans (roll-up)",
+            "value": "$3.1M CW / $119.6M OP"
           },
           {
-            label: "Salesforce Platform (roll-up)",
-            value: "$1.4M CW / $46.6M OP"
+            "label": "Salesforce Platform (roll-up)",
+            "value": "$1.4M CW / $46.6M OP"
           },
           {
-            label: "Informatica (roll-up)",
-            value: "$1.4M CW / $311.3M OP"
+            "label": "Informatica (roll-up)",
+            "value": "$1.4M CW / $311.3M OP"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "⚪ Mostly unmapped — coverage gap disappears",
+        "badgeTip": "Every named-specialist row here depends on the Tableau Specialist RLS dataset. Most could only be approximated from a manually-maintained Org62 field; Elizabeth Lawrence's specific coverage-gap warning would most likely be missing entirely.",
+        "note": "Every named-SE row here is now unverifiable at best; Elizabeth Lawrence's coverage-gap flag is the one line the source research names as \"most likely missing entirely.\"",
+        "phases": {
+          "0": {
+            "headline": "Burdick, Leonard, Walcott — unverifiable without Tableau",
+            "body": "These three names come from the Tableau Specialist RLS dataset. In Org62 alone, SpecialistForecast__c is a manually-maintained custom object with variable completeness — this leaderboard could only be approximated, not reproduced with confidence."
+          },
+          "1": {
+            "headline": "Mary Love's $3.58M bet weakens, Lawrence's gap disappears",
+            "body": "Reconstructing \"closed-won ACV attributed to a named SE\" plus \"open pipeline for that same SE\" requires exactly the join Tableau Specialist RLS already did. Mary Love's number could only be approximated; Elizabeth Lawrence's specific low-coverage warning would most likely be missing from a Salesforce-only brief entirely."
+          },
+          "2": {
+            "headline": "\"Roll-up, unmapped\" isn't a Salesforce concept",
+            "body": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage) are only visible as \"unmapped roll-ups\" because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 has no field marking a deal as unmapped — this whole category, and the coverage-gap warning it implies, would not exist."
+          }
+        },
+        "metrics": {
+          "rows": {
+            "0": {
+              "directTier": "grey",
+              "tipCw": "⚪ Paul Burdick (AI and Data) — could only be approximated from a manually-maintained SpecialistForecast__c record; completeness unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "1": {
+              "directTier": "grey",
+              "tipCw": "⚪ Lauren Leonard (Slack) — same dependency on Tableau Specialist RLS; unverifiable from Org62 alone.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "2": {
+              "directTier": "grey",
+              "tipCw": "⚪ Todd Walcott (Service) — same dependency on Tableau Specialist RLS; unverifiable from Org62 alone.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "3": {
+              "directTier": "grey",
+              "tipCw": "⚪ Kirk VanDervort (Salesforce Platform) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "4": {
+              "directTier": "red",
+              "tipCw": "🔴 Elizabeth Lawrence (Analytics) — the coverage-gap warning itself requires named-SE attribution from Tableau Specialist RLS.",
+              "tipOp": "🔴 This is the research's named example: cannot be reproduced from Org62 without SpecialistForecast__c + a correct ACV formula. Most likely missing entirely, not just wrong."
+            },
+            "5": {
+              "directTier": "grey",
+              "tipCw": "⚪ Derek Freitag (Service) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "6": {
+              "directTier": "grey",
+              "tipCw": "⚪ Christian Farrell (Salesforce Platform) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "7": {
+              "directTier": "grey",
+              "tipCw": "⚪ Anthony Cesano (Service) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "8": {
+              "directTier": "grey",
+              "tipCw": "⚪ Monica Thibeaux (Slack) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "9": {
+              "directTier": "grey",
+              "tipCw": "⚪ Domingos Dias (Marketing) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "10": {
+              "directTier": "grey",
+              "tipCw": "⚪ Mary Love (Analytics) — the \"$3.58M open pipe bet\" framing requires named-SE attribution from Tableau Specialist RLS; could only be approximated from manually-maintained records.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "11": {
+              "directTier": "grey",
+              "tipCw": "⚪ Rick Hibbert (Analytics) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            },
+            "12": {
+              "directTier": "grey",
+              "tipCw": "⚪ David Lunney (Analytics) — unverifiable without Tableau Specialist RLS.",
+              "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS."
+            }
+          },
+          "chips": {
+            "0": {
+              "directTier": "red",
+              "tip": "🔴 \"Roll-up (unmapped)\" is a Tableau Specialist RLS categorization requiring the same Cloud taxonomy as the ACV dataset — Org62 has no field marking a deal as unmapped-specialist."
+            },
+            "1": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass."
+            },
+            "2": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass."
+            },
+            "3": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — and the \"$423.2M OP with zero named-specialist coverage\" framing needs Tableau's shared Cloud taxonomy to even be stated."
+            },
+            "4": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass."
+            },
+            "5": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass."
+            },
+            "6": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass."
+            }
+          }
+        }
       }
     },
     {
-      id: "slack",
-      accent: "#FF5C93",
-      kicker: "Slack Signals",
-      title: "Strategic priorities are explicit at quarter start",
-      freshness: "Jul 2 + Jul 27 context",
-      source: "Lenore posts + Brian Ford snippet",
-      dashboard: "Slack org channels",
-      datasource: "Slack signals",
-      chartType: "timeline",
-      phases: [
+      "id": "slack",
+      "accent": "#FF5C93",
+      "kicker": "Slack Signals",
+      "title": "Strategic priorities are explicit at quarter start",
+      "freshness": "Jul 2 + Jul 27 context",
+      "source": "Lenore posts + Brian Ford snippet",
+      "dashboard": "Slack org channels",
+      "datasource": "Slack signals",
+      "chartType": "timeline",
+      "phases": [
         {
-          headline: "Monthly discipline, full pipe, ENTR accountability",
-          body: "Lenore's Jul 2 Data Foundation post cites June finishing 10% below Day-1 commit; top performers Julie Nemirovsky (+145% Y/Y) and Danilo Bordini (+136% Y/Y) show what accountability in ENTR looks like."
+          "headline": "Monthly discipline, full pipe, ENTR accountability",
+          "body": "Lenore's Jul 2 Data Foundation post cites June finishing 10% below Day-1 commit; top performers Julie Nemirovsky (+145% Y/Y) and Danilo Bordini (+136% Y/Y) show what accountability in ENTR looks like."
         },
         {
-          headline: "Sustain the Q2 strat momentum",
-          body: "TMT's Jul 2 post reports June at +324% Y/Y, powered by a $97.7M Strat quarter (974% of plan) led by Zayo ($1.6M) and Databricks ($1.4M) — Q3 priorities are run rate, Core Clouds, pipe gen, and Dreamforce."
+          "headline": "Sustain the Q2 strat momentum",
+          "body": "TMT's Jul 2 post reports June at +324% Y/Y, powered by a $97.7M Strat quarter (974% of plan) led by Zayo ($1.6M) and Databricks ($1.4M) — Q3 priorities are run rate, Core Clouds, pipe gen, and Dreamforce."
         },
         {
-          headline: "Dreamforce is the joint lever",
-          body: "Day-1 Commit sits at $112.4M against a $198M FQ2 reference; pipe gen is swinging by cloud (Slack +33%, AI and Data +15%, Sales -15%) while the Jul 27 MNW snippet flags Rubrik's $5.67M renewal and Agentforce Co-Worker going live Aug 4."
+          "headline": "Dreamforce is the joint lever",
+          "body": "Day-1 Commit sits at $112.4M against a $198M FQ2 reference; pipe gen is swinging by cloud (Slack +33%, AI and Data +15%, Sales -15%) while the Jul 27 MNW snippet flags Rubrik's $5.67M renewal and Agentforce Co-Worker going live Aug 4."
         }
       ],
-      metrics: {
-        nodes: [
+      "metrics": {
+        "nodes": [
           {
-            label: "Jul 2 · DF priorities",
-            tip: "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%."
+            "label": "Jul 2 · DF priorities",
+            "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%."
           },
           {
-            label: "Jul 2 · TMT priorities",
-            tip: "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce."
+            "label": "Jul 2 · TMT priorities",
+            "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce."
           },
           {
-            label: "Trend",
-            tip: "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%)."
+            "label": "Trend",
+            "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%)."
           },
           {
-            label: "Jul 27 · MNW",
-            tip: "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers."
+            "label": "Jul 27 · MNW",
+            "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers."
           }
         ],
-        chips: [
+        "chips": [
           {
-            label: "Top performer",
-            value: "Julie Nemirovsky +145% Y/Y"
+            "label": "Top performer",
+            "value": "Julie Nemirovsky +145% Y/Y"
           },
           {
-            label: "TMT Strat",
-            value: "$97.7M · 974% of plan"
+            "label": "TMT Strat",
+            "value": "$97.7M · 974% of plan"
           },
           {
-            label: "Pipe gen · Slack",
-            value: "+33% QoQ"
+            "label": "Pipe gen · Slack",
+            "value": "+33% QoQ"
           },
           {
-            label: "MNW Q3 commit",
-            value: "$2.06M"
+            "label": "MNW Q3 commit",
+            "value": "$2.06M"
           }
         ]
+      },
+      "directMode": {
+        "tier": "red",
+        "badgeDirect": "🔴 Zero Salesforce equivalent",
+        "badgeTip": "Salesforce does not store Slack message content. None of these four signals — priorities, performance callouts, trend context, or deal-risk notes — exist as a CRM field.",
+        "note": "Every one of this chapter's four signals has zero Salesforce equivalent — the clearest, most complete failure case in the source research.",
+        "phases": {
+          "0": {
+            "headline": "Zero of these signals exist in Salesforce",
+            "body": "Org62 does not contain Slack message content. June's 10%-below-commit finish, Julie Nemirovsky's +145% Y/Y, and Danilo Bordini's +136% Y/Y have no CRM record — a Salesforce-only brief would simply say nothing here."
+          },
+          "1": {
+            "headline": "The $97.7M Strat quarter is invisible",
+            "body": "TMT's 974%-of-plan Strat performance, the Zayo and Databricks deal callouts, and the stated Q3 priorities (run rate, Core Clouds, pipe gen, Dreamforce) all come from Slack. None of it exists as a Salesforce field."
+          },
+          "2": {
+            "headline": "Agentforce, Rubrik's pull risk, MNW's commit — all gone",
+            "body": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit are Slack-sourced. This is the starkest gap in the whole brief: four real signals, zero Salesforce equivalents."
+          }
+        },
+        "metrics": {
+          "allWiped": true,
+          "wipedBannerText": "∅ No Salesforce equivalent for any of these 4 signals",
+          "nodes": {
+            "0": {
+              "label": "∅ no CRM record",
+              "wiped": true,
+              "tip": "🔴 Zero Salesforce equivalent. Salesforce does not store Slack message content — the -48% Y/Y ENTR headwind and named top-performer callouts (Julie Nemirovsky +145% Y/Y) exist nowhere in Org62."
+            },
+            "1": {
+              "label": "∅ no CRM record",
+              "wiped": true,
+              "tip": "🔴 Zero Salesforce equivalent. The $97.7M Strat quarter at 974% of plan and the Zayo/Databricks deal callouts are Slack-only; Org62 has no comparable field."
+            },
+            "2": {
+              "label": "∅ no CRM record",
+              "wiped": true,
+              "tip": "🔴 Zero Salesforce equivalent. The cross-quarter Commit trend ($198M → $112.4M) and pipe-gen swings by cloud are Tableau/Slack-sourced; Org62 has no rolled-up trend with this definition."
+            },
+            "3": {
+              "label": "∅ no CRM record",
+              "wiped": true,
+              "tip": "🔴 Zero Salesforce equivalent. Agentforce going live Aug 4, Rubrik's $5.67M pull-risk, and MNW's $2.06M sub-org Commit are Slack-only signals with no CRM record."
+            }
+          },
+          "chips": {
+            "0": {
+              "value": "∅ No CRM field",
+              "directTier": "red",
+              "tip": "🔴 Named top-performer callouts are Slack-only."
+            },
+            "1": {
+              "value": "∅ No CRM field",
+              "directTier": "red",
+              "tip": "🔴 The Strat quarter's % of plan is Slack-only."
+            },
+            "2": {
+              "value": "∅ No CRM field",
+              "directTier": "red",
+              "tip": "🔴 QoQ pipe-gen swings by cloud are Slack-only."
+            },
+            "3": {
+              "value": "∅ No CRM field",
+              "directTier": "red",
+              "tip": "🔴 Sub-org Commit figures are Slack-only."
+            }
+          }
+        }
       }
     },
     {
-      id: "kpi",
-      accent: "#2D9CDB",
-      kicker: "KPI Scorecard",
-      title: "Anchor metrics frame the quarter-close lens",
-      freshness: "Aug 1, 2026",
-      source: "Tableau + prior brief + Org62",
-      dashboard: "KPI scorecard",
-      datasource: "Cross-source KPI table",
-      chartType: "trendLine",
-      phases: [
+      "id": "kpi",
+      "accent": "#2D9CDB",
+      "kicker": "KPI Scorecard",
+      "title": "Anchor metrics frame the quarter-close lens",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau + prior brief + Org62",
+      "dashboard": "KPI scorecard",
+      "datasource": "Cross-source KPI table",
+      "chartType": "trendLine",
+      "phases": [
         {
-          headline: "$7.07M closed against <strong>$112.4M</strong> commit",
-          body: "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M — Paul Burdick's $2.15M is the top named-specialist closed-won line."
+          "headline": "$7.07M closed against <strong>$112.4M</strong> commit",
+          "body": "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M — Paul Burdick's $2.15M is the top named-specialist closed-won line."
         },
         {
-          headline: "FQ2 closed at <strong>$198M</strong> commit",
-          body: "That close-day reference should frame expectations for this quarter, alongside Mary Love's $3.58M Analytics open pipe as the top specialist coverage signal to monitor."
+          "headline": "FQ2 closed at <strong>$198M</strong> commit",
+          "body": "That close-day reference should frame expectations for this quarter, alongside Mary Love's $3.58M Analytics open pipe as the top specialist coverage signal to monitor."
         },
         {
-          headline: "Anthropic Headless is the pressure point",
-          body: "At $20.0M (Stage 05, Commit), it remains the highest-urgency node in the scorecard, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
+          "headline": "Anthropic Headless is the pressure point",
+          "body": "At $20.0M (Stage 05, Commit), it remains the highest-urgency node in the scorecard, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
         }
       ],
-      metrics: {
-        labels: [
+      "metrics": {
+        "labels": [
           "$7.07M",
           "$112.4M",
           "$198M"
         ],
-        tips: [
+        "tips": [
           "Closed ACV · $7.07M",
           "Day-1 Commit anchor · $112.4M",
           "FQ2 commit reference · $198M",
           "Anthropic urgency node · $20.0M Commit, Aug 31"
         ],
-        chips: [
+        "chips": [
           {
-            label: "Day-1 Closed ACV",
-            value: "$7.07M"
+            "label": "Day-1 Closed ACV",
+            "value": "$7.07M"
           },
           {
-            label: "Day-1 Commit",
-            value: "$112.4M"
+            "label": "Day-1 Commit",
+            "value": "$112.4M"
           },
           {
-            label: "FQ2 close-day commit",
-            value: "$198.0M"
+            "label": "FQ2 close-day commit",
+            "value": "$198.0M"
           },
           {
-            label: "Top specialist CW",
-            value: "Burdick · $2.15M"
+            "label": "Top specialist CW",
+            "value": "Burdick · $2.15M"
           },
           {
-            label: "Analytics OP leader",
-            value: "Love · $3.58M"
+            "label": "Analytics OP leader",
+            "value": "Love · $3.58M"
           },
           {
-            label: "Largest pipeline deal",
-            value: "Uber Renewal · $21.1M"
+            "label": "Largest pipeline deal",
+            "value": "Uber Renewal · $21.1M"
           },
           {
-            label: "Largest commit deal",
-            value: "Anthropic Headless · $20.0M"
+            "label": "Largest commit deal",
+            "value": "Anthropic Headless · $20.0M"
           },
           {
-            label: "2nd commit deal",
-            value: "Uber CSG · $9.4M"
+            "label": "2nd commit deal",
+            "value": "Uber CSG · $9.4M"
           },
           {
-            label: "Largest MuleSoft commit",
-            value: "MS-ABB · $700K"
+            "label": "Largest MuleSoft commit",
+            "value": "MS-ABB · $700K"
           },
           {
-            label: "Data Foundation ENTR YoY",
-            value: "-48%"
+            "label": "Data Foundation ENTR YoY",
+            "value": "-48%"
           },
           {
-            label: "TMT YoY",
-            value: "+324%"
+            "label": "TMT YoY",
+            "value": "+324%"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 Commit figures don't match Salesforce",
+        "badgeTip": "The Day-1 Commit ($112.4M) and FQ2 reference ($198M) are Tableau Forecasting SDM rollups with no Salesforce equivalent — the clearest \"different number, not a missing one\" case in the brief.",
+        "note": "The Commit figure is this brief's cleanest \"different number, not a missing one\" example.",
+        "phases": {
+          "0": {
+            "headline": "<strong>$7.07M</strong> is a governed number Salesforce can't produce",
+            "body": "Closed ACV assumes a single defined formula; Org62 has four competing Amount-like fields. Paul Burdick's $2.15M \"top specialist\" line also depends on the Tableau Specialist RLS dataset that doesn't exist in Salesforce."
+          },
+          "1": {
+            "headline": "<strong>$112.4M</strong> Commit ≠ any Salesforce field",
+            "body": "This is the clearest case in the whole brief: Salesforce's ForecastCategory field captures each deal's individual status, not a governed, rolled-up \"Commit\" figure with this definition. $112.4M and $198M are both Tableau Forecasting SDM numbers with no Salesforce equivalent — different, not missing."
+          },
+          "2": {
+            "body": "At $20.0M (Stage 05, Commit), Anthropic Headless remains the highest-urgency node in the scorecard — this specific deal-level read is one of the few numbers here Salesforce alone gets right, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
+          }
+        },
+        "metrics": {
+          "labelTiers": {
+            "0": "grey",
+            "1": "red",
+            "2": "red"
+          },
+          "tierMarks": {
+            "0": "grey",
+            "1": "red",
+            "2": "red"
+          },
+          "tips": {
+            "0": "⚪ Direct mode: Closed ACV assumes a governed formula Org62 doesn't define — Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist.",
+            "1": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup with no Salesforce equivalent — ForecastCategory captures per-deal status only.",
+            "2": "🔴 Direct mode: same dependency — the FQ2 reference is a Tableau Forecasting SDM number, not reproducible from Org62.",
+            "3": "🟡 Direct mode: this deal-level urgency read comes straight from Org62 and is one of the few numbers here Salesforce alone gets right."
+          },
+          "chips": {
+            "0": {
+              "directTier": "grey",
+              "tip": "⚪ ACV formula ambiguous in Org62 — see Executive Summary."
+            },
+            "1": {
+              "directTier": "red",
+              "tip": "🔴 Tableau Forecasting SDM rollup, no Salesforce equivalent."
+            },
+            "2": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency as Day-1 Commit."
+            },
+            "3": {
+              "directTier": "grey",
+              "tip": "⚪ Requires Tableau Specialist RLS; unverifiable from Org62 alone."
+            },
+            "4": {
+              "directTier": "grey",
+              "tip": "⚪ Requires Tableau Specialist RLS; unverifiable from Org62 alone."
+            },
+            "6": {
+              "directTier": "yellow",
+              "tip": "🟡 Deal-level Commit tag is an Org62 Stage/ForecastCategory field — workable, though still ungoverned."
+            },
+            "7": {
+              "directTier": "yellow",
+              "tip": "🟡 Same as above — workable directly from Org62."
+            },
+            "8": {
+              "directTier": "yellow",
+              "tip": "🟡 Individual Org62 Opportunity record — workable directly."
+            },
+            "9": {
+              "directTier": "red",
+              "tip": "🔴 Y/Y trend figure is Tableau/Slack-sourced, no Org62 equivalent."
+            },
+            "10": {
+              "directTier": "red",
+              "tip": "🔴 Same dependency — Slack-sourced Y/Y figure."
+            }
+          }
+        }
       }
     },
     {
-      id: "deals",
-      accent: "#F2554C",
-      kicker: "Deal Spotlight",
-      title: "Top risks cluster around stage and timing readiness",
-      freshness: "Aug 1, 2026",
-      source: "Salesforce Org62",
-      dashboard: "Top risk deals",
-      datasource: "Org62 opportunity set",
-      chartType: "ladder",
-      phases: [
+      "id": "deals",
+      "accent": "#F2554C",
+      "kicker": "Deal Spotlight",
+      "title": "Top risks cluster around stage and timing readiness",
+      "freshness": "Aug 1, 2026",
+      "source": "Salesforce Org62",
+      "dashboard": "Top risk deals",
+      "datasource": "Org62 opportunity set",
+      "chartType": "ladder",
+      "phases": [
         {
-          headline: "Anthropic Headless: <strong>$20.0M</strong> commit anchor",
-          body: "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31."
+          "headline": "Anthropic Headless: <strong>$20.0M</strong> commit anchor",
+          "body": "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31."
         },
         {
-          headline: "Uber and DoorDash face timing pressure",
-          body: "Uber Renewal's $21.1M sits at Stage 01 with an Aug 31 close (a real misalignment), while DoorDash's $18.4M Best Case needs progression this month or it's a material miss."
+          "headline": "Uber and DoorDash face timing pressure",
+          "body": "Uber Renewal's $21.1M sits at Stage 01 with an Aug 31 close (a real misalignment), while DoorDash's $18.4M Best Case needs progression this month or it's a material miss."
         },
         {
-          headline: "Green Dot and NVIDIA need proof",
-          body: "Green Dot's $1.6M needs to advance to Commit within 10 days, and NVIDIA's $5.5M SELA Upside needs a concrete August milestone to stay a credible Q3 bet."
+          "headline": "Green Dot and NVIDIA need proof",
+          "body": "Green Dot's $1.6M needs to advance to Commit within 10 days, and NVIDIA's $5.5M SELA Upside needs a concrete August milestone to stay a credible Q3 bet."
         }
       ],
-      metrics: {
-        deals: [
+      "metrics": {
+        "deals": [
           {
-            name: "Anthropic Headless",
-            tip: "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation."
+            "name": "Anthropic Headless",
+            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation."
           },
           {
-            name: "Uber Renewal",
-            tip: "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment."
+            "name": "Uber Renewal",
+            "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment."
           },
           {
-            name: "DoorDash",
-            tip: "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss."
+            "name": "DoorDash",
+            "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss."
           },
           {
-            name: "Green Dot",
-            tip: "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days."
+            "name": "Green Dot",
+            "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days."
           },
           {
-            name: "NVIDIA",
-            tip: "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible."
+            "name": "NVIDIA",
+            "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible."
           }
         ]
+      },
+      "directMode": {
+        "tier": "yellow",
+        "badgeDirect": "🟡 Workable, but hierarchy-fragile",
+        "badgeTip": "All five deals here are raw Org62 Opportunity records — directly reproducible, but only with hierarchy-scoped SOQL. Unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
+        "note": "All five deals here are raw Org62 Opportunity records — reproducible directly, but only with correct hierarchy-scoped SOQL; unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
+        "phases": {
+          "0": {
+            "body": "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31. This record is a direct Org62 read, workable without Tableau — but only if the query correctly scopes to Lenore's hierarchy."
+          }
+        },
+        "metrics": {
+          "deals": {
+            "0": {
+              "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly."
+            },
+            "1": {
+              "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly."
+            },
+            "2": {
+              "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly."
+            },
+            "3": {
+              "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly."
+            },
+            "4": {
+              "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible. 🟡 Direct-mode: the deal record itself is Org62-direct; the \"ENTR Strat / Data Foundation\" cloud framing is a Tableau taxonomy call."
+            }
+          }
+        }
       }
     },
     {
-      id: "register",
-      accent: "#E8590C",
-      kicker: "Risk Register",
-      title: "Severity is high where concentration meets uncertainty",
-      freshness: "Aug 1, 2026",
-      source: "Org62 + Tableau + Slack + prior runs",
-      dashboard: "Risk register",
-      datasource: "Cross-source risk table",
-      chartType: "matrix",
-      phases: [
+      "id": "register",
+      "accent": "#E8590C",
+      "kicker": "Risk Register",
+      "title": "Severity is high where concentration meets uncertainty",
+      "freshness": "Aug 1, 2026",
+      "source": "Org62 + Tableau + Slack + prior runs",
+      "dashboard": "Risk register",
+      "datasource": "Cross-source risk table",
+      "chartType": "matrix",
+      "phases": [
         {
-          headline: "Three items sit in the red zone",
-          body: "Data Foundation's ENTR recovery, August commit concentration ($20M + $9.4M in just two deals), and the Uber stage/date misalignment are the three highest-severity items entering Q3."
+          "headline": "Three items sit in the red zone",
+          "body": "Data Foundation's ENTR recovery, August commit concentration ($20M + $9.4M in just two deals), and the Uber stage/date misalignment are the three highest-severity items entering Q3."
         },
         {
-          headline: "Org62 and Tableau agree",
-          body: "Five more risks round out the register: thin Analytics specialist coverage, a backloaded October pipe, Green Dot's advancement risk, unproven NVIDIA Strat deals, and unvalidated Shawn Whitcomb org numbers."
+          "headline": "Org62 and Tableau agree",
+          "body": "Five more risks round out the register: thin Analytics specialist coverage, a backloaded October pipe, Green Dot's advancement risk, unproven NVIDIA Strat deals, and unvalidated Shawn Whitcomb org numbers."
         },
         {
-          headline: "Two controls lead the response",
-          body: "Stage/date correction on Uber and commit-depth reinforcement around the two August anchors are the top-priority controls for week one."
+          "headline": "Two controls lead the response",
+          "body": "Stage/date correction on Uber and commit-depth reinforcement around the two August anchors are the top-priority controls for week one."
         }
       ],
-      metrics: {
-        risks: [
+      "metrics": {
+        "risks": [
           {
-            tip: "High: Data Foundation ENTR down -48% Y/Y — recovery depends on Informatica Strat deals advancing (Slack Jul 2)",
-            severity: "high",
-            pos: [
+            "tip": "High: Data Foundation ENTR down -48% Y/Y — recovery depends on Informatica Strat deals advancing (Slack Jul 2)",
+            "severity": "high",
+            "pos": [
               190,
               120
             ],
-            emphasis: [
+            "emphasis": [
               1,
               1,
               0
             ]
           },
           {
-            tip: "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62)",
-            severity: "high",
-            pos: [
+            "tip": "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62)",
+            "severity": "high",
+            "pos": [
               310,
               108
             ],
-            emphasis: [
+            "emphasis": [
               1,
               1,
               1
             ]
           },
           {
-            tip: "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62)",
-            severity: "high",
-            pos: [
+            "tip": "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62)",
+            "severity": "high",
+            "pos": [
               420,
               132
             ],
-            emphasis: [
+            "emphasis": [
               1,
               1,
               1
             ]
           },
           {
-            tip: "Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS)",
-            severity: "medium",
-            pos: [
+            "tip": "Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS)",
+            "severity": "medium",
+            "pos": [
               230,
               268
             ],
-            emphasis: [
+            "emphasis": [
               0,
               1,
               0
             ]
           },
           {
-            tip: "High: Q3 open pipe heavily backloaded in October with limited Commit-category deals (Salesforce Org62)",
-            severity: "high",
-            pos: [
+            "tip": "High: Q3 open pipe heavily backloaded in October with limited Commit-category deals (Salesforce Org62)",
+            "severity": "high",
+            "pos": [
               530,
               152
             ],
-            emphasis: [
+            "emphasis": [
               0,
               1,
               0
             ]
           },
           {
-            tip: "High: Green Dot INFA MDM $1.6M at Stage 03 / Pipeline, Aug 31 — advancement risk (Salesforce Org62)",
-            severity: "high",
-            pos: [
+            "tip": "High: Green Dot INFA MDM $1.6M at Stage 03 / Pipeline, Aug 31 — advancement risk (Salesforce Org62)",
+            "severity": "high",
+            "pos": [
               610,
               176
             ],
-            emphasis: [
+            "emphasis": [
               0,
               1,
               0
             ]
           },
           {
-            tip: "Medium: NVIDIA deals (SELA $5.5M + AELA $2M) both Stage 02 — no near-term commit path (Salesforce Org62)",
-            severity: "medium",
-            pos: [
+            "tip": "Medium: NVIDIA deals (SELA $5.5M + AELA $2M) both Stage 02 — no near-term commit path (Salesforce Org62)",
+            "severity": "medium",
+            "pos": [
               420,
               282
             ],
-            emphasis: [
+            "emphasis": [
               0,
               1,
               0
             ]
           },
           {
-            tip: "Medium: Shawn Whitcomb org numbers should be independently validated before external use (Prior runs)",
-            severity: "medium",
-            pos: [
+            "tip": "Medium: Shawn Whitcomb org numbers should be independently validated before external use (Prior runs)",
+            "severity": "medium",
+            "pos": [
               555,
               296
             ],
-            emphasis: [
+            "emphasis": [
               0,
               0,
               0
             ]
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🟡 Mostly intact — 2 of 8 risks need Tableau/Slack",
+        "badgeTip": "Six of eight risks are plain Org62 (or prior-run) reads and stay reproducible. The Slack-sourced ENTR dependency and the Tableau Specialist-sourced Analytics coverage-gap risk do not.",
+        "note": "Six of eight risks below are reproducible directly from Salesforce Org62. The Slack-sourced ENTR dependency and the Tableau Specialist coverage-gap risk are the two that don't survive.",
+        "phases": {
+          "0": {
+            "headline": "Two of three \"red zone\" items don't survive intact",
+            "body": "The ENTR recovery risk (Slack-sourced) and the August commit concentration are both real risks, but Org62 alone gets the commit-concentration and Uber misalignment risks right while having zero record of the Slack-sourced ENTR dependency."
+          },
+          "1": {
+            "headline": "The Analytics coverage-gap risk likely disappears",
+            "body": "Four of the five remaining risks are plain Org62 queries (backloaded pipe, Green Dot, NVIDIA, prior-run validation) — but Elizabeth Lawrence's thin open-pipe risk needs the Tableau Specialist RLS join and would most likely not appear in a Salesforce-only register at all."
+          }
+        },
+        "metrics": {
+          "risks": {
+            "0": {
+              "directTier": "red",
+              "tip": "🔴 High: Data Foundation ENTR down -48% Y/Y — this dependency is Slack-sourced (Jul 2). Direct mode: zero Salesforce equivalent for this specific risk driver."
+            },
+            "1": {
+              "tip": "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62."
+            },
+            "2": {
+              "tip": "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62."
+            },
+            "3": {
+              "directTier": "grey",
+              "tip": "⚪ Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS). Direct mode: requires named-SE attribution Org62 doesn't have natively — this risk would most likely be missing entirely, not just imprecise."
+            },
+            "4": {
+              "tip": "High: Q3 open pipe heavily backloaded in October with limited Commit-category deals (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62."
+            },
+            "5": {
+              "tip": "High: Green Dot INFA MDM $1.6M at Stage 03 / Pipeline, Aug 31 — advancement risk (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62."
+            },
+            "6": {
+              "tip": "Medium: NVIDIA deals (SELA $5.5M + AELA $2M) both Stage 02 — no near-term commit path (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62."
+            },
+            "7": {
+              "tip": "Medium: Shawn Whitcomb org numbers should be independently validated before external use (Prior runs). 🟡 Direct mode: unaffected — this risk already flags its own provenance uncertainty."
+            }
+          }
+        }
       }
     },
     {
-      id: "synthesis",
-      accent: "#6D5BD0",
-      kicker: "Cross-Dashboard Synthesis",
-      title: "All sources converge on the same strategic pattern",
-      freshness: "Aug 1, 2026",
-      source: "Tableau + Org62 + Slack",
-      dashboard: "Cross-dashboard synthesis",
-      datasource: "Combined evidence layer",
-      chartType: "network",
-      phases: [
+      "id": "synthesis",
+      "accent": "#6D5BD0",
+      "kicker": "Cross-Dashboard Synthesis",
+      "title": "All sources converge on the same strategic pattern",
+      "freshness": "Aug 1, 2026",
+      "source": "Tableau + Org62 + Slack",
+      "dashboard": "Cross-dashboard synthesis",
+      "datasource": "Combined evidence layer",
+      "chartType": "network",
+      "phases": [
         {
-          headline: "Four sources, one story",
-          body: "Closed ACV, pipeline, specialist, and Slack framing agree: Slack/ENTR ($1.91M) is the strongest closed-book performer, consistent with a +5392% Y/Y Slack surge Lenore flagged in June."
+          "headline": "Four sources, one story",
+          "body": "Closed ACV, pipeline, specialist, and Slack framing agree: Slack/ENTR ($1.91M) is the strongest closed-book performer, consistent with a +5392% Y/Y Slack surge Lenore flagged in June."
         },
         {
-          headline: "TMT momentum must offset ENTR recovery",
-          body: "Service specialists hold 5 of the top 15 named closed-won lines, while Integration's $423M roll-up open pipe carries no named-specialist attribution — a coverage gap worth validating."
+          "headline": "TMT momentum must offset ENTR recovery",
+          "body": "Service specialists hold 5 of the top 15 named closed-won lines, while Integration's $423M roll-up open pipe carries no named-specialist attribution — a coverage gap worth validating."
         },
         {
-          headline: "A few paths carry the outcome",
-          body: "TMT carried Q2 via a Strat spike; Data Foundation faces an ENTR recovery story. Q3 will show whether Dreamforce becomes the shared catalyst both portfolios need."
+          "headline": "A few paths carry the outcome",
+          "body": "TMT carried Q2 via a Strat spike; Data Foundation faces an ENTR recovery story. Q3 will show whether Dreamforce becomes the shared catalyst both portfolios need."
         }
       ],
-      metrics: {
-        sources: [
+      "metrics": {
+        "sources": [
           {
-            tip: "Tableau Closed ACV — Slack/ENTR $1.91M is the strongest performer, tied to a +5392% Y/Y Slack surge in June. Marketing/ENTR ($581K) is next-highest."
+            "tip": "Tableau Closed ACV — Slack/ENTR $1.91M is the strongest performer, tied to a +5392% Y/Y Slack surge in June. Marketing/ENTR ($581K) is next-highest."
           },
           {
-            tip: "Salesforce Org62 pipeline — Uber Renewal $21.1M + Anthropic Headless $20.0M anchor the August cluster; Q3 pipe is backloaded into October."
+            "tip": "Salesforce Org62 pipeline — Uber Renewal $21.1M + Anthropic Headless $20.0M anchor the August cluster; Q3 pipe is backloaded into October."
           },
           {
-            tip: "Tableau Specialist coverage — Service specialists hold 5 of the top 15 named-SE closed-won lines. Mary Love's $3.58M open pipe is the real Analytics Q3 bet."
+            "tip": "Tableau Specialist coverage — Service specialists hold 5 of the top 15 named-SE closed-won lines. Mary Love's $3.58M open pipe is the real Analytics Q3 bet."
           },
           {
-            tip: "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever."
+            "tip": "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever."
           }
         ],
-        flag: {
-          label: "Coverage gap",
-          tip: "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating."
+        "flag": {
+          "label": "Coverage gap",
+          "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating."
+        }
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 3 of 4 sources vanish without Tableau/Slack",
+        "badgeTip": "Only the Salesforce Org62 pipeline satellite would exist on its own. Closed ACV, Specialist coverage, and Slack framing all require Tableau semantics or Slack context — and the cross-source coverage-gap flag disappears entirely.",
+        "note": "This chapter's entire premise — cross-source synthesis — depends on shared semantic vocabulary. Without it, three of four satellites disconnect and the coverage-gap flag disappears.",
+        "phases": {
+          "0": {
+            "headline": "Three of four sources vanish without Tableau",
+            "body": "Closed ACV, Specialist coverage, and Slack framing all depend on Tableau semantics or Slack context that Salesforce doesn't store. Only the Org62 pipeline satellite would survive on its own — the other three go dark."
+          },
+          "1": {
+            "headline": "\"Integration: $423M, no coverage\" isn't a claim Salesforce can make",
+            "body": "This coverage-gap insight only exists because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 spreads these same deals across MuleSoft, Informatica, and other product families with no single grouping field — the claim is invisible, not just harder to find."
+          },
+          "2": {
+            "headline": "A single narrative needs a shared vocabulary",
+            "body": "TMT's Strat spike and Data Foundation's ENTR recovery only read as \"two parallel Q3 narratives\" because every source speaks Tableau's business language. Strip that away and a Salesforce-only pass reports two disconnected numbers with no connecting logic."
+          }
+        },
+        "metrics": {
+          "sources": {
+            "0": {
+              "directTier": "red",
+              "tip": "🔴 Direct mode: this satellite is Tableau Closed ACV — it wouldn't exist as a standalone Salesforce-only source at all."
+            },
+            "2": {
+              "directTier": "grey",
+              "tip": "⚪ Direct mode: this satellite is Tableau Specialist coverage — Org62's SpecialistForecast__c is manually maintained; unverifiable standalone."
+            },
+            "3": {
+              "directTier": "red",
+              "tip": "🔴 Direct mode: this satellite is Slack strategic framing — zero Salesforce equivalent."
+            }
+          },
+          "flag": {
+            "directTier": "grey",
+            "tip": "⚪ Direct mode: this coverage-gap claim only exists because Tableau's Specialist and ACV datasets share one Cloud taxonomy — invisible without that shared semantic layer."
+          }
         }
       }
     },
     {
-      id: "next",
-      accent: "#16A34A",
-      kicker: "Recommended Next Steps",
-      title: "Six execution actions for week one",
-      freshness: "Aug 1, 2026",
-      source: "Brief recommendations",
-      dashboard: "Action roadmap",
-      datasource: "Brief action section",
-      chartType: "roadmap",
-      phases: [
+      "id": "next",
+      "accent": "#16A34A",
+      "kicker": "Recommended Next Steps",
+      "title": "Six execution actions for week one",
+      "freshness": "Aug 1, 2026",
+      "source": "Brief recommendations",
+      "dashboard": "Action roadmap",
+      "datasource": "Brief action section",
+      "chartType": "roadmap",
+      "phases": [
         {
-          headline: "Close Anthropic. Fix Uber's dates.",
-          body: "Verify the $20M Anthropic Headless close checklist is complete, and get AE clarity on whether Uber Renewal's Aug 31 target at Stage 01 is real or should move."
+          "headline": "Close Anthropic. Fix Uber's dates.",
+          "body": "Verify the $20M Anthropic Headless close checklist is complete, and get AE clarity on whether Uber Renewal's Aug 31 target at Stage 01 is real or should move."
         },
         {
-          headline: "Push DoorDash, Anthropic Upside, Green Dot",
-          body: "Two Best Case deals totaling $23.4M need stage progression this month, and Green Dot's $1.6M needs a concrete mutual plan to reach Commit within 10 days."
+          "headline": "Push DoorDash, Anthropic Upside, Green Dot",
+          "body": "Two Best Case deals totaling $23.4M need stage progression this month, and Green Dot's $1.6M needs a concrete mutual plan to reach Commit within 10 days."
         },
         {
-          headline: "Pressure-test NVIDIA, build Dreamforce pipe",
-          body: "NVIDIA's SELA ($5.5M) and AELA ($2M) Strat bets need milestone advancement or should move to Q4 — and Dreamforce registration targets close out the roadmap as the shared demand-gen lever."
+          "headline": "Pressure-test NVIDIA, build Dreamforce pipe",
+          "body": "NVIDIA's SELA ($5.5M) and AELA ($2M) Strat bets need milestone advancement or should move to Q4 — and Dreamforce registration targets close out the roadmap as the shared demand-gen lever."
         }
       ],
-      metrics: {
-        steps: [
+      "metrics": {
+        "steps": [
           {
-            tip: "1. Close Anthropic Headless Early Renewal — $20M Commit, Aug 31. Verify close checklist, approvals, and DocuSign are complete. Most important deal to land in August."
+            "tip": "1. Close Anthropic Headless Early Renewal — $20M Commit, Aug 31. Verify close checklist, approvals, and DocuSign are complete. Most important deal to land in August."
           },
           {
-            tip: "2. Clarify Uber Renewal stage vs. close date — $21.1M at Stage 01 with an Aug 31 close is a misalignment. Get AE clarity on whether this is a real August target."
+            "tip": "2. Clarify Uber Renewal stage vs. close date — $21.1M at Stage 01 with an Aug 31 close is a misalignment. Get AE clarity on whether this is a real August target."
           },
           {
-            tip: "3. Advance DoorDash + Anthropic Upside — two Best Case deals totaling $23.4M with Aug 31 close dates; both need meaningful stage progression this month."
+            "tip": "3. Advance DoorDash + Anthropic Upside — two Best Case deals totaling $23.4M with Aug 31 close dates; both need meaningful stage progression this month."
           },
           {
-            tip: "4. Advance Green Dot INFA MDM to Commit — $1.6M Stage 03 / Pipeline, Aug 31. Needs a concrete mutual plan in the next 10 days."
+            "tip": "4. Advance Green Dot INFA MDM to Commit — $1.6M Stage 03 / Pipeline, Aug 31. Needs a concrete mutual plan in the next 10 days."
           },
           {
-            tip: "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. Advance with a milestone this month, or move to Q4 now."
+            "tip": "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. Advance with a milestone this month, or move to Q4 now."
           },
           {
-            tip: "6. Build Dreamforce pipeline — confirm customer registration targets across TMT Strat and Data Foundation accounts as a demand-gen and deal-acceleration lever."
+            "tip": "6. Build Dreamforce pipeline — confirm customer registration targets across TMT Strat and Data Foundation accounts as a demand-gen and deal-acceleration lever."
           }
         ],
-        chips: [
+        "chips": [
           {
-            label: "Steps 1–2 at stake",
-            value: "$41.1M · Anthropic + Uber"
+            "label": "Steps 1–2 at stake",
+            "value": "$41.1M · Anthropic + Uber"
           },
           {
-            label: "Steps 3–4 at stake",
-            value: "$25.0M · DoorDash + Green Dot"
+            "label": "Steps 3–4 at stake",
+            "value": "$25.0M · DoorDash + Green Dot"
           },
           {
-            label: "Steps 5–6 at stake",
-            value: "$7.5M · NVIDIA Strat bets"
+            "label": "Steps 5–6 at stake",
+            "value": "$7.5M · NVIDIA Strat bets"
           }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🟡 4 of 6 steps stay actionable",
+        "badgeTip": "Steps 1-4 are individual Org62 deals and remain fully actionable. Steps 5-6 lean on Tableau/Slack cloud-and-segment framing that doesn't translate directly to a Salesforce-only view.",
+        "note": "4 of 6 steps here are individual Org62 deals and stay fully actionable; the two steps that lean on cloud/segment framing (NVIDIA's \"ENTR Strat\" tag, and the TMT/Data Foundation account split for Dreamforce) don't translate directly.",
+        "phases": {
+          "2": {
+            "headline": "Steps 5–6 need reframing without Tableau",
+            "body": "Steps 1 through 4 are individual Org62 deals — fully actionable as written. But \"ENTR Strat bets\" and \"TMT Strat vs. Data Foundation accounts\" are Tableau/Slack cloud-and-segment framing; without it, these two steps would need to be rebuilt around raw account lists, not semantic groupings."
+          }
+        },
+        "metrics": {
+          "steps": {
+            "4": {
+              "directTier": "grey",
+              "tip": "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. ⚪ Direct mode: the two Opportunity records are Org62-direct, but the \"ENTR Strat / Data Foundation\" framing that groups them this way is a Tableau taxonomy call."
+            },
+            "5": {
+              "directTier": "red",
+              "tip": "6. Build Dreamforce pipeline — confirm registration targets across TMT Strat and Data Foundation accounts. 🔴 Direct mode: grouping accounts into \"TMT Strat\" vs. \"Data Foundation\" is a Tableau/Slack cloud-and-segment frame, not a Salesforce field — this targeting logic doesn't translate directly to Org62."
+            }
+          }
+        }
       }
     }
   ]
@@ -1138,6 +1782,8 @@ function mountBubbles(svg, accent, metrics = {}) {
     { c1: { cx: 335, cy: 235, r: 68, opacity: 0.85, fill: accent }, c2: { cx: 415, cy: 235, r: 62, opacity: 0.8, fill: accent }, c3: { cx: 465, cy: 185, r: 26, opacity: 0.45, fill: dim }, c4: { cx: 470, cy: 285, r: 20, opacity: 0.4, fill: dim }, core: { cx: 380, cy: 235, r: 140, opacity: 0.7 } }
   ];
 
+  const tiers = metrics.directTiers || {};
+
   return function update(phaseIndex) {
     const s = states[phaseIndex];
     setAttrs(c1, s.c1);
@@ -1145,6 +1791,10 @@ function mountBubbles(svg, accent, metrics = {}) {
     setAttrs(c3, s.c3);
     setAttrs(c4, s.c4);
     setAttrs(core, s.core);
+    applyDirectTier(c1, tiers.c1, { opacity: s.c1.opacity });
+    applyDirectTier(c2, tiers.c2, { opacity: s.c2.opacity });
+    applyDirectTier(c3, tiers.c3, { opacity: s.c3.opacity });
+    applyDirectTier(c4, tiers.c4, { opacity: s.c4.opacity });
   };
 }
 
@@ -1181,7 +1831,10 @@ function mountRadialRings(svg, accent, metrics = {}) {
     const r = Math.max(16, ringStart - i * ringStep);
     const c = circumference(r);
     const len = c * cfg.frac;
-    const node = tip(svgEl("circle", { class: "shape", cx, cy, r, fill: "none", stroke: toneMap[cfg.tone] || accent, "stroke-width": ringWidth, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round", opacity: 0, "stroke-dasharray": `${len} ${c - len}`, "stroke-dashoffset": 0 }), cfg.tip);
+    const strokeColor = cfg.directTier ? (DIRECT_TIER_COLORS[cfg.directTier] || toneMap[cfg.tone]) : (toneMap[cfg.tone] || accent);
+    const attrs = { class: "shape", cx, cy, r, fill: "none", stroke: strokeColor, "stroke-width": ringWidth, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": cfg.directTier === "grey" ? "butt" : "round", opacity: 0, "stroke-dasharray": cfg.directTier === "grey" ? `${Math.min(len, 6)} 5` : `${len} ${c - len}`, "stroke-dashoffset": 0 };
+    const node = tip(svgEl("circle", attrs), cfg.tip);
+    if (cfg.directTier) node.dataset.tierOpacity = cfg.directTier === "grey" ? "0.65" : "0.9";
     svg.appendChild(node);
     return node;
   });
@@ -1215,7 +1868,7 @@ function mountRadialRings(svg, accent, metrics = {}) {
       setAttrs(ringTotal, { opacity: 0 });
       setAttrs(ringEntr, { opacity: 0.35 });
       setAttrs(ringCmrcl, { opacity: 0.2 });
-      subRings.forEach((n) => setAttrs(n, { opacity: 1 }));
+      subRings.forEach((n) => setAttrs(n, { opacity: n.dataset.tierOpacity ? Number(n.dataset.tierOpacity) : 1 }));
     }
   };
 }
@@ -1284,10 +1937,15 @@ function mountHeatGrid(svg, accent, metrics = {}) {
     [0.3, 0.85, 0.28, 0.16, 0.16],
     [0.25, 0.25, 0.85, 0.55, 0.55]
   ];
+  const tierMarks = metrics.tierMarks || {};
 
   return function update(phaseIndex) {
     const s = states[phaseIndex];
-    rects.forEach((r, i) => setAttrs(r, { opacity: s[i] }));
+    rects.forEach((r, i) => {
+      setAttrs(r, { opacity: s[i], fill: accent });
+      const tier = tierMarks[String(i)];
+      if (tier) applyDirectTier(r, tier, { opacity: Math.max(s[i], tier === "grey" ? 0.4 : 0.55) });
+    });
   };
 }
 
@@ -1362,7 +2020,7 @@ function mountBump(svg, accent, metrics = {}) {
     const opDot = padHit(tip(svgEl("circle", { class: "shape", cx: opX + opJitter[i], cy: opY, r: 6, fill: accent, opacity: 0.22 }), row.tipOp), 7);
     [cwStem, opStem, cwDot, opDot].forEach((n) => svg.appendChild(n));
     if (i === 0) markHero(cwStem);
-    return { cwStem, opStem, cwDot, opDot, tier };
+    return { cwStem, opStem, cwDot, opDot, tier, directTier: row.directTier };
   });
 
   const colLabelCw = svgEl("text", { x: cwX, y: baseline + 34, "text-anchor": "middle", "font-size": 12, "font-weight": 700, fill: "#565b6b", "font-family": "Inter, sans-serif" });
@@ -1373,12 +2031,16 @@ function mountBump(svg, accent, metrics = {}) {
   svg.appendChild(colLabelOp);
 
   return function update(phaseIndex) {
-    elements.forEach(({ cwStem, opStem, cwDot, opDot, tier }) => {
+    elements.forEach(({ cwStem, opStem, cwDot, opDot, tier, directTier }) => {
       const s = BUMP_TIER_STATES[tier][phaseIndex];
       setAttrs(cwDot, { r: s.cwR, opacity: s.cwOp, fill: accent });
       setAttrs(opDot, { r: s.opR, opacity: s.opOp, fill: s.opFill || accent });
       setAttrs(cwStem, { opacity: s.cwOp * 0.55 });
       setAttrs(opStem, { opacity: s.opOp * 0.55 });
+      if (directTier) {
+        applyDirectTier(cwDot, directTier, { opacity: Math.max(s.cwOp, 0.5), strokeWidth: 1.5 });
+        applyDirectTier(opDot, directTier, { opacity: directTier === "red" ? Math.min(s.opOp, 0.3) : Math.max(s.opOp, 0.5), strokeWidth: 1.5 });
+      }
     });
   };
 }
@@ -1393,7 +2055,7 @@ function mountTimeline(svg, accent, metrics = {}) {
     { label: "Trend", tip: "Day-1 commit and pipe-gen trend" },
     { label: "Jul 27 · MNW", tip: "Jul 27 MNW forecast snippet (Brian Ford)" }
   ];
-  const nodes = nodeData.map((n, i) => ({ x: xs[i] ?? 150 + i * 150, label: n.label, tipText: n.tip }));
+  const nodes = nodeData.map((n, i) => ({ x: xs[i] ?? 150 + i * 150, label: n.label, tipText: n.tip, wiped: !!n.wiped }));
   const line = markHero(svgEl("line", { class: "shape-static", x1: 90, y1: y, x2: 700, y2: y, stroke: "#e6e3dc", "stroke-width": 3 }));
   svg.appendChild(line);
 
@@ -1406,11 +2068,23 @@ function mountTimeline(svg, accent, metrics = {}) {
   });
 
   const labels = nodes.map((n) => {
-    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: "#565b6b", "font-family": "Inter, sans-serif", opacity: 0 });
+    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: n.wiped ? "#b5432b" : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0 });
     t.textContent = n.label;
     svg.appendChild(t);
     return t;
   });
+
+  /* When a chapter's data is fully "wiped" (slack in direct mode — the
+     starkest research case, zero Salesforce equivalent for any of the 4
+     signals), every node renders hollow/dashed regardless of autoplay
+     phase, and a static banner makes the wipe legible at a glance rather
+     than only on hover/tap. */
+  let wipedBanner = null;
+  if (metrics.allWiped) {
+    wipedBanner = svgEl("text", { x: 380, y: 56, "text-anchor": "middle", "font-size": 14, "font-weight": 700, fill: "#b5432b", "font-family": "Inter, sans-serif" });
+    wipedBanner.textContent = metrics.wipedBannerText || "No Salesforce equivalent for any of these signals";
+    svg.appendChild(wipedBanner);
+  }
 
   const active = [[0], [1], [2, 3]];
 
@@ -1418,10 +2092,16 @@ function mountTimeline(svg, accent, metrics = {}) {
     const activeSet = active[phaseIndex];
     dots.forEach((d, i) => {
       const isActive = activeSet.includes(i);
-      setAttrs(d.dot, { r: isActive ? 22 : 12, fill: isActive ? accent : dim, opacity: isActive ? 1 : 0.55 });
-      setAttrs(d.tick, { height: isActive ? 16 : 0, opacity: isActive ? 0.8 : 0 });
+      const node = nodes[i];
+      if (node.wiped) {
+        setAttrs(d.dot, { r: isActive ? 19 : 11, fill: "none", stroke: "#b5432b", "stroke-width": 2, "stroke-dasharray": "4 3", opacity: isActive ? 0.6 : 0.32 });
+        setAttrs(d.tick, { height: 0, opacity: 0 });
+      } else {
+        setAttrs(d.dot, { r: isActive ? 22 : 12, fill: isActive ? accent : dim, stroke: "none", "stroke-dasharray": null, opacity: isActive ? 1 : 0.55 });
+        setAttrs(d.tick, { height: isActive ? 16 : 0, opacity: isActive ? 0.8 : 0 });
+      }
     });
-    labels.forEach((l, i) => setAttrs(l, { opacity: activeSet.includes(i) ? 1 : 0 }));
+    labels.forEach((l, i) => setAttrs(l, { opacity: activeSet.includes(i) ? (nodes[i].wiped ? 0.65 : 1) : 0 }));
   };
 }
 
@@ -1452,12 +2132,17 @@ function mountTrendLine(svg, accent, metrics = {}) {
   const label = markHero(svgEl("text", { x: 380, y: 60, "text-anchor": "middle", "font-size": 30, "font-weight": 700, fill: "#12141c", "font-family": "Fraunces, serif" }));
   svg.appendChild(label);
   const labels = metrics.labels && metrics.labels.length ? metrics.labels : ["$7.07M", "$112.4M", "$198M"];
+  const labelTiers = metrics.labelTiers || {};
+  const tierMarks = metrics.tierMarks || {};
 
   return function update(phaseIndex) {
     label.textContent = labels[phaseIndex];
+    label.setAttribute("fill", DIRECT_TIER_COLORS[labelTiers[String(phaseIndex)]] || "#12141c");
     dots.forEach((d, i) => {
       const active = i === phaseIndex || (phaseIndex === 2 && i === 3);
-      setAttrs(d, { r: active ? 16 : 8, opacity: active ? 1 : 0.35 });
+      setAttrs(d, { r: active ? 16 : 8, opacity: active ? 1 : 0.35, fill: accent, stroke: "none", "stroke-dasharray": null });
+      const tier = tierMarks[String(i)];
+      if (tier) applyDirectTier(d, tier, { opacity: active ? 0.85 : 0.4 });
     });
   };
 }
@@ -1520,7 +2205,8 @@ function mountMatrix(svg, accent, metrics = {}) {
     tipText: r.tip,
     pos: Array.isArray(r.pos) ? r.pos : defaultPositions[i] ?? [380, 200],
     emphasis: r.emphasis && r.emphasis.length === 3 ? r.emphasis : [i < 3 ? 1 : 0, 1, i < 3 ? 1 : 0],
-    fill: severityTint[r.severity] || accent
+    fill: severityTint[r.severity] || accent,
+    directTier: r.directTier
   }));
   const dots = items.map((item) => padHit(tip(svgEl("circle", { class: "shape", cx: item.pos[0], cy: item.pos[1], r: 12, fill: item.fill, opacity: 0.4 }), item.tipText)));
   const halos = items.map((item) => svgEl("circle", { class: "shape", cx: item.pos[0], cy: item.pos[1], r: 0, fill: "none", stroke: item.fill, "stroke-width": 2, opacity: 0 }));
@@ -1533,8 +2219,12 @@ function mountMatrix(svg, accent, metrics = {}) {
   return function update(phaseIndex) {
     items.forEach((item, i) => {
       const on = Boolean(item.emphasis[phaseIndex]);
-      setAttrs(dots[i], { r: on ? 24 : 12, opacity: on ? 0.85 : 0.3 });
-      setAttrs(halos[i], { r: on ? 32 : 0, opacity: on ? 0.5 : 0 });
+      setAttrs(dots[i], { r: on ? 24 : 12, opacity: on ? 0.85 : 0.3, fill: item.fill, stroke: "none", "stroke-dasharray": null });
+      setAttrs(halos[i], { r: on ? 32 : 0, opacity: on ? 0.5 : 0, stroke: item.fill });
+      if (item.directTier) {
+        applyDirectTier(dots[i], item.directTier, { opacity: on ? 0.85 : 0.35 });
+        setAttrs(halos[i], { stroke: DIRECT_TIER_COLORS[item.directTier] });
+      }
     });
   };
 }
@@ -1548,8 +2238,8 @@ function mountNetwork(svg, accent, metrics = {}) {
     { tip: "Tableau Specialist coverage" },
     { tip: "Slack strategic framing" }
   ];
-  const sats = sourceData.map((s, i) => ({ x: coords[i]?.[0] ?? 190, y: coords[i]?.[1] ?? 120, tipText: s.tip }));
-  const spokes = sats.map((s) => svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: s.x, y2: s.y, stroke: accent, "stroke-width": 2, opacity: 0.25 }));
+  const sats = sourceData.map((s, i) => ({ x: coords[i]?.[0] ?? 190, y: coords[i]?.[1] ?? 120, tipText: s.tip, directTier: s.directTier }));
+  const spokes = sats.map((s) => svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: s.x, y2: s.y, stroke: s.directTier ? DIRECT_TIER_COLORS[s.directTier] : accent, "stroke-width": 2, "stroke-dasharray": s.directTier === "grey" ? "3 4" : null, opacity: s.directTier ? 0.45 : 0.25 }));
   spokes.forEach((n) => svg.appendChild(n));
   const satDots = sats.map((s) => padHit(tip(svgEl("circle", { class: "shape", cx: s.x, cy: s.y, r: 42, fill: accent, opacity: 0.55 }), s.tipText)));
   satDots.forEach((n) => svg.appendChild(n));
@@ -1559,15 +2249,17 @@ function mountNetwork(svg, accent, metrics = {}) {
   svg.appendChild(hubDot);
 
   const warn = "#b5432b";
+  const flagIsGreyedOut = metrics.flag && metrics.flag.directTier === "grey";
   let flagNode = null;
   if (metrics.flag) {
     const fx = 380, fy = 68;
-    const flagSpoke = svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: fx, y2: fy, stroke: warn, "stroke-width": 2, "stroke-dasharray": "3 5", opacity: 0.5 });
+    const flagColor = flagIsGreyedOut ? DIRECT_TIER_COLORS.grey : warn;
+    const flagSpoke = svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: fx, y2: fy, stroke: flagColor, "stroke-width": 2, "stroke-dasharray": "3 5", opacity: flagIsGreyedOut ? 0.25 : 0.5 });
     svg.appendChild(flagSpoke);
-    flagNode = padHit(tip(svgEl("circle", { class: "shape", cx: fx, cy: fy, r: 24, fill: warn, opacity: 0.8, stroke: warn, "stroke-width": 2, "stroke-dasharray": "4 3" }), metrics.flag.tip));
+    flagNode = padHit(tip(svgEl("circle", { class: "shape", cx: fx, cy: fy, r: flagIsGreyedOut ? 16 : 24, fill: flagIsGreyedOut ? "none" : flagColor, opacity: flagIsGreyedOut ? 0.35 : 0.8, stroke: flagColor, "stroke-width": 2, "stroke-dasharray": "4 3" }), metrics.flag.tip));
     svg.appendChild(flagNode);
-    const flagLabel = svgEl("text", { x: fx, y: fy - 32, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: warn, "font-family": "Inter, sans-serif" });
-    flagLabel.textContent = metrics.flag.label || "Coverage gap";
+    const flagLabel = svgEl("text", { x: fx, y: fy - 32, "text-anchor": "middle", "font-size": 11, "font-weight": 700, fill: flagColor, opacity: flagIsGreyedOut ? 0.55 : 1, "font-family": "Inter, sans-serif" });
+    flagLabel.textContent = flagIsGreyedOut ? "Coverage gap — invisible" : metrics.flag.label || "Coverage gap";
     svg.appendChild(flagLabel);
   }
 
@@ -1580,8 +2272,11 @@ function mountNetwork(svg, accent, metrics = {}) {
   return function update(phaseIndex) {
     const s = states[phaseIndex];
     setAttrs(hubDot, { r: s.hubR });
-    satDots.forEach((n, i) => setAttrs(n, { r: s.satR[i] ?? 34 }));
-    spokes.forEach((n) => setAttrs(n, { opacity: s.spokeOp }));
+    satDots.forEach((n, i) => {
+      setAttrs(n, { r: s.satR[i] ?? 34, fill: accent, stroke: "none", "stroke-dasharray": null, opacity: 0.55 });
+      if (sats[i].directTier) applyDirectTier(n, sats[i].directTier, { opacity: 0.55 });
+    });
+    spokes.forEach((n, i) => setAttrs(n, { opacity: sats[i].directTier ? 0.45 : s.spokeOp }));
   };
 }
 
@@ -1597,7 +2292,7 @@ function mountRoadmap(svg, accent, metrics = {}) {
     { tip: "5. Pressure-test NVIDIA path" },
     { tip: "6. Build Dreamforce pipeline" }
   ];
-  const steps = stepData.map((s, i) => ({ x: xs[i] ?? 110 + i * 110, tipText: s.tip }));
+  const steps = stepData.map((s, i) => ({ x: xs[i] ?? 110 + i * 110, tipText: s.tip, directTier: s.directTier }));
   const track = svgEl("rect", { class: "shape-static", x: 90, y: y - 3, width: 610, height: 6, rx: 3, fill: "#e6e3dc" });
   svg.appendChild(track);
   const fill = markHero(svgEl("rect", { class: "shape", x: 90, y: y - 3, width: 0, height: 6, rx: 3, fill: accent, opacity: 0.9 }));
@@ -1615,7 +2310,8 @@ function mountRoadmap(svg, accent, metrics = {}) {
     dots.forEach((n, i) => {
       const isActive = activeSet.includes(i);
       const isDone = i < activeSet[0];
-      setAttrs(n, { r: isActive ? 16 : 10, fill: isActive || isDone ? accent : dim, opacity: isActive ? 1 : isDone ? 0.7 : 0.4 });
+      setAttrs(n, { r: isActive ? 16 : 10, fill: isActive || isDone ? accent : dim, stroke: "none", "stroke-dasharray": null, opacity: isActive ? 1 : isDone ? 0.7 : 0.4 });
+      if (steps[i].directTier) applyDirectTier(n, steps[i].directTier, { opacity: isActive ? 0.85 : 0.5 });
     });
   };
 }
@@ -1651,7 +2347,8 @@ function renderChips(chips) {
   row.className = "chart-chips";
   chips.forEach((c) => {
     const chip = document.createElement("span");
-    chip.className = "chip";
+    chip.className = c.directTier ? `chip tier-${c.directTier}` : "chip";
+    if (c.tip) chip.setAttribute("data-tip", c.tip);
     const label = document.createElement("span");
     label.className = "chip-label";
     label.textContent = c.label;
@@ -1663,6 +2360,25 @@ function renderChips(chips) {
     row.appendChild(chip);
   });
   return row;
+}
+
+/* Chapter-level trust badge — the "trust signal on every row" ask.
+   Trusted mode always reads 🟢 (governed regardless of underlying source,
+   since even Org62 direct reads made through the trusted Tableau MCP path
+   are hierarchy-scoped and lineage-tracked). Direct mode shows the tier a
+   chapter's directMode data was assigned, grounded in the research doc. */
+function updateTrustBadge(entry) {
+  const dm = entry.chapter.directMode;
+  if (state.mode !== "direct" || !dm) {
+    entry.badgeEl.textContent = "🟢 Live · governed · sourced";
+    entry.badgeEl.className = "trust-badge tier-green";
+    entry.badgeEl.title = "Read via the trusted Tableau MCP brief — every number here traces to a governed Tableau semantic definition or a hierarchy-scoped Org62 query.";
+  } else {
+    const tierClass = dm.tier === "mixed" ? "tier-mixed" : `tier-${dm.tier}`;
+    entry.badgeEl.textContent = dm.badgeDirect || "🟡 Ungoverned";
+    entry.badgeEl.className = `trust-badge ${tierClass}`;
+    entry.badgeEl.title = dm.badgeTip || dm.note || "";
+  }
 }
 
 function buildChapters(chapters) {
@@ -1689,7 +2405,17 @@ function buildChapters(chapters) {
 
     const kickerRow = document.createElement("div");
     kickerRow.className = "chapter-kicker-row";
-    kickerRow.innerHTML = `<span class="chapter-index">${String(index + 1).padStart(2, "0")}</span><span class="chapter-kicker">${chapter.kicker}</span>`;
+    const indexEl = document.createElement("span");
+    indexEl.className = "chapter-index";
+    indexEl.textContent = String(index + 1).padStart(2, "0");
+    const kickerEl = document.createElement("span");
+    kickerEl.className = "chapter-kicker";
+    kickerEl.textContent = chapter.kicker;
+    const badgeEl = document.createElement("span");
+    badgeEl.className = "trust-badge";
+    kickerRow.appendChild(indexEl);
+    kickerRow.appendChild(kickerEl);
+    kickerRow.appendChild(badgeEl);
 
     const title = document.createElement("h2");
     title.className = "chapter-title";
@@ -1715,27 +2441,14 @@ function buildChapters(chapters) {
     viewport.appendChild(infoTrigger);
     chartCol.appendChild(viewport);
 
-    if (chapter.metrics && Array.isArray(chapter.metrics.chips) && chapter.metrics.chips.length) {
-      chartCol.appendChild(renderChips(chapter.metrics.chips));
-    }
-
     const detailCol = document.createElement("div");
     detailCol.className = "detail-col";
     detailCol.innerHTML = `
       <p class="detail-brief"></p>
       <p class="detail-paragraph"></p>
-      <p class="detail-direct-note">Direct-only mode: semantic normalization skipped — compare only, not a decision source.</p>
+      <p class="detail-direct-note"></p>
       <div class="detail-meta"><div class="phase-track"><div class="phase-fill"></div></div></div>
     `;
-    detailCol.querySelector(".detail-brief").innerHTML = chapter.phases[0].headline;
-    const paragraphEl = detailCol.querySelector(".detail-paragraph");
-    chapter.phases.forEach((phase, i) => {
-      const seg = document.createElement("span");
-      seg.className = "seg";
-      seg.textContent = phase.body;
-      paragraphEl.appendChild(seg);
-      if (i < chapter.phases.length - 1) paragraphEl.appendChild(document.createTextNode(" "));
-    });
 
     columns.appendChild(chartCol);
     columns.appendChild(detailCol);
@@ -1747,13 +2460,6 @@ function buildChapters(chapters) {
     section.appendChild(stage);
     storyRoot.appendChild(section);
 
-    const renderChart = CHART_RENDERERS[chapter.chartType];
-    const update = renderChart(svg, chapter.accent, chapter.metrics || {});
-    update(0);
-    Array.from(svg.querySelectorAll(".shape, .shape-static")).forEach((el, i) => {
-      el.style.transitionDelay = `${Math.min(i * 45, 480)}ms`;
-    });
-    bindShapeTooltips(svg);
     bindInfoTrigger(infoTrigger, chapter);
 
     const dot = document.createElement("div");
@@ -1765,19 +2471,85 @@ function buildChapters(chapters) {
     });
     dotsRoot.appendChild(dot);
 
-    state.chapters.push({
+    const entry = {
       chapter,
       index,
       section,
       stage,
       backdrop,
+      badgeEl,
+      svg,
+      chartCol,
+      chipsContainer: null,
+      detailBriefEl: detailCol.querySelector(".detail-brief"),
+      paragraphEl: detailCol.querySelector(".detail-paragraph"),
+      notesEl: detailCol.querySelector(".detail-direct-note"),
       fillEl: detailCol.querySelector(".phase-fill"),
       dot,
-      update,
+      update: null,
+      phase: 0,
+      breathing: false,
       hasEntered: false,
       ratio: 0
-    });
+    };
+    state.chapters.push(entry);
+    renderChapterMode(entry);
   });
+}
+
+/* Renders (or re-renders) everything mode-dependent for one chapter: the
+   chart (fully remounted from merged trusted/direct metrics, so shapes,
+   labels, and tooltip text are genuinely content-reactive rather than a
+   CSS filter), the supplementary chips, the headline/paragraph copy, the
+   direct-mode note, and the per-chapter trust badge. Called once at build
+   time (trusted mode) and again for every chapter whenever setMode() runs. */
+function renderChapterMode(entry) {
+  const chapter = entry.chapter;
+  const eff = buildEffectiveChapter(chapter, state.mode);
+  const renderAccent = resolveRenderAccent(chapter, state.mode);
+  entry.section.style.setProperty("--chapter-accent", renderAccent);
+
+  entry.svg.innerHTML = "";
+  const renderChart = CHART_RENDERERS[chapter.chartType];
+  entry.update = renderChart(entry.svg, renderAccent, eff.metrics || {});
+  entry.update(entry.phase);
+  if (!entry.hasEntered) {
+    Array.from(entry.svg.querySelectorAll(".shape, .shape-static")).forEach((el, i) => {
+      el.style.transitionDelay = `${Math.min(i * 45, 480)}ms`;
+    });
+  }
+  if (entry.breathing) {
+    entry.svg.querySelectorAll(".chart-hero").forEach((el) => el.classList.add("breathing"));
+  }
+  bindTooltips(entry.svg);
+
+  if (entry.chipsContainer) {
+    entry.chipsContainer.remove();
+    entry.chipsContainer = null;
+  }
+  if (eff.metrics && Array.isArray(eff.metrics.chips) && eff.metrics.chips.length) {
+    entry.chipsContainer = renderChips(eff.metrics.chips);
+    entry.chartCol.appendChild(entry.chipsContainer);
+    bindTooltips(entry.chipsContainer);
+  }
+
+  entry.detailBriefEl.innerHTML = eff.phases[0].headline;
+  entry.paragraphEl.innerHTML = "";
+  eff.phases.forEach((phase, i) => {
+    const seg = document.createElement("span");
+    seg.className = "seg";
+    seg.textContent = phase.body;
+    entry.paragraphEl.appendChild(seg);
+    if (i < eff.phases.length - 1) entry.paragraphEl.appendChild(document.createTextNode(" "));
+  });
+
+  const dm = chapter.directMode;
+  entry.notesEl.textContent =
+    state.mode === "direct"
+      ? (dm && dm.note) || "Direct-only mode: semantic normalization skipped — compare only, not a decision source."
+      : "";
+
+  updateTrustBadge(entry);
 }
 
 /* Timing is staggered per chapter (deterministic, seeded by index) so all
@@ -1796,9 +2568,16 @@ function revealChapter(entry) {
   const breatheDelay = p2 + 550;
 
   entry.timers = [
-    window.setTimeout(() => entry.update(1), p1),
-    window.setTimeout(() => entry.update(2), p2),
     window.setTimeout(() => {
+      entry.phase = 1;
+      entry.update(1);
+    }, p1),
+    window.setTimeout(() => {
+      entry.phase = 2;
+      entry.update(2);
+    }, p2),
+    window.setTimeout(() => {
+      entry.breathing = true;
       entry.section.querySelectorAll(".chart-hero").forEach((el) => el.classList.add("breathing"));
     }, breatheDelay)
   ];
@@ -1815,8 +2594,10 @@ function revealChapter(entry) {
    tooltip is active at a time. */
 let activeTipNode = null;
 
-function bindShapeTooltips(svg) {
-  svg.querySelectorAll("[data-tip]").forEach((node) => {
+/* Generic — works for SVG shapes and plain HTML elements alike (e.g. chip
+   spans), since it only relies on querySelectorAll/pointer events. */
+function bindTooltips(root) {
+  root.querySelectorAll("[data-tip]").forEach((node) => {
     node.addEventListener("pointerenter", (e) => {
       if (e.pointerType === "touch") return;
       showTooltip(e, node.getAttribute("data-tip"));
@@ -1860,7 +2641,11 @@ function hideTooltip() {
 function bindInfoTrigger(trigger, chapter) {
   const text = `Freshness: ${chapter.freshness}\nSource: ${chapter.source}\nDashboard: ${chapter.dashboard}\nDatasource: ${chapter.datasource}`;
   const show = () => {
-    infoPanel.textContent = state.mode === "direct" ? `${text}\n\nDirect-only mode: semantic normalization skipped — compare only.` : text;
+    const dm = chapter.directMode;
+    const directNote = dm
+      ? `\n\n${dm.badgeDirect || "Direct-only mode"}\n${dm.note || "Semantic normalization skipped — compare only."}`
+      : "\n\nDirect-only mode: semantic normalization skipped — compare only.";
+    infoPanel.textContent = state.mode === "direct" ? `${text}${directNote}` : text;
     const rect = trigger.getBoundingClientRect();
     infoPanel.style.left = `${Math.min(rect.left - 240, window.innerWidth - 280)}px`;
     infoPanel.style.top = `${rect.bottom + 8}px`;
@@ -1930,11 +2715,17 @@ function observeChapters() {
 /* -------------------------------- Mode toggle ----------------------------- */
 
 function setMode(mode) {
+  if (state.mode === mode) return;
   state.mode = mode;
   document.body.classList.toggle("direct-mode", mode === "direct");
   modeBadge.textContent = mode === "trusted" ? "Trusted · Tableau MCP" : "Direct-only · Ungoverned";
   modeBadge.classList.toggle("direct", mode === "direct");
   toggleBtn.textContent = mode === "trusted" ? "See it without governance" : "Return to trusted view";
+  // Every chapter is content-reactive to mode: re-renders its chart from
+  // merged trusted/direct metrics (preserving whatever autoplay phase it's
+  // currently on), its chips, its headline/paragraph copy, and its trust
+  // badge — not just a CSS filter over the trusted-mode DOM.
+  state.chapters.forEach((entry) => renderChapterMode(entry));
 }
 
 toggleBtn.addEventListener("click", () => setMode(state.mode === "trusted" ? "direct" : "trusted"));

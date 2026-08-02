@@ -40,6 +40,41 @@
           { "label": "Q3 priority", "value": "100% pipe gen" },
           { "label": "Q3 priority", "value": "Dreamforce execution" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 Most signals need Tableau or Slack",
+        "badgeTip": "Closed ACV's formula, the Commit anchor, named-specialist attribution, and the Slack-sourced Strat/ENTR narrative all require Tableau semantics or Slack context Salesforce doesn't store.",
+        "note": "3 of 4 headline signals here have no reliable Salesforce-only equivalent — Org62 alone would surface a smaller, unlabeled number with no narrative.",
+        "phases": {
+          "0": {
+            "headline": "Day 1 opens at <strong>$7.07M</strong> — a number Salesforce can't produce",
+            "body": "Org62 has no governed \"ACV\" field: Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist on Opportunity with no definition of which one is \"ACV.\" A Salesforce-only brief would guess at a formula, or skip the number entirely."
+          },
+          "1": {
+            "headline": "Named-specialist confidence disappears with Tableau",
+            "body": "Burdick ($2.15M), Leonard ($1.87M), and Walcott ($1.83M) come from the Tableau Specialist RLS dataset. In Org62 alone, SpecialistForecast__c is manually maintained with variable completeness — most of this ACV would show as unmapped roll-up, not named reps."
+          },
+          "2": {
+            "headline": "The Strat spike and ENTR headwind vanish entirely",
+            "body": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind are both Slack-sourced. Salesforce contains zero record of either — a direct-only brief would say nothing about why August's progression quality matters."
+          }
+        },
+        "metrics": {
+          "directTiers": { "c1": "grey", "c2": "red", "c3": "red", "c4": "grey" },
+          "tips": {
+            "c1": "⚪ Direct mode: \"ACV\" isn't a Salesforce field. Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all exist on Opportunity with no definition of which is \"ACV\" — this $7.07M total can't be reliably reproduced.",
+            "c2": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup. Salesforce's ForecastCategory field captures per-deal status, not a quarter-level Commit total with this definition — a different number, not just an unavailable one.",
+            "c3": "🔴 Direct mode: zero Salesforce equivalent. The -48% Y/Y ENTR headwind and +1070% Y/Y TMT Strat spike are Slack-sourced narrative, not CRM fields.",
+            "c4": "⚪ Direct mode: SpecialistForecast__c is a manually-maintained custom object with variable completeness — most of this ACV would show as unmapped roll-up, not named specialists."
+          },
+          "chips": {
+            "0": { "value": "∅ Slack-only, no CRM field", "directTier": "red", "tip": "🔴 Data Foundation's Q3 priorities were posted to Slack on Jul 2 — Org62 has no object that stores strategic priority statements." },
+            "1": { "value": "∅ Slack-only, no CRM field", "directTier": "red", "tip": "🔴 TMT's Q3 priorities are Slack-sourced, same as Data Foundation's — no Salesforce equivalent." },
+            "2": { "value": "Partially inferable from Org62 pipeline", "directTier": "yellow", "tip": "🟡 Pipe-gen volume can be approximated from raw Org62 opportunity creation dates, but the \"100%\" target itself is a Slack-stated goal with no CRM record." },
+            "3": { "value": "∅ Slack-only, no CRM field", "directTier": "red", "tip": "🔴 Dreamforce execution as a stated Q3 priority is Slack-sourced." }
+          }
+        }
       }
     },
     {
@@ -82,6 +117,34 @@
           { "label": "Marketing/CMRCL", "value": "$30,250" },
           { "label": "Slack/CMRCL", "value": "$28,144" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 \"Other\" and \"Analytics\" lines break",
+        "badgeTip": "The ENTR/CMRCL segment split holds up reasonably well, but the two most specific insights — the Other/ENTR line and the Analytics/CMRCL split — depend on Tableau's APM L1 cloud taxonomy, which has no Salesforce field equivalent.",
+        "note": "The two starred lines below — Other/ENTR and Analytics/CMRCL — are the exact \"would have been wrong or missing\" cases named in the source research.",
+        "phases": {
+          "0": {
+            "headline": "<strong>$7.07M</strong> assumes a formula Salesforce doesn't define",
+            "body": "Total closed ACV of $7.07M assumes a governed formula. Org62 has four different Amount-like fields on Opportunity; without the Tableau SDM, this total is ambiguous or must be estimated with a formula that varies by deal type."
+          },
+          "1": {
+            "headline": "ENTR/CMRCL holds up, but \"Analytics\" breaks",
+            "body": "The ENTR vs. CMRCL segment split is workable from an Account field — but Analytics' $115K, entirely CMRCL, is only correct because Tableau's APM L1 taxonomy groups the right product codes. A Product Family query in Org62 would likely split this differently, or not flag it as a Q4 specialist question at all."
+          },
+          "2": {
+            "headline": "\"Other/ENTR\" $3.25M is functionally invisible",
+            "body": "Other is a Tableau APM L1 residual bucket with no Salesforce field equivalent — the largest single Day-1 ACV line would not appear in a Salesforce-only query at all, let alone with the note that it likely needs Finplan normalization as a multi-cloud line."
+          }
+        },
+        "metrics": {
+          "subRings": {
+            "0": { "directTier": "grey", "tip": "⚪ Direct mode: \"Other\" is a Tableau APM L1 residual bucket — no equivalent grouping field exists on Salesforce Opportunity. This $3.25M line would be invisible or need manual multi-cloud reconstruction, with no basis for the \"likely a multi-cloud line\" observation." }
+          },
+          "chips": {
+            "3": { "value": "$115,000 — split unverifiable", "directTier": "red", "tip": "🔴 Direct mode: \"Analytics is entirely CMRCL\" requires APM L1 taxonomy. A Salesforce-only query grouping by Product Family would return a different, likely incorrect split — or miss the observation entirely." }
+          }
+        }
       }
     },
     {
@@ -124,6 +187,22 @@
           { "label": "Aug Best Case / Pipeline", "value": "$45.2M across 3 deals" },
           { "label": "Backloaded into October", "value": "Thomson Reuters, Apple, WarnerMedia" }
         ]
+      },
+      "directMode": {
+        "tier": "yellow",
+        "badgeDirect": "🟡 Works, but hierarchy-fragile",
+        "badgeTip": "This table is the one section the source research says would still basically work Salesforce-only — but only with correct SOQL traversal across Lenore's sub-org hierarchy.",
+        "note": "This section is directly reproducible from Salesforce Org62 — but only with correct SOQL hierarchy traversal. A naive query risks returning only Lenore's directly-owned opportunities, not the full $142.1M across 15 deals.",
+        "phases": {
+          "0": {
+            "body": "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals. This table is directly queryable from Org62 — but only with the right hierarchy traversal; a naive query without Lenore's sub-org IDs would likely return a handful of directly-owned deals, not all 15."
+          }
+        },
+        "metrics": {
+          "chips": {
+            "3": { "tip": "🟡 Direct mode: reproducible directly from Org62, but every one of these 15 deals depends on correctly traversing Lenore's sub-org hierarchy in SOQL — miss one sub-org and deals silently disappear from the list." }
+          }
+        }
       }
     },
     {
@@ -154,6 +233,35 @@
           { "label": "2 · Analytics coverage", "value": "Lawrence $1.1K open pipe" },
           { "label": "3 · MuleSoft CMRCL", "value": "$700K largest commit" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 3 of 5 signals need Tableau or Slack",
+        "badgeTip": "The MuleSoft deal list and the backloaded-October view survive a direct Org62 query. The ENTR trend, the Analytics coverage gap, and the pipe-gen QoQ trend do not.",
+        "note": "This chapter is genuinely mixed: the MuleSoft deal list and October backlog survive a direct query, but the ENTR trend and Analytics coverage-gap insight do not.",
+        "phases": {
+          "0": {
+            "headline": "Data Foundation ENTR's <strong>-48%</strong> story disappears",
+            "body": "The Y/Y ENTR decline and Stage-filtered pipe view are Tableau ACV RLS and Slack-sourced. Org62 alone has no governed Y/Y ENTR rollup — a Salesforce-only brief would show today's pipe with no historical comparison or recovery narrative."
+          },
+          "1": {
+            "headline": "Elizabeth Lawrence's coverage gap likely never appears",
+            "body": "This insight needs closed-won ACV and open pipe both attributed to a named SE — from the Tableau Specialist RLS dataset. Org62's SpecialistForecast__c is manually maintained with variable completeness; most likely, this specific low-coverage warning would be missing entirely, not just imprecise."
+          },
+          "2": {
+            "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines. These are individually queryable straight from Org62 Opportunity records — the most Salesforce-friendly insight in this chapter."
+          }
+        },
+        "metrics": {
+          "tips": {
+            "0": "🔴 Direct mode: Data Foundation ENTR's -48% Y/Y comparison and Stage-filtered pipe view require the Tableau ACV RLS trend; Org62 alone has no rolled-up Y/Y ENTR metric with this definition.",
+            "1": "⚪ Direct mode: Elizabeth Lawrence's coverage gap ($1.71M closed / $1.1K open) requires named-SE attribution from Tableau Specialist RLS. Org62's SpecialistForecast__c is manually maintained — this insight would most likely be missing entirely, not just imprecise.",
+            "2": "🟡 Direct mode: MuleSoft's Commit-category deals are individual Org62 Opportunity records — directly queryable, though still ungoverned.",
+            "3": "🟡 Direct mode: backloaded October pipe (Thomson Reuters, Apple, WarnerMedia) is a straightforward Org62 close-date query.",
+            "4": "🔴 Direct mode: Analytics pipe-gen QoQ trend (FQ2 $340M, +15%) is a cross-quarter Tableau/Slack figure with no single-query Org62 equivalent."
+          },
+          "tierMarks": { "0": "red", "1": "grey", "2": "yellow", "3": "yellow", "4": "red" }
+        }
       }
     },
     {
@@ -197,6 +305,52 @@
           { "label": "Salesforce Platform (roll-up)", "value": "$1.4M CW / $46.6M OP" },
           { "label": "Informatica (roll-up)", "value": "$1.4M CW / $311.3M OP" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "⚪ Mostly unmapped — coverage gap disappears",
+        "badgeTip": "Every named-specialist row here depends on the Tableau Specialist RLS dataset. Most could only be approximated from a manually-maintained Org62 field; Elizabeth Lawrence's specific coverage-gap warning would most likely be missing entirely.",
+        "note": "Every named-SE row here is now unverifiable at best; Elizabeth Lawrence's coverage-gap flag is the one line the source research names as \"most likely missing entirely.\"",
+        "phases": {
+          "0": {
+            "headline": "Burdick, Leonard, Walcott — unverifiable without Tableau",
+            "body": "These three names come from the Tableau Specialist RLS dataset. In Org62 alone, SpecialistForecast__c is a manually-maintained custom object with variable completeness — this leaderboard could only be approximated, not reproduced with confidence."
+          },
+          "1": {
+            "headline": "Mary Love's $3.58M bet weakens, Lawrence's gap disappears",
+            "body": "Reconstructing \"closed-won ACV attributed to a named SE\" plus \"open pipeline for that same SE\" requires exactly the join Tableau Specialist RLS already did. Mary Love's number could only be approximated; Elizabeth Lawrence's specific low-coverage warning would most likely be missing from a Salesforce-only brief entirely."
+          },
+          "2": {
+            "headline": "\"Roll-up, unmapped\" isn't a Salesforce concept",
+            "body": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage) are only visible as \"unmapped roll-ups\" because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 has no field marking a deal as unmapped — this whole category, and the coverage-gap warning it implies, would not exist."
+          }
+        },
+        "metrics": {
+          "rows": {
+            "0": { "directTier": "grey", "tipCw": "⚪ Paul Burdick (AI and Data) — could only be approximated from a manually-maintained SpecialistForecast__c record; completeness unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "1": { "directTier": "grey", "tipCw": "⚪ Lauren Leonard (Slack) — same dependency on Tableau Specialist RLS; unverifiable from Org62 alone.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "2": { "directTier": "grey", "tipCw": "⚪ Todd Walcott (Service) — same dependency on Tableau Specialist RLS; unverifiable from Org62 alone.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "3": { "directTier": "grey", "tipCw": "⚪ Kirk VanDervort (Salesforce Platform) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "4": { "directTier": "red", "tipCw": "🔴 Elizabeth Lawrence (Analytics) — the coverage-gap warning itself requires named-SE attribution from Tableau Specialist RLS.", "tipOp": "🔴 This is the research's named example: cannot be reproduced from Org62 without SpecialistForecast__c + a correct ACV formula. Most likely missing entirely, not just wrong." },
+            "5": { "directTier": "grey", "tipCw": "⚪ Derek Freitag (Service) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "6": { "directTier": "grey", "tipCw": "⚪ Christian Farrell (Salesforce Platform) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "7": { "directTier": "grey", "tipCw": "⚪ Anthony Cesano (Service) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "8": { "directTier": "grey", "tipCw": "⚪ Monica Thibeaux (Slack) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "9": { "directTier": "grey", "tipCw": "⚪ Domingos Dias (Marketing) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "10": { "directTier": "grey", "tipCw": "⚪ Mary Love (Analytics) — the \"$3.58M open pipe bet\" framing requires named-SE attribution from Tableau Specialist RLS; could only be approximated from manually-maintained records.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "11": { "directTier": "grey", "tipCw": "⚪ Rick Hibbert (Analytics) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." },
+            "12": { "directTier": "grey", "tipCw": "⚪ David Lunney (Analytics) — unverifiable without Tableau Specialist RLS.", "tipOp": "⚪ Open pipe figure unverifiable without Tableau Specialist RLS." }
+          },
+          "chips": {
+            "0": { "directTier": "red", "tip": "🔴 \"Roll-up (unmapped)\" is a Tableau Specialist RLS categorization requiring the same Cloud taxonomy as the ACV dataset — Org62 has no field marking a deal as unmapped-specialist." },
+            "1": { "directTier": "red", "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass." },
+            "2": { "directTier": "red", "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass." },
+            "3": { "directTier": "red", "tip": "🔴 Same dependency — and the \"$423.2M OP with zero named-specialist coverage\" framing needs Tableau's shared Cloud taxonomy to even be stated." },
+            "4": { "directTier": "red", "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass." },
+            "5": { "directTier": "red", "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass." },
+            "6": { "directTier": "red", "tip": "🔴 Same dependency — this category would not exist in a Salesforce-only pass." }
+          }
+        }
       }
     },
     {
@@ -227,6 +381,42 @@
           { "label": "Pipe gen · Slack", "value": "+33% QoQ" },
           { "label": "MNW Q3 commit", "value": "$2.06M" }
         ]
+      },
+      "directMode": {
+        "tier": "red",
+        "badgeDirect": "🔴 Zero Salesforce equivalent",
+        "badgeTip": "Salesforce does not store Slack message content. None of these four signals — priorities, performance callouts, trend context, or deal-risk notes — exist as a CRM field.",
+        "note": "Every one of this chapter's four signals has zero Salesforce equivalent — the clearest, most complete failure case in the source research.",
+        "phases": {
+          "0": {
+            "headline": "Zero of these signals exist in Salesforce",
+            "body": "Org62 does not contain Slack message content. June's 10%-below-commit finish, Julie Nemirovsky's +145% Y/Y, and Danilo Bordini's +136% Y/Y have no CRM record — a Salesforce-only brief would simply say nothing here."
+          },
+          "1": {
+            "headline": "The $97.7M Strat quarter is invisible",
+            "body": "TMT's 974%-of-plan Strat performance, the Zayo and Databricks deal callouts, and the stated Q3 priorities (run rate, Core Clouds, pipe gen, Dreamforce) all come from Slack. None of it exists as a Salesforce field."
+          },
+          "2": {
+            "headline": "Agentforce, Rubrik's pull risk, MNW's commit — all gone",
+            "body": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit are Slack-sourced. This is the starkest gap in the whole brief: four real signals, zero Salesforce equivalents."
+          }
+        },
+        "metrics": {
+          "allWiped": true,
+          "wipedBannerText": "∅ No Salesforce equivalent for any of these 4 signals",
+          "nodes": {
+            "0": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. Salesforce does not store Slack message content — the -48% Y/Y ENTR headwind and named top-performer callouts (Julie Nemirovsky +145% Y/Y) exist nowhere in Org62." },
+            "1": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. The $97.7M Strat quarter at 974% of plan and the Zayo/Databricks deal callouts are Slack-only; Org62 has no comparable field." },
+            "2": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. The cross-quarter Commit trend ($198M → $112.4M) and pipe-gen swings by cloud are Tableau/Slack-sourced; Org62 has no rolled-up trend with this definition." },
+            "3": { "label": "∅ no CRM record", "wiped": true, "tip": "🔴 Zero Salesforce equivalent. Agentforce going live Aug 4, Rubrik's $5.67M pull-risk, and MNW's $2.06M sub-org Commit are Slack-only signals with no CRM record." }
+          },
+          "chips": {
+            "0": { "value": "∅ No CRM field", "directTier": "red", "tip": "🔴 Named top-performer callouts are Slack-only." },
+            "1": { "value": "∅ No CRM field", "directTier": "red", "tip": "🔴 The Strat quarter's % of plan is Slack-only." },
+            "2": { "value": "∅ No CRM field", "directTier": "red", "tip": "🔴 QoQ pipe-gen swings by cloud are Slack-only." },
+            "3": { "value": "∅ No CRM field", "directTier": "red", "tip": "🔴 Sub-org Commit figures are Slack-only." }
+          }
+        }
       }
     },
     {
@@ -265,6 +455,47 @@
           { "label": "Data Foundation ENTR YoY", "value": "-48%" },
           { "label": "TMT YoY", "value": "+324%" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 Commit figures don't match Salesforce",
+        "badgeTip": "The Day-1 Commit ($112.4M) and FQ2 reference ($198M) are Tableau Forecasting SDM rollups with no Salesforce equivalent — the clearest \"different number, not a missing one\" case in the brief.",
+        "note": "The Commit figure is this brief's cleanest \"different number, not a missing one\" example.",
+        "phases": {
+          "0": {
+            "headline": "<strong>$7.07M</strong> is a governed number Salesforce can't produce",
+            "body": "Closed ACV assumes a single defined formula; Org62 has four competing Amount-like fields. Paul Burdick's $2.15M \"top specialist\" line also depends on the Tableau Specialist RLS dataset that doesn't exist in Salesforce."
+          },
+          "1": {
+            "headline": "<strong>$112.4M</strong> Commit ≠ any Salesforce field",
+            "body": "This is the clearest case in the whole brief: Salesforce's ForecastCategory field captures each deal's individual status, not a governed, rolled-up \"Commit\" figure with this definition. $112.4M and $198M are both Tableau Forecasting SDM numbers with no Salesforce equivalent — different, not missing."
+          },
+          "2": {
+            "body": "At $20.0M (Stage 05, Commit), Anthropic Headless remains the highest-urgency node in the scorecard — this specific deal-level read is one of the few numbers here Salesforce alone gets right, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
+          }
+        },
+        "metrics": {
+          "labelTiers": { "0": "grey", "1": "red", "2": "red" },
+          "tierMarks": { "0": "grey", "1": "red", "2": "red" },
+          "tips": {
+            "0": "⚪ Direct mode: Closed ACV assumes a governed formula Org62 doesn't define — Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist.",
+            "1": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup with no Salesforce equivalent — ForecastCategory captures per-deal status only.",
+            "2": "🔴 Direct mode: same dependency — the FQ2 reference is a Tableau Forecasting SDM number, not reproducible from Org62.",
+            "3": "🟡 Direct mode: this deal-level urgency read comes straight from Org62 and is one of the few numbers here Salesforce alone gets right."
+          },
+          "chips": {
+            "0": { "directTier": "grey", "tip": "⚪ ACV formula ambiguous in Org62 — see Executive Summary." },
+            "1": { "directTier": "red", "tip": "🔴 Tableau Forecasting SDM rollup, no Salesforce equivalent." },
+            "2": { "directTier": "red", "tip": "🔴 Same dependency as Day-1 Commit." },
+            "3": { "directTier": "grey", "tip": "⚪ Requires Tableau Specialist RLS; unverifiable from Org62 alone." },
+            "4": { "directTier": "grey", "tip": "⚪ Requires Tableau Specialist RLS; unverifiable from Org62 alone." },
+            "6": { "directTier": "yellow", "tip": "🟡 Deal-level Commit tag is an Org62 Stage/ForecastCategory field — workable, though still ungoverned." },
+            "7": { "directTier": "yellow", "tip": "🟡 Same as above — workable directly from Org62." },
+            "8": { "directTier": "yellow", "tip": "🟡 Individual Org62 Opportunity record — workable directly." },
+            "9": { "directTier": "red", "tip": "🔴 Y/Y trend figure is Tableau/Slack-sourced, no Org62 equivalent." },
+            "10": { "directTier": "red", "tip": "🔴 Same dependency — Slack-sourced Y/Y figure." }
+          }
+        }
       }
     },
     {
@@ -290,6 +521,26 @@
           { "name": "Green Dot", "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days." },
           { "name": "NVIDIA", "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible." }
         ]
+      },
+      "directMode": {
+        "tier": "yellow",
+        "badgeDirect": "🟡 Workable, but hierarchy-fragile",
+        "badgeTip": "All five deals here are raw Org62 Opportunity records — directly reproducible, but only with hierarchy-scoped SOQL. Unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
+        "note": "All five deals here are raw Org62 Opportunity records — reproducible directly, but only with correct hierarchy-scoped SOQL; unlike Tableau's RLS, nothing here auto-scopes to Lenore's org.",
+        "phases": {
+          "0": {
+            "body": "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31. This record is a direct Org62 read, workable without Tableau — but only if the query correctly scopes to Lenore's hierarchy."
+          }
+        },
+        "metrics": {
+          "deals": {
+            "0": { "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly." },
+            "1": { "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly." },
+            "2": { "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly." },
+            "3": { "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days. 🟡 Direct-mode: reproducible from Org62 directly, if hierarchy-scoped correctly." },
+            "4": { "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible. 🟡 Direct-mode: the deal record itself is Org62-direct; the \"ENTR Strat / Data Foundation\" cloud framing is a Tableau taxonomy call." }
+          }
+        }
       }
     },
     {
@@ -318,6 +569,34 @@
           { "tip": "Medium: NVIDIA deals (SELA $5.5M + AELA $2M) both Stage 02 — no near-term commit path (Salesforce Org62)", "severity": "medium", "pos": [420, 282], "emphasis": [0, 1, 0] },
           { "tip": "Medium: Shawn Whitcomb org numbers should be independently validated before external use (Prior runs)", "severity": "medium", "pos": [555, 296], "emphasis": [0, 0, 0] }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🟡 Mostly intact — 2 of 8 risks need Tableau/Slack",
+        "badgeTip": "Six of eight risks are plain Org62 (or prior-run) reads and stay reproducible. The Slack-sourced ENTR dependency and the Tableau Specialist-sourced Analytics coverage-gap risk do not.",
+        "note": "Six of eight risks below are reproducible directly from Salesforce Org62. The Slack-sourced ENTR dependency and the Tableau Specialist coverage-gap risk are the two that don't survive.",
+        "phases": {
+          "0": {
+            "headline": "Two of three \"red zone\" items don't survive intact",
+            "body": "The ENTR recovery risk (Slack-sourced) and the August commit concentration are both real risks, but Org62 alone gets the commit-concentration and Uber misalignment risks right while having zero record of the Slack-sourced ENTR dependency."
+          },
+          "1": {
+            "headline": "The Analytics coverage-gap risk likely disappears",
+            "body": "Four of the five remaining risks are plain Org62 queries (backloaded pipe, Green Dot, NVIDIA, prior-run validation) — but Elizabeth Lawrence's thin open-pipe risk needs the Tableau Specialist RLS join and would most likely not appear in a Salesforce-only register at all."
+          }
+        },
+        "metrics": {
+          "risks": {
+            "0": { "directTier": "red", "tip": "🔴 High: Data Foundation ENTR down -48% Y/Y — this dependency is Slack-sourced (Jul 2). Direct mode: zero Salesforce equivalent for this specific risk driver." },
+            "1": { "tip": "High: August Commit concentrated in two deals (Anthropic $20M + Uber CSG $9.4M) — no backstop if either slips (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62." },
+            "2": { "tip": "High: Uber Renewal $21.1M at Stage 01 with Aug 31 close — stage/date misalignment (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62." },
+            "3": { "directTier": "grey", "tip": "⚪ Medium: Analytics specialist open pipe thin — Elizabeth Lawrence $1.1K open pipe entering Q3 (Tableau Specialist RLS). Direct mode: requires named-SE attribution Org62 doesn't have natively — this risk would most likely be missing entirely, not just imprecise." },
+            "4": { "tip": "High: Q3 open pipe heavily backloaded in October with limited Commit-category deals (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62." },
+            "5": { "tip": "High: Green Dot INFA MDM $1.6M at Stage 03 / Pipeline, Aug 31 — advancement risk (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62." },
+            "6": { "tip": "Medium: NVIDIA deals (SELA $5.5M + AELA $2M) both Stage 02 — no near-term commit path (Salesforce Org62). 🟡 Direct mode: reproducible directly from Org62." },
+            "7": { "tip": "Medium: Shawn Whitcomb org numbers should be independently validated before external use (Prior runs). 🟡 Direct mode: unaffected — this risk already flags its own provenance uncertainty." }
+          }
+        }
       }
     },
     {
@@ -343,6 +622,37 @@
           { "tip": "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever." }
         ],
         "flag": { "label": "Coverage gap", "tip": "Integration cloud carries $423.2M in roll-up open pipe with no named-specialist attribution — a coverage gap or data-mapping issue worth validating." }
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🔴 3 of 4 sources vanish without Tableau/Slack",
+        "badgeTip": "Only the Salesforce Org62 pipeline satellite would exist on its own. Closed ACV, Specialist coverage, and Slack framing all require Tableau semantics or Slack context — and the cross-source coverage-gap flag disappears entirely.",
+        "note": "This chapter's entire premise — cross-source synthesis — depends on shared semantic vocabulary. Without it, three of four satellites disconnect and the coverage-gap flag disappears.",
+        "phases": {
+          "0": {
+            "headline": "Three of four sources vanish without Tableau",
+            "body": "Closed ACV, Specialist coverage, and Slack framing all depend on Tableau semantics or Slack context that Salesforce doesn't store. Only the Org62 pipeline satellite would survive on its own — the other three go dark."
+          },
+          "1": {
+            "headline": "\"Integration: $423M, no coverage\" isn't a claim Salesforce can make",
+            "body": "This coverage-gap insight only exists because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 spreads these same deals across MuleSoft, Informatica, and other product families with no single grouping field — the claim is invisible, not just harder to find."
+          },
+          "2": {
+            "headline": "A single narrative needs a shared vocabulary",
+            "body": "TMT's Strat spike and Data Foundation's ENTR recovery only read as \"two parallel Q3 narratives\" because every source speaks Tableau's business language. Strip that away and a Salesforce-only pass reports two disconnected numbers with no connecting logic."
+          }
+        },
+        "metrics": {
+          "sources": {
+            "0": { "directTier": "red", "tip": "🔴 Direct mode: this satellite is Tableau Closed ACV — it wouldn't exist as a standalone Salesforce-only source at all." },
+            "2": { "directTier": "grey", "tip": "⚪ Direct mode: this satellite is Tableau Specialist coverage — Org62's SpecialistForecast__c is manually maintained; unverifiable standalone." },
+            "3": { "directTier": "red", "tip": "🔴 Direct mode: this satellite is Slack strategic framing — zero Salesforce equivalent." }
+          },
+          "flag": {
+            "directTier": "grey",
+            "tip": "⚪ Direct mode: this coverage-gap claim only exists because Tableau's Specialist and ACV datasets share one Cloud taxonomy — invisible without that shared semantic layer."
+          }
+        }
       }
     },
     {
@@ -374,6 +684,24 @@
           { "label": "Steps 3–4 at stake", "value": "$25.0M · DoorDash + Green Dot" },
           { "label": "Steps 5–6 at stake", "value": "$7.5M · NVIDIA Strat bets" }
         ]
+      },
+      "directMode": {
+        "tier": "mixed",
+        "badgeDirect": "🟡 4 of 6 steps stay actionable",
+        "badgeTip": "Steps 1-4 are individual Org62 deals and remain fully actionable. Steps 5-6 lean on Tableau/Slack cloud-and-segment framing that doesn't translate directly to a Salesforce-only view.",
+        "note": "4 of 6 steps here are individual Org62 deals and stay fully actionable; the two steps that lean on cloud/segment framing (NVIDIA's \"ENTR Strat\" tag, and the TMT/Data Foundation account split for Dreamforce) don't translate directly.",
+        "phases": {
+          "2": {
+            "headline": "Steps 5–6 need reframing without Tableau",
+            "body": "Steps 1 through 4 are individual Org62 deals — fully actionable as written. But \"ENTR Strat bets\" and \"TMT Strat vs. Data Foundation accounts\" are Tableau/Slack cloud-and-segment framing; without it, these two steps would need to be rebuilt around raw account lists, not semantic groupings."
+          }
+        },
+        "metrics": {
+          "steps": {
+            "4": { "directTier": "grey", "tip": "5. Pressure-test NVIDIA Strat deals — SELA $5.5M + AELA $2M, both Stage 02 / Pipeline. ⚪ Direct mode: the two Opportunity records are Org62-direct, but the \"ENTR Strat / Data Foundation\" framing that groups them this way is a Tableau taxonomy call." },
+            "5": { "directTier": "red", "tip": "6. Build Dreamforce pipeline — confirm registration targets across TMT Strat and Data Foundation accounts. 🔴 Direct mode: grouping accounts into \"TMT Strat\" vs. \"Data Foundation\" is a Tableau/Slack cloud-and-segment frame, not a Salesforce field — this targeting logic doesn't translate directly to Org62." }
+          }
+        }
       }
     }
   ]

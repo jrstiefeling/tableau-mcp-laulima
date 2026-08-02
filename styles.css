@@ -305,8 +305,10 @@ body {
 
 .chapter-kicker-row {
   display: flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.6rem;
   margin-bottom: 0.4rem;
   opacity: 0;
   transform: translateY(10px);
@@ -331,6 +333,42 @@ body {
   text-transform: uppercase;
   color: var(--ink-soft);
   font-weight: 700;
+}
+
+/* Chapter-level trust badge — the "trust signal on every row" element.
+   Green is reserved for trusted mode; direct mode recolors per the tier
+   assigned to that chapter in data/brief.json's directMode block. */
+.trust-badge {
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  padding: 0.22rem 0.6rem;
+  border-radius: 100px;
+  white-space: nowrap;
+  cursor: help;
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+.trust-badge.tier-yellow {
+  background: rgba(201, 138, 31, 0.15);
+  color: #8a6318;
+}
+
+.trust-badge.tier-red {
+  background: rgba(181, 67, 43, 0.12);
+  color: #b5432b;
+}
+
+.trust-badge.tier-grey {
+  background: rgba(154, 166, 178, 0.2);
+  color: #576273;
+}
+
+.trust-badge.tier-mixed {
+  background: linear-gradient(90deg, rgba(201, 138, 31, 0.16), rgba(181, 67, 43, 0.14));
+  color: #8a4a1f;
 }
 
 .chapter-title {
@@ -535,6 +573,11 @@ body {
   background: var(--paper-raised);
   border: 1px solid var(--line);
   min-width: 108px;
+  transition: border-color 0.3s ease, background 0.3s ease;
+}
+
+.chip[data-tip] {
+  cursor: help;
 }
 
 .chip-label {
@@ -552,6 +595,35 @@ body {
   font-family: var(--font-display);
   font-size: 0.8rem;
   line-height: 1.25;
+  transition: color 0.3s ease;
+}
+
+/* Direct-mode chip trust tiers — only ever applied to chips whose value
+   has been overridden by a chapter's directMode block, so untouched chips
+   stay visually neutral (correctly signaling "this one didn't change"). */
+.chip.tier-yellow {
+  border-color: rgba(201, 138, 31, 0.5);
+  background: rgba(201, 138, 31, 0.06);
+}
+.chip.tier-yellow .chip-value {
+  color: #8a6318;
+}
+
+.chip.tier-red {
+  border-color: rgba(181, 67, 43, 0.5);
+  background: rgba(181, 67, 43, 0.05);
+}
+.chip.tier-red .chip-value {
+  color: #b5432b;
+}
+
+.chip.tier-grey {
+  border-style: dashed;
+  border-color: rgba(154, 166, 178, 0.7);
+  background: rgba(154, 166, 178, 0.08);
+}
+.chip.tier-grey .chip-value {
+  color: #576273;
 }
 
 /* Side detail panel — quick take + accumulating full-paragraph detail */
@@ -782,14 +854,11 @@ body.direct-mode .topbar-dot {
   box-shadow: 0 0 0 4px rgba(181, 67, 43, 0.15);
 }
 
-body.direct-mode .chapter,
-body.direct-mode .chapter-stage {
-  --chapter-accent: #b5432b !important;
-}
-
-body.direct-mode .chart-viewport svg .shape:not([stroke="#c9cee0"]) {
-  filter: saturate(0.55) contrast(0.95);
-}
+/* Chart shapes are content-reactive in direct mode (recolored/hollowed per
+   research-grounded trust tier, or remounted with a wholesale accent swap
+   for uniformly-tiered chapters — see app.js resolveRenderAccent /
+   applyDirectTier). No blanket filter here on purpose: it would mute the
+   tier colors that are themselves the signal. */
 
 @media (max-width: 760px) {
   .closing-grid {
@@ -861,6 +930,12 @@ body.direct-mode .chart-viewport svg .shape:not([stroke="#c9cee0"]) {
     font-size: 0.62rem;
     padding: 0.3rem 0.55rem;
     white-space: nowrap;
+  }
+  .trust-badge {
+    font-size: 0.58rem;
+    padding: 0.18rem 0.5rem;
+    white-space: normal;
+    text-align: center;
   }
   .ghost-btn {
     font-size: 0.72rem;
