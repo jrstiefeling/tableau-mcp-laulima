@@ -12,6 +12,8 @@
   --shadow-sm: 0 1px 2px rgba(18, 20, 28, 0.06);
   --shadow-lg: 0 24px 60px -20px rgba(18, 20, 28, 0.28);
   --ease: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-alt-1: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-alt-2: cubic-bezier(0.22, 0.61, 0.36, 1);
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -481,6 +483,77 @@ body {
   transform: scale(1.08);
 }
 
+/* Invisible tap-target extension — enlarges the hit area to a comfortable
+   ~44px touch target without changing the button's visible 26px size. */
+.info-trigger::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+}
+
+/* Idle "breathing" pulse on the chart's hero shape once auto-play settles,
+   so sections don't feel completely static after they've revealed. */
+.chart-hero {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.chart-hero.breathing {
+  animation: heroBreathe 3400ms ease-in-out infinite;
+}
+
+@keyframes heroBreathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.045); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chart-hero.breathing {
+    animation: none;
+  }
+}
+
+/* Supplementary chips — compact, always-visible facts that surface more of
+   the original brief's numbers without lengthening the flowing paragraph. */
+
+.chart-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1.1rem;
+  width: 100%;
+  max-width: 620px;
+}
+
+.chip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: 10px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  min-width: 108px;
+}
+
+.chip-label {
+  color: var(--ink-soft);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 0.6rem;
+  line-height: 1.2;
+}
+
+.chip-value {
+  color: var(--ink);
+  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  line-height: 1.25;
+}
+
 /* Side detail panel — quick take + accumulating full-paragraph detail */
 
 .detail-col {
@@ -749,6 +822,15 @@ body.direct-mode .chart-viewport svg .shape:not([stroke="#c9cee0"]) {
   }
   .chart-viewport svg {
     max-width: 420px;
+  }
+  .chart-chips {
+    gap: 0.4rem;
+    margin-top: 0.9rem;
+  }
+  .chip {
+    min-width: 0;
+    flex: 1 1 calc(50% - 0.4rem);
+    padding: 0.35rem 0.55rem;
   }
 }
 
