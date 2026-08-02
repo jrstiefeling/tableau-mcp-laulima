@@ -400,6 +400,27 @@ body {
   min-width: 0;
 }
 
+/* Chart caption — "what this chart shows + the real aggregate number",
+   sitting directly above the SVG so the headline figure is legible right
+   next to the shapes it describes, not several inches away in the
+   right-hand column. */
+.chart-caption {
+  width: 100%;
+  max-width: 620px;
+  margin: 0 auto 0.65rem;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+  min-height: 1.3em;
+}
+
+.chart-caption:empty {
+  margin-bottom: 0;
+}
+
 .chart-viewport {
   position: relative;
   width: 100%;
@@ -546,6 +567,17 @@ body {
   transition: x 0.4s var(--ease), y 0.4s var(--ease), fill 0.35s ease, opacity 0.35s ease;
 }
 
+/* Leader line + anchor dot — the visible tether from a label chip to the
+   exact shape/point it's annotating, so no data label ever reads as a
+   disconnected callout floating near (but not clearly attached to) a mark. */
+.primary-label-leader {
+  transition: x1 0.4s var(--ease), y1 0.4s var(--ease), x2 0.4s var(--ease), y2 0.4s var(--ease), stroke 0.35s ease, opacity 0.35s ease;
+}
+
+.primary-label-anchor {
+  transition: cx 0.4s var(--ease), cy 0.4s var(--ease), fill 0.35s ease, opacity 0.35s ease;
+}
+
 /* Idle "breathing" pulse on the chart's hero shape once auto-play settles,
    so sections don't feel completely static after they've revealed. */
 .chart-hero {
@@ -572,13 +604,27 @@ body {
    the original brief's numbers without lengthening the flowing paragraph. */
 
 .chart-chips {
+  margin-top: 1.1rem;
+  width: 100%;
+  max-width: 620px;
+}
+
+.chart-chips-note {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  opacity: 0.75;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  font-style: italic;
+}
+
+.chart-chips-list {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
   justify-content: center;
-  margin-top: 1.1rem;
   width: 100%;
-  max-width: 620px;
 }
 
 .chip {
@@ -598,12 +644,45 @@ body {
 }
 
 .chip-label {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
   color: var(--ink-soft);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
   font-size: 0.6rem;
   line-height: 1.2;
+}
+
+/* Numbered marker — pairs a chip with the matching numbered badge drawn
+   directly on the chart (mountIndexBadges), so it's unambiguous which
+   plotted shape a given chip describes. */
+.chip-marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 14px;
+  height: 14px;
+  padding: 0 3px;
+  border-radius: 999px;
+  background: var(--chapter-accent, var(--accent));
+  color: #fff;
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  flex-shrink: 0;
+}
+
+/* Off-chart chips are real figures that simply aren't part of the shapes
+   plotted above (a different aggregation level, a figure that belongs to
+   another chapter's chart, etc.) — dashed/muted styling says so plainly,
+   rather than leaving it looking like an unlabeled callout. */
+.chip.chip-offchart {
+  border-style: dashed;
+  background: transparent;
+  opacity: 0.82;
 }
 
 .chip-value {
@@ -658,32 +737,46 @@ body {
   transform: translateX(0);
 }
 
-/* Executive-summary "standfirst" — a short, always-distinct lede that
-   primes the reader before the phase-0 headline/detail unfolds. Visually
-   separated from detail-brief (uppercase eyebrow + italic serif lede)
-   so it reads as a framing sentence, not more body copy. */
+/* Executive-summary "standfirst" — a short, IMPOSSIBLE-TO-MISS lede that
+   primes the reader before the phase-0 headline/detail unfolds. Styled as
+   a distinct tinted card (not just an italic line) — accent-colored left
+   rule, background tint, a bold eyebrow with an icon, and noticeably
+   larger type than the body paragraph below it — so a first-glance scan
+   of the page catches it even without reading closely. */
 .detail-standfirst {
-  margin: 0 0 1rem;
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 1rem 0.9rem 1.1rem;
+  border-radius: 10px;
+  border-left: 4px solid var(--chapter-accent, var(--accent));
+  background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 9%, var(--paper-raised));
 }
 
 .standfirst-eyebrow {
-  display: block;
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--chapter-accent, var(--accent));
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.4rem;
+}
+
+.standfirst-eyebrow::before {
+  content: "✺";
+  font-size: 0.85rem;
+  line-height: 1;
 }
 
 .standfirst-text {
   margin: 0;
   font-family: var(--font-display);
   font-style: italic;
-  font-weight: 500;
-  font-size: 1.02rem;
-  line-height: 1.5;
-  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 1.16rem;
+  line-height: 1.45;
+  color: var(--ink);
 }
 
 .detail-brief {
@@ -938,13 +1031,18 @@ body.direct-mode .topbar-dot {
     max-width: 420px;
   }
   .chart-chips {
-    gap: 0.4rem;
     margin-top: 0.9rem;
+  }
+  .chart-chips-list {
+    gap: 0.4rem;
   }
   .chip {
     min-width: 0;
     flex: 1 1 calc(50% - 0.4rem);
     padding: 0.35rem 0.55rem;
+  }
+  .chart-caption {
+    font-size: 0.84rem;
   }
 }
 

@@ -290,7 +290,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "4 revenue signals · $7.07M Day-1 closed ACV"
     },
     {
       "id": "q1",
@@ -369,29 +370,36 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Sales/CMRCL",
-            "value": "$203,778"
+            "value": "$203,778",
+            "offChart": true
           },
           {
             "label": "Service/CMRCL",
-            "value": "$198,438"
+            "value": "$198,438",
+            "offChart": true
           },
           {
             "label": "Platform/CMRCL",
-            "value": "$140,934"
+            "value": "$140,934",
+            "offChart": true
           },
           {
             "label": "Analytics/CMRCL",
-            "value": "$115,000"
+            "value": "$115,000",
+            "offChart": true
           },
           {
             "label": "Marketing/CMRCL",
-            "value": "$30,250"
+            "value": "$30,250",
+            "offChart": true
           },
           {
             "label": "Slack/CMRCL",
-            "value": "$28,144"
+            "value": "$28,144",
+            "offChart": true
           }
-        ]
+        ],
+        "chipsNote": "CMRCL split — same $7.07M total, different lens than the ENTR rings above"
       },
       "directMode": {
         "tier": "mixed",
@@ -427,7 +435,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "6 ENTR cloud lines · Other/ENTR leads at 51% ($3.25M)"
     },
     {
       "id": "q2",
@@ -475,7 +484,8 @@ const FALLBACK_BRIEF = {
               1,
               1,
               0
-            ]
+            ],
+            "marker": 1
           },
           {
             "name": "DoorDash Renewals Off Cycle",
@@ -515,7 +525,8 @@ const FALLBACK_BRIEF = {
               0,
               1,
               0
-            ]
+            ],
+            "marker": 2
           },
           {
             "name": "WarnerMedia Renewal 44 SFA",
@@ -611,19 +622,23 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Aug 31 commit anchor",
-            "value": "Anthropic Headless · $20.0M"
+            "value": "Anthropic Headless · $20.0M",
+            "marker": 1
           },
           {
             "label": "2nd commit deal",
-            "value": "Uber CSG · $9.4M · Sep 25"
+            "value": "Uber CSG · $9.4M · Sep 25",
+            "marker": 2
           },
           {
             "label": "Aug Best Case / Pipeline",
-            "value": "$45.2M across 3 deals"
+            "value": "$45.2M across 3 deals",
+            "offChart": true
           },
           {
             "label": "Backloaded into October",
-            "value": "Thomson Reuters, Apple, WarnerMedia"
+            "value": "Thomson Reuters, Apple, WarnerMedia",
+            "offChart": true
           }
         ]
       },
@@ -644,7 +659,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "Top 15 deals, $142.1M combined"
     },
     {
       "id": "q3",
@@ -695,16 +711,19 @@ const FALLBACK_BRIEF = {
         ],
         "chips": [
           {
-            "label": "1 · Data Foundation ENTR",
-            "value": "-48% Y/Y"
+            "label": "Data Foundation ENTR",
+            "value": "-48% Y/Y",
+            "marker": 1
           },
           {
-            "label": "2 · Analytics coverage",
-            "value": "Lawrence $1.1K open pipe"
+            "label": "Analytics coverage",
+            "value": "Lawrence $1.1K open pipe",
+            "marker": 2
           },
           {
-            "label": "3 · MuleSoft CMRCL",
-            "value": "$700K largest commit"
+            "label": "MuleSoft CMRCL",
+            "value": "$700K largest commit",
+            "marker": 3
           }
         ]
       },
@@ -742,7 +761,8 @@ const FALLBACK_BRIEF = {
             "4": "red"
           }
         }
-      }
+      },
+      "chartCaption": "5 segment & quarter-risk cells · ENTR down 48% Y/Y"
     },
     {
       "id": "q4",
@@ -905,33 +925,41 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Sales (roll-up)",
-            "value": "$13.9M CW / $769.7M OP"
+            "value": "$13.9M CW / $769.7M OP",
+            "offChart": true
           },
           {
             "label": "Other (roll-up)",
-            "value": "$15.6M CW / $308.3M OP"
+            "value": "$15.6M CW / $308.3M OP",
+            "offChart": true
           },
           {
             "label": "Service (roll-up)",
-            "value": "$6.2M CW / $239.3M OP"
+            "value": "$6.2M CW / $239.3M OP",
+            "offChart": true
           },
           {
             "label": "Integration (roll-up)",
-            "value": "$4.4M CW / $423.2M OP"
+            "value": "$4.4M CW / $423.2M OP",
+            "offChart": true
           },
           {
             "label": "Core Success Plans (roll-up)",
-            "value": "$3.1M CW / $119.6M OP"
+            "value": "$3.1M CW / $119.6M OP",
+            "offChart": true
           },
           {
             "label": "Salesforce Platform (roll-up)",
-            "value": "$1.4M CW / $46.6M OP"
+            "value": "$1.4M CW / $46.6M OP",
+            "offChart": true
           },
           {
             "label": "Informatica (roll-up)",
-            "value": "$1.4M CW / $311.3M OP"
+            "value": "$1.4M CW / $311.3M OP",
+            "offChart": true
           }
-        ]
+        ],
+        "chipsNote": "Book-wide roll-up totals — beyond the named specialists shown above"
       },
       "directMode": {
         "tier": "mixed",
@@ -1051,7 +1079,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "13 named specialists · $14.5M combined closed-won"
     },
     {
       "id": "slack",
@@ -1108,19 +1137,23 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Top performer",
-            "value": "Julie Nemirovsky +145% Y/Y"
+            "value": "Julie Nemirovsky +145% Y/Y",
+            "marker": 1
           },
           {
             "label": "TMT Strat",
-            "value": "$97.7M · 974% of plan"
+            "value": "$97.7M · 974% of plan",
+            "marker": 2
           },
           {
             "label": "Pipe gen · Slack",
-            "value": "+33% QoQ"
+            "value": "+33% QoQ",
+            "marker": 3
           },
           {
             "label": "MNW Q3 commit",
-            "value": "$2.06M"
+            "value": "$2.06M",
+            "marker": 4
           }
         ]
       },
@@ -1195,7 +1228,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "4 Slack signals · TMT Strat $97.7M, 974% of plan"
     },
     {
       "id": "kpi",
@@ -1242,49 +1276,61 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Day-1 Closed ACV",
-            "value": "$7.07M"
+            "value": "$7.07M",
+            "marker": 1
           },
           {
             "label": "Day-1 Commit",
-            "value": "$112.4M"
+            "value": "$112.4M",
+            "marker": 2
           },
           {
             "label": "FQ2 close-day commit",
-            "value": "$198.0M"
+            "value": "$198.0M",
+            "marker": 3
           },
           {
             "label": "Top specialist CW",
-            "value": "Burdick · $2.15M"
+            "value": "Burdick · $2.15M",
+            "offChart": true
           },
           {
             "label": "Analytics OP leader",
-            "value": "Love · $3.58M"
+            "value": "Love · $3.58M",
+            "offChart": true
           },
           {
             "label": "Largest pipeline deal",
-            "value": "Uber Renewal · $21.1M"
+            "value": "Uber Renewal · $21.1M",
+            "offChart": true
           },
           {
             "label": "Largest commit deal",
-            "value": "Anthropic Headless · $20.0M"
+            "value": "Anthropic Headless · $20.0M",
+            "offChart": true
           },
           {
             "label": "2nd commit deal",
-            "value": "Uber CSG · $9.4M"
+            "value": "Uber CSG · $9.4M",
+            "offChart": true
           },
           {
             "label": "Largest MuleSoft commit",
-            "value": "MS-ABB · $700K"
+            "value": "MS-ABB · $700K",
+            "offChart": true
           },
           {
             "label": "Data Foundation ENTR YoY",
-            "value": "-48%"
+            "value": "-48%",
+            "offChart": true
           },
           {
             "label": "TMT YoY",
-            "value": "+324%"
+            "value": "+324%",
+            "offChart": true
           }
-        ]
+        ],
+        "chipsNote": "Related figures from other sections — not plotted on this scorecard"
       },
       "directMode": {
         "tier": "mixed",
@@ -1364,7 +1410,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "3 anchor metrics · $7.07M closed vs. $112.4M commit"
     },
     {
       "id": "deals",
@@ -1449,7 +1496,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "Top 5 risk deals, $66.6M combined"
     },
     {
       "id": "register",
@@ -1631,7 +1679,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "8 risks tracked · 3 in this week's red zone"
     },
     {
       "id": "synthesis",
@@ -1661,16 +1710,20 @@ const FALLBACK_BRIEF = {
       "metrics": {
         "sources": [
           {
-            "tip": "Tableau Closed ACV — Slack/ENTR $1.91M is the strongest performer, tied to a +5392% Y/Y Slack surge in June. Marketing/ENTR ($581K) is next-highest."
+            "tip": "Tableau Closed ACV — Slack/ENTR $1.91M is the strongest performer, tied to a +5392% Y/Y Slack surge in June. Marketing/ENTR ($581K) is next-highest.",
+            "label": "Closed ACV"
           },
           {
-            "tip": "Salesforce Org62 pipeline — Uber Renewal $21.1M + Anthropic Headless $20.0M anchor the August cluster; Q3 pipe is backloaded into October."
+            "tip": "Salesforce Org62 pipeline — Uber Renewal $21.1M + Anthropic Headless $20.0M anchor the August cluster; Q3 pipe is backloaded into October.",
+            "label": "Org62 Pipeline"
           },
           {
-            "tip": "Tableau Specialist coverage — Service specialists hold 5 of the top 15 named-SE closed-won lines. Mary Love's $3.58M open pipe is the real Analytics Q3 bet."
+            "tip": "Tableau Specialist coverage — Service specialists hold 5 of the top 15 named-SE closed-won lines. Mary Love's $3.58M open pipe is the real Analytics Q3 bet.",
+            "label": "Specialist Coverage"
           },
           {
-            "tip": "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever."
+            "tip": "Slack strategic framing — TMT +1070% Y/Y Strat spike vs. Data Foundation's -48% Y/Y ENTR headwind; Dreamforce is the shared Q3 lever.",
+            "label": "Slack Framing"
           }
         ],
         "flag": {
@@ -1718,7 +1771,8 @@ const FALLBACK_BRIEF = {
             "tip": "⚪ Direct mode: this coverage-gap claim only exists because Tableau's Specialist and ACV datasets share one Cloud taxonomy — invisible without that shared semantic layer."
           }
         }
-      }
+      },
+      "chartCaption": "4 cross-dashboard sources · $423.2M coverage gap exposed"
     },
     {
       "id": "next",
@@ -1769,15 +1823,18 @@ const FALLBACK_BRIEF = {
         "chips": [
           {
             "label": "Steps 1–2 at stake",
-            "value": "$41.1M · Anthropic + Uber"
+            "value": "$41.1M · Anthropic + Uber",
+            "marker": "1–2"
           },
           {
             "label": "Steps 3–4 at stake",
-            "value": "$25.0M · DoorDash + Green Dot"
+            "value": "$25.0M · DoorDash + Green Dot",
+            "marker": "3–4"
           },
           {
             "label": "Steps 5–6 at stake",
-            "value": "$7.5M · NVIDIA Strat bets"
+            "value": "$7.5M · NVIDIA Strat bets",
+            "marker": "5–6"
           }
         ]
       },
@@ -1804,7 +1861,8 @@ const FALLBACK_BRIEF = {
             }
           }
         }
-      }
+      },
+      "chartCaption": "6 execution steps · $73.6M combined at stake"
     }
   ]
 };
@@ -1853,6 +1911,8 @@ async function loadBrief() {
      compact   — slightly smaller type for charts with tight canvases. */
 function mountPrimaryLabel(svg) {
   const group = svgEl("g", { class: "primary-label", "pointer-events": "none" });
+  const leader = svgEl("line", { class: "primary-label-leader" });
+  const anchorDot = svgEl("circle", { class: "primary-label-anchor", r: 3.5 });
   const bg = svgEl("rect", { class: "primary-label-bg" });
   const valueText = svgEl("text", {
     class: "primary-label-value",
@@ -1866,6 +1926,14 @@ function mountPrimaryLabel(svg) {
     "font-family": "Inter, sans-serif",
     "font-weight": 700
   });
+  // Leader line + anchor dot draw first so the label chip's own background
+  // paints over the segment nearest the box, leaving a clean line that
+  // visibly runs from the chip straight to the exact point on the shape
+  // it's annotating — the "which data point is this label about" tether
+  // called out in user feedback (no more labels that just float near a
+  // chart without a visible connection to a specific mark).
+  group.appendChild(leader);
+  group.appendChild(anchorDot);
   group.appendChild(bg);
   group.appendChild(valueText);
   group.appendChild(capText);
@@ -1881,6 +1949,14 @@ function mountPrimaryLabel(svg) {
     const valueSize = cfg.compact ? 19 : 26;
     const capSize = 10.5;
     const tierColor = cfg.tier ? DIRECT_TIER_COLORS[cfg.tier] : null;
+    // Only draw a tether when the caller explicitly names a separate
+    // anchor point — some charts (e.g. a center-of-ring or center-of-cell
+    // label) intentionally sit right on top of the shape they annotate,
+    // and cfg.y there is just the label's own text position, not a
+    // meaningfully distinct point to draw a line down to.
+    const hasAnchor = cfg.anchorX != null || cfg.anchorY != null;
+    const anchorX = cfg.anchorX != null ? cfg.anchorX : cfg.x;
+    const anchorY = cfg.anchorY != null ? cfg.anchorY : cfg.y;
 
     valueText.textContent = cfg.value;
     setAttrs(valueText, {
@@ -1925,6 +2001,35 @@ function mountPrimaryLabel(svg) {
     // otherwise it would silently persist across phase/mode transitions.
     if (cfg.tier === "grey") bg.setAttribute("stroke-dasharray", "4 3");
     else bg.removeAttribute("stroke-dasharray");
+
+    // Tether: only draw a visible leader line + anchor dot when the label
+    // chip doesn't already sit directly on top of the point it's
+    // annotating (e.g. a center-of-shape label needs no line — it's
+    // already "touching"). Connects from whichever box edge (top or
+    // bottom) is nearest the anchor, so the line never doubles back
+    // through the chip itself.
+    const connectFromTop = anchorY < topY;
+    const startY = connectFromTop ? topY : bottomY;
+    const gap = hasAnchor ? Math.hypot(anchorX - cfg.x, anchorY - startY) : 0;
+    const leaderColor = tierColor || "rgba(18,20,28,0.4)";
+    if (gap > 6) {
+      setAttrs(leader, {
+        x1: cfg.x,
+        y1: startY,
+        x2: anchorX,
+        y2: anchorY,
+        stroke: leaderColor,
+        "stroke-width": 1.5,
+        opacity: 0.85,
+        "stroke-dasharray": cfg.tier === "grey" ? "3 3" : null
+      });
+      if (cfg.tier !== "grey") leader.removeAttribute("stroke-dasharray");
+      setAttrs(anchorDot, { cx: anchorX, cy: anchorY, fill: tierColor || cfg.color || "#12141c", opacity: 0.9 });
+    } else {
+      setAttrs(leader, { opacity: 0 });
+      setAttrs(anchorDot, { opacity: 0 });
+    }
+
     setAttrs(group, { opacity: 1 });
     // classList (not a full setAttribute("class", ...) overwrite) so an
     // externally-toggled "breathing" class (added once autoplay settles,
@@ -1945,6 +2050,26 @@ function mountPrimaryLabel(svg) {
   };
 }
 
+/* Small permanent numbered badges — the SVG-side half of the chip-tether
+   fix. Placed once at mount time (not phase-dependent, so they survive
+   every phase/mode re-render as a stable reference key) directly on top
+   of specific shapes; the matching number is rendered in front of that
+   shape's chip label (see renderChips' chip-marker), so there is zero
+   ambiguity about which chip refers to which mark on the chart. */
+function mountIndexBadges(svg, points, opts = {}) {
+  const tone = opts.tone || "#565b6b";
+  points.forEach((p, i) => {
+    if (!p) return;
+    const g = svgEl("g", { class: "shape-static index-badge", "pointer-events": "none" });
+    const circle = svgEl("circle", { cx: p.x, cy: p.y, r: opts.r || 9, fill: "#ffffff", stroke: tone, "stroke-width": 1.4, opacity: 0.95 });
+    const text = svgEl("text", { x: p.x, y: p.y + 3.5, "text-anchor": "middle", "font-size": p.label && String(p.label).length > 1 ? 8 : 9.5, "font-weight": 700, fill: tone, "font-family": "Inter, sans-serif" });
+    text.textContent = p.label != null ? String(p.label) : String(i + 1);
+    g.appendChild(circle);
+    g.appendChild(text);
+    svg.appendChild(g);
+  });
+}
+
 function mountBubbles(svg, accent, metrics = {}) {
   const dim = "#d7dae3";
   const tips = metrics.tips || {};
@@ -1960,6 +2085,18 @@ function mountBubbles(svg, accent, metrics = {}) {
     { c1: { cx: 275, cy: 215, r: 96, opacity: 0.85, fill: accent }, c2: { cx: 420, cy: 210, r: 88, opacity: 0.8, fill: accent }, c3: { cx: 565, cy: 140, r: 30, opacity: 0.4, fill: dim }, c4: { cx: 635, cy: 285, r: 22, opacity: 0.35, fill: dim }, core: { r: 40, opacity: 0 } },
     { c1: { cx: 335, cy: 235, r: 68, opacity: 0.85, fill: accent }, c2: { cx: 415, cy: 235, r: 62, opacity: 0.8, fill: accent }, c3: { cx: 465, cy: 185, r: 26, opacity: 0.45, fill: dim }, c4: { cx: 470, cy: 285, r: 20, opacity: 0.4, fill: dim }, core: { cx: 380, cy: 235, r: 140, opacity: 0.7 } }
   ];
+
+  // Lightweight "lat/long" reference: a static bubble-size legend so the
+  // size-encodes-value relationship (the whole point of a bubble chart)
+  // is legible at a glance rather than requiring three hovers to infer.
+  const legend = svgEl("g", { class: "shape-static axis-legend" });
+  const legX = 56, legY = 404;
+  const legSmall = svgEl("circle", { cx: legX, cy: legY, r: 14, fill: "none", stroke: "#9aa6b2", "stroke-width": 1.2, "stroke-dasharray": "2 3" });
+  const legBig = svgEl("circle", { cx: legX + 42, cy: legY, r: 30, fill: "none", stroke: "#9aa6b2", "stroke-width": 1.2, "stroke-dasharray": "2 3" });
+  const legLabel = svgEl("text", { x: legX + 21, y: legY + 46, "text-anchor": "middle", "font-size": 9.5, fill: "#8b93a3", "font-family": "Inter, sans-serif", "font-weight": 600 });
+  legLabel.textContent = "size ≈ signal magnitude";
+  [legSmall, legBig, legLabel].forEach((n) => legend.appendChild(n));
+  svg.appendChild(legend);
 
   const tiers = metrics.directTiers || {};
   const primaryLabel = mountPrimaryLabel(svg);
@@ -1995,6 +2132,8 @@ function mountBubbles(svg, accent, metrics = {}) {
     primaryLabel.render({
       x: ax,
       y: Math.max(30, ay - ar - 16),
+      anchorX: ax,
+      anchorY: ay - ar,
       value: cfg.value,
       caption: cfg.caption,
       tier: tiers[cfg.tierKey]
@@ -2018,6 +2157,21 @@ function mountRadialRings(svg, accent, metrics = {}) {
       ];
 
   const rTotal = 168;
+
+  // Lightweight "lat/long" reference: faint 0/25/50/75% tick marks around
+  // the ring's own circumference (it starts at 12 o'clock and sweeps
+  // clockwise), so a share's position on the ring is legible without
+  // hovering to read the tooltip's percentage.
+  const tickR = rTotal + 15;
+  [0, 90, 180, 270].forEach((deg, i) => {
+    const rad = ((deg - 90) * Math.PI) / 180;
+    const tx = cx + tickR * Math.cos(rad);
+    const ty = cy + tickR * Math.sin(rad);
+    const tick = svgEl("text", { class: "shape-static", x: tx, y: ty + 3.5, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.75 });
+    tick.textContent = `${i * 25}%`;
+    svg.appendChild(tick);
+  });
+
   const ringTotal = tip(svgEl("circle", { class: "shape", cx, cy, r: rTotal, fill: "none", stroke: accent, "stroke-width": 26, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": "round" }), metrics.totalTip || "Total Day-1 closed ACV");
   const cTotal = circumference(rTotal);
   setAttrs(ringTotal, { "stroke-dasharray": `${cTotal} 0`, "stroke-dashoffset": 0, opacity: 1 });
@@ -2105,6 +2259,17 @@ function mountLollipop(svg, accent, metrics = {}) {
   const base = svgEl("line", { class: "shape-static", x1: leftX - 6, y1: baseline, x2: rightX + 6, y2: baseline, stroke: "#e6e3dc", "stroke-width": 2 });
   svg.appendChild(base);
 
+  // Lightweight "lat/long" reference: a faint $ y-axis so stem height
+  // reads as a real dollar scale at a glance, not just a relative bar.
+  const axisStep = maxScale > 15 ? 10 : 5;
+  for (let v = axisStep; v <= maxScale; v += axisStep) {
+    const gy = baseline - scaleH(v);
+    svg.appendChild(svgEl("line", { class: "shape-static", x1: leftX - 6, y1: gy, x2: rightX + 6, y2: gy, stroke: "#efece4", "stroke-width": 1 }));
+    const gl = svgEl("text", { class: "shape-static", x: leftX - 14, y: gy + 3.5, "text-anchor": "end", "font-size": 9.5, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    gl.textContent = `$${v}M`;
+    svg.appendChild(gl);
+  }
+
   const nodes = dealData.map((d, i) => {
     const x = n === 1 ? (leftX + rightX) / 2 : leftX + ((rightX - leftX) * i) / (n - 1);
     const h = scaleH(d.value);
@@ -2116,7 +2281,7 @@ function mountLollipop(svg, accent, metrics = {}) {
     svg.appendChild(stem);
     svg.appendChild(dot);
     if (i === 0) markHero(stem);
-    return { x, h, value: d.value, name: d.name, stem, dot, emphasis, base: base_, hero };
+    return { x, h, value: d.value, name: d.name, marker: d.marker, stem, dot, emphasis, base: base_, hero };
   });
 
   // Primary label follows whichever deal is the largest-dollar one
@@ -2124,6 +2289,19 @@ function mountLollipop(svg, accent, metrics = {}) {
   // (phase 0), the Commit anchor (phase 1), or the deal that most needs
   // to move (phase 2).
   const primaryLabel = mountPrimaryLabel(svg);
+
+  // Two of the chips below this chart ("Aug 31 commit anchor" and "2nd
+  // commit deal") name specific deals that are plotted here — a matching
+  // numbered badge on each dot removes any ambiguity about which point
+  // they refer to (see the matching chip-marker in renderChips). Placed
+  // to the dot's side (its cy is stable across phases) rather than above
+  // it, and mounted after (so appended on top of) the primary label, so
+  // it's never hidden if the two ever spatially overlap.
+  mountIndexBadges(
+    svg,
+    nodes.filter((nd) => nd.marker).map((nd) => ({ x: nd.x + 17, y: baseline - nd.h, label: nd.marker })),
+    { tone: accent, r: 8 }
+  );
 
   return function update(phaseIndex) {
     let top = null;
@@ -2137,6 +2315,8 @@ function mountLollipop(svg, accent, metrics = {}) {
       primaryLabel.render({
         x: top.x,
         y: Math.max(24, baseline - top.h - top.hero - 16),
+        anchorX: top.x,
+        anchorY: baseline - top.h - top.hero,
         value: `$${top.value.toFixed(1)}M`,
         caption: top.name || "Largest active deal"
       });
@@ -2181,7 +2361,32 @@ function mountHeatGrid(svg, accent, metrics = {}) {
   }));
   const rectLabels = metrics.rectLabels && metrics.rectLabels.length ? metrics.rectLabels : ["-48% Y/Y", "$1.1K open pipe", "$700K largest commit", "", ""];
   const rectCaptions = metrics.rectCaptions && metrics.rectCaptions.length ? metrics.rectCaptions : ["Data Foundation ENTR", "Elizabeth Lawrence coverage", "MuleSoft commit stack", "", ""];
+
+  // Lightweight "lat/long" reference: opacity itself encodes each cell's
+  // relative share of Q3 risk — a small swatch legend spells that out
+  // instead of leaving it to be inferred from hovering every cell.
+  const legend = svgEl("g", { class: "shape-static axis-legend" });
+  const legX = 76, legY = 410;
+  [0.2, 0.5, 0.85].forEach((op, i) => {
+    legend.appendChild(svgEl("rect", { x: legX + i * 22, y: legY, width: 16, height: 13, rx: 3, fill: accent, opacity: op }));
+  });
+  const legLabel = svgEl("text", { x: legX + 74, y: legY + 10.5, "font-size": 9, fill: "#8b93a3", "font-family": "Inter, sans-serif", "font-weight": 600 });
+  legLabel.textContent = "darker = larger risk share";
+  legend.appendChild(legLabel);
+  svg.appendChild(legend);
+
   const primaryLabel = mountPrimaryLabel(svg);
+
+  // Matching numbered badges for the first three chips below this chart
+  // ("1 · Data Foundation ENTR", "2 · Analytics coverage", "3 · MuleSoft
+  // CMRCL") — placed at each cell's own corner so the chip-to-cell
+  // mapping is unambiguous without hovering. Mounted after the primary
+  // label so a badge is never hidden if the two ever overlap.
+  mountIndexBadges(
+    svg,
+    rectCenters.slice(0, 3).map((c, i) => ({ x: Number(rects[i].getAttribute("x")) + 18, y: Number(rects[i].getAttribute("y")) + 18 })),
+    { tone: accent }
+  );
 
   return function update(phaseIndex) {
     const s = states[phaseIndex];
@@ -2235,6 +2440,17 @@ function mountBump(svg, accent, metrics = {}) {
   ];
   const maxScale = metrics.maxScale || 3.6;
   const yOf = (v) => baseline - 30 - (v / maxScale) * 250;
+
+  // Lightweight "lat/long" reference: a faint shared $ y-axis behind both
+  // columns, so a dot's height reads as a real dollar figure at a glance.
+  const axisStep = maxScale > 2 ? 1 : 0.5;
+  for (let v = axisStep; v <= maxScale + 0.01; v += axisStep) {
+    const gy = yOf(v);
+    svg.appendChild(svgEl("line", { class: "shape-static", x1: 90, y1: gy, x2: 700, y2: gy, stroke: "#efece4", "stroke-width": 1 }));
+    const gl = svgEl("text", { class: "shape-static", x: 82, y: gy + 3.5, "text-anchor": "end", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    gl.textContent = `$${v % 1 === 0 ? v : v.toFixed(1)}M`;
+    svg.appendChild(gl);
+  }
 
   // Rows with close values land at nearly the same y — nudge alternating
   // rows sideways (sorted by y, walking the sorted order) whenever they'd
@@ -2310,9 +2526,13 @@ function mountBump(svg, accent, metrics = {}) {
     const active = labelRows.find((row) => row.labelPhase === phaseIndex) || labelRows[0];
     if (active) {
       const isCw = active.labelSeries !== "op";
+      const ax = isCw ? active.cwX : active.opX;
+      const ay = isCw ? active.cwY : active.opY;
       primaryLabel.render({
-        x: isCw ? active.cwX : active.opX,
-        y: (isCw ? active.cwY : active.opY) - 22,
+        x: ax,
+        y: ay - 22,
+        anchorX: ax,
+        anchorY: ay,
         value: active.labelValue,
         caption: active.labelCaption,
         tier: active.directTier
@@ -2343,8 +2563,12 @@ function mountTimeline(svg, accent, metrics = {}) {
     return { dot, tick };
   });
 
+  // Lightweight "lat/long" reference: node dates/names now stay faintly
+  // legible even when not the active phase (was fully hidden, opacity 0,
+  // forcing a hover to identify a node at all) — brightening to full
+  // opacity only for the active node(s).
   const labels = nodes.map((n) => {
-    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: n.wiped ? "#b5432b" : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0 });
+    const t = svgEl("text", { x: n.x, y: y + 46, "text-anchor": "middle", "font-size": 11, "font-weight": 600, fill: n.wiped ? "#b5432b" : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0.4 });
     t.textContent = n.label;
     svg.appendChild(t);
     return t;
@@ -2369,6 +2593,13 @@ function mountTimeline(svg, accent, metrics = {}) {
   const labelNodeByPhase = [0, 1, 3];
   const primaryLabel = mountPrimaryLabel(svg);
 
+  // The 4 chips below this chart are numbered 1–4 in this same node
+  // order — a matching badge beside each dot makes the chip↔node pairing
+  // unambiguous without hovering. Placed to the dot's upper-left (not
+  // directly above) and mounted after the primary label so a badge is
+  // never hidden if the two ever overlap.
+  mountIndexBadges(svg, nodes.map((n) => ({ x: n.x - 20, y: y - 20 })), { tone: accent, r: 8 });
+
   return function update(phaseIndex) {
     const activeSet = active[phaseIndex];
     dots.forEach((d, i) => {
@@ -2382,7 +2613,7 @@ function mountTimeline(svg, accent, metrics = {}) {
         setAttrs(d.tick, { height: isActive ? 16 : 0, opacity: isActive ? 0.8 : 0 });
       }
     });
-    labels.forEach((l, i) => setAttrs(l, { opacity: activeSet.includes(i) ? (nodes[i].wiped ? 0.65 : 1) : 0 }));
+    labels.forEach((l, i) => setAttrs(l, { opacity: activeSet.includes(i) ? (nodes[i].wiped ? 0.65 : 1) : 0.4 }));
 
     const heroIdx = labelNodeByPhase[phaseIndex];
     const heroNode = nodes[heroIdx];
@@ -2390,6 +2621,8 @@ function mountTimeline(svg, accent, metrics = {}) {
       primaryLabel.render({
         x: heroNode.x,
         y: y - 22 - 18,
+        anchorX: heroNode.x,
+        anchorY: y - (heroNode.wiped ? 19 : 22),
         value: heroNode.heroValue,
         caption: heroNode.heroCaption,
         tier: heroNode.wiped ? "red" : null
@@ -2424,8 +2657,27 @@ function mountTrendLine(svg, accent, metrics = {}) {
   );
   dots.forEach((d) => svg.appendChild(d));
 
+  // Lightweight "lat/long" reference: always-visible (dimmed when
+  // inactive) point identifiers — the curve's y-position is illustrative,
+  // not a real $ scale, so a numeric axis here would misrepresent the
+  // data; naming each point directly is the honest fix.
+  const posLabels = ["Closed ACV", "Commit anchor", "FQ2 reference"];
+  const posTexts = points.slice(0, 3).map((p, i) => {
+    const t = svgEl("text", { class: "shape-static", x: p.cx, y: p.cy + 24, "text-anchor": "middle", "font-size": 9.5, "font-weight": 600, fill: "#9aa6b2", "font-family": "Inter, sans-serif", opacity: 0.55 });
+    t.textContent = posLabels[i];
+    svg.appendChild(t);
+    return t;
+  });
+
   const primaryLabel = mountPrimaryLabel(svg);
   primaryLabel.markAsHero();
+
+  // The 3 chips below this chart are numbered 1–3 to match these 3 real
+  // scorecard points; matching badges remove any doubt about which point
+  // each chip figure came from. Mounted after the primary label so a
+  // badge is never hidden if the two ever overlap.
+  mountIndexBadges(svg, points.slice(0, 3).map((p) => ({ x: p.cx, y: p.cy })), { tone: accent, r: 10 });
+
   const labels = metrics.labels && metrics.labels.length ? metrics.labels : ["$7.07M", "$112.4M", "$198M"];
   const labelCaptions = metrics.labelCaptions && metrics.labelCaptions.length
     ? metrics.labelCaptions
@@ -2434,9 +2686,12 @@ function mountTrendLine(svg, accent, metrics = {}) {
   const tierMarks = metrics.tierMarks || {};
 
   return function update(phaseIndex) {
+    const activePoint = points[phaseIndex] || points[0];
     primaryLabel.render({
       x: 380,
       y: 60,
+      anchorX: activePoint.cx,
+      anchorY: activePoint.cy,
       value: labels[phaseIndex],
       caption: labelCaptions[phaseIndex],
       tier: labelTiers[String(phaseIndex)]
@@ -2447,6 +2702,7 @@ function mountTrendLine(svg, accent, metrics = {}) {
       const tier = tierMarks[String(i)];
       if (tier) applyDirectTier(d, tier, { opacity: active ? 0.85 : 0.4 });
     });
+    posTexts.forEach((t, i) => setAttrs(t, { opacity: i === phaseIndex ? 0.95 : 0.5 }));
   };
 }
 
@@ -2478,6 +2734,16 @@ function mountLadder(svg, accent, metrics = {}) {
   const dots = points.map((p) => padHit(tip(svgEl("circle", { class: "shape", cx: p.x, cy: p.y, r: 10, fill: "#c9cee0", opacity: 0.6 }), p.tipText)));
   dots.forEach((n) => svg.appendChild(n));
 
+  // Lightweight "lat/long" reference: deal names stay faintly legible at
+  // every point (not just the active one), so identifying a dot never
+  // requires a hover.
+  const nameTexts = points.map((p) => {
+    const t = svgEl("text", { class: "shape-static", x: p.x, y: p.y - 20, "text-anchor": "middle", "font-size": 10, "font-weight": 600, fill: "#9aa6b2", "font-family": "Inter, sans-serif", opacity: 0.5 });
+    t.textContent = p.name || "";
+    svg.appendChild(t);
+    return t;
+  });
+
   const groups = [[0], [1, 2], [3, 4]];
   // Each phase's group can hold 1-2 deals; the label follows whichever one
   // carries the larger dollar figure (Anthropic, then Uber, then NVIDIA).
@@ -2490,9 +2756,16 @@ function mountLadder(svg, accent, metrics = {}) {
       setAttrs(n, { r: isActive ? 18 : 9, fill: isActive ? accent : "#c9cee0", opacity: isActive ? 1 : 0.45 });
     });
     const top = activeSet.map((i) => points[i]).reduce((a, b) => (b.valueNum > a.valueNum ? b : a));
+    const topIdx = points.indexOf(top);
+    // The active "top" point's name already appears as the primary
+    // label's caption just above it — suppress the static name text
+    // there to avoid showing the same name twice in the same spot.
+    nameTexts.forEach((t, i) => setAttrs(t, { opacity: i === topIdx ? 0 : activeSet.includes(i) ? 0.95 : 0.45 }));
     primaryLabel.render({
       x: top.x,
-      y: Math.max(24, top.y - 30),
+      y: Math.max(24, top.y - 42),
+      anchorX: top.x,
+      anchorY: top.y - 10,
       value: top.value,
       caption: top.name
     });
@@ -2513,6 +2786,22 @@ function mountMatrix(svg, accent, metrics = {}) {
   const xLabel = svgEl("text", { x: x0 + w, y: y0 + h + 26, "text-anchor": "end", "font-size": 11, fill: "#565b6b", "font-family": "Inter, sans-serif", "font-weight": 600 });
   xLabel.textContent = "Likelihood →";
   svg.appendChild(xLabel);
+
+  // Lightweight "lat/long" reference: Low/Med/High tick labels at each
+  // gridline band, so a dot's severity/likelihood reads directly off its
+  // position instead of only through the tooltip text.
+  ["Low", "Med", "High"].forEach((word, i) => {
+    svg.appendChild(svgEl("text", {
+      class: "shape-static", x: x0 - 10, y: y0 + h - (h / 3) * i - (h / 6), "text-anchor": "end",
+      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600
+    })).textContent = word;
+  });
+  ["Low", "Med", "High"].forEach((word, i) => {
+    svg.appendChild(svgEl("text", {
+      class: "shape-static", x: x0 + (w / 3) * i + (w / 6), y: y0 + h + 16, "text-anchor": "middle",
+      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600
+    })).textContent = word;
+  });
 
   const defaultPositions = [[190, 120], [310, 108], [420, 132]];
   const riskData = metrics.risks && metrics.risks.length ? metrics.risks : [
@@ -2562,6 +2851,8 @@ function mountMatrix(svg, accent, metrics = {}) {
       primaryLabel.render({
         x: topRisk.pos[0],
         y: Math.max(24, topRisk.pos[1] - 40),
+        anchorX: topRisk.pos[0],
+        anchorY: topRisk.pos[1],
         value: topRisk.labelValue,
         caption: topRisk.labelCaption,
         tier: topRisk.directTier
@@ -2579,11 +2870,25 @@ function mountNetwork(svg, accent, metrics = {}) {
     { tip: "Tableau Specialist coverage" },
     { tip: "Slack strategic framing" }
   ];
-  const sats = sourceData.map((s, i) => ({ x: coords[i]?.[0] ?? 190, y: coords[i]?.[1] ?? 120, tipText: s.tip, directTier: s.directTier }));
+  const sats = sourceData.map((s, i) => ({ x: coords[i]?.[0] ?? 190, y: coords[i]?.[1] ?? 120, tipText: s.tip, label: s.label, directTier: s.directTier }));
   const spokes = sats.map((s) => svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: s.x, y2: s.y, stroke: s.directTier ? DIRECT_TIER_COLORS[s.directTier] : accent, "stroke-width": 2, "stroke-dasharray": s.directTier === "grey" ? "3 4" : null, opacity: s.directTier ? 0.45 : 0.25 }));
   spokes.forEach((n) => svg.appendChild(n));
   const satDots = sats.map((s) => padHit(tip(svgEl("circle", { class: "shape", cx: s.x, cy: s.y, r: 42, fill: accent, opacity: 0.55 }), s.tipText)));
   satDots.forEach((n) => svg.appendChild(n));
+
+  // Lightweight "lat/long" reference: each satellite's name is always
+  // visible beside it, rather than only surfacing on hover.
+  sats.forEach((s) => {
+    if (!s.label) return;
+    const above = s.y < hub.y;
+    const t = svgEl("text", {
+      class: "shape-static", x: s.x, y: s.y + (above ? -54 : 58), "text-anchor": "middle",
+      "font-size": 10.5, "font-weight": 700, fill: s.directTier ? DIRECT_TIER_COLORS[s.directTier] : "#565b6b",
+      "font-family": "Inter, sans-serif", opacity: 0.85
+    });
+    t.textContent = s.label;
+    svg.appendChild(t);
+  });
   const hubHalo = markHero(svgEl("circle", { class: "shape", cx: hub.x, cy: hub.y, r: 62, fill: "none", stroke: accent, "stroke-width": 1.5, opacity: 0.3 }));
   svg.appendChild(hubHalo);
   const hubDot = tip(svgEl("circle", { class: "shape", cx: hub.x, cy: hub.y, r: 56, fill: accent, opacity: 0.85 }), "Cross-dashboard alignment core");
@@ -2608,6 +2913,8 @@ function mountNetwork(svg, accent, metrics = {}) {
     primaryLabel.render({
       x: fx,
       y: fy - 42,
+      anchorX: fx,
+      anchorY: fy,
       value: metrics.flag.value || metrics.flag.label || "Coverage gap",
       caption: flagIsGreyedOut ? "Coverage gap — invisible" : metrics.flag.label || "Coverage gap",
       tier: metrics.flag.directTier
@@ -2662,6 +2969,13 @@ function mountRoadmap(svg, accent, metrics = {}) {
   const chipData = metrics.chips && metrics.chips.length ? metrics.chips : [];
   const primaryLabel = mountPrimaryLabel(svg);
 
+  // Lightweight "lat/long" reference + chip tether: permanent step
+  // numbers on every dot, matching the "Steps 1–2 / 3–4 / 5–6 at stake"
+  // phrasing already used by the chips below this chart. Placed below
+  // the track (not above) and mounted after the primary label, so a
+  // badge is never hidden if the two ever overlap.
+  mountIndexBadges(svg, steps.map((s) => ({ x: s.x, y: y + 34 })), { tone: accent, r: 8 });
+
   return function update(phaseIndex) {
     setAttrs(fill, { width: widths[phaseIndex] });
     const activeSet = groups[phaseIndex];
@@ -2681,6 +2995,8 @@ function mountRoadmap(svg, accent, metrics = {}) {
       primaryLabel.render({
         x: midX,
         y: y - 42,
+        anchorX: midX,
+        anchorY: y,
         value: chip.value,
         caption: chip.label,
         tier: worstTier
@@ -2715,23 +3031,50 @@ const EASE_VARIANTS = [
   "cubic-bezier(0.22, 0.61, 0.36, 1)"
 ];
 
-function renderChips(chips) {
+/* Chips come in two flavors, and now look visibly different so neither
+   reads as an ambiguous floating callout:
+   - Tethered chips (chip.marker set) name a value that's also plotted as
+     a matching numbered badge on the chart itself (see mountIndexBadges)
+     — a small numbered marker in front of the chip label pairs them up.
+   - Off-chart chips (chip.offChart) are real supplementary figures that
+     simply aren't part of what's drawn above (a different aggregation,
+     a different chart's figure, etc.) — dashed/muted styling plus a
+     small "↗" cue makes that explicit instead of leaving it to guesswork. */
+function renderChips(chips, note) {
   const row = document.createElement("div");
   row.className = "chart-chips";
+  if (note) {
+    const noteEl = document.createElement("div");
+    noteEl.className = "chart-chips-note";
+    noteEl.textContent = note;
+    row.appendChild(noteEl);
+  }
+  const list = document.createElement("div");
+  list.className = "chart-chips-list";
   chips.forEach((c) => {
     const chip = document.createElement("span");
-    chip.className = c.directTier ? `chip tier-${c.directTier}` : "chip";
+    const classes = ["chip"];
+    if (c.directTier) classes.push(`tier-${c.directTier}`);
+    if (c.offChart) classes.push("chip-offchart");
+    chip.className = classes.join(" ");
     if (c.tip) chip.setAttribute("data-tip", c.tip);
     const label = document.createElement("span");
     label.className = "chip-label";
-    label.textContent = c.label;
+    if (c.marker != null) {
+      const marker = document.createElement("span");
+      marker.className = "chip-marker";
+      marker.textContent = c.marker;
+      label.appendChild(marker);
+    }
+    label.appendChild(document.createTextNode(c.label));
     const value = document.createElement("span");
     value.className = "chip-value";
     value.textContent = c.value;
     chip.appendChild(label);
     chip.appendChild(value);
-    row.appendChild(chip);
+    list.appendChild(chip);
   });
+  row.appendChild(list);
   return row;
 }
 
@@ -2800,6 +3143,10 @@ function buildChapters(chapters) {
     const chartCol = document.createElement("div");
     chartCol.className = "chart-col";
 
+    const caption = document.createElement("div");
+    caption.className = "chart-caption";
+    chartCol.appendChild(caption);
+
     const viewport = document.createElement("div");
     viewport.className = "chart-viewport";
 
@@ -2854,6 +3201,7 @@ function buildChapters(chapters) {
       badgeEl,
       svg,
       chartCol,
+      captionEl: caption,
       chipsContainer: null,
       standfirstEl: detailCol.querySelector(".standfirst-text"),
       detailBriefEl: detailCol.querySelector(".detail-brief"),
@@ -2903,10 +3251,16 @@ function renderChapterMode(entry) {
     entry.chipsContainer = null;
   }
   if (eff.metrics && Array.isArray(eff.metrics.chips) && eff.metrics.chips.length) {
-    entry.chipsContainer = renderChips(eff.metrics.chips);
+    entry.chipsContainer = renderChips(eff.metrics.chips, eff.metrics.chipsNote);
     entry.chartCol.appendChild(entry.chipsContainer);
     bindTooltips(entry.chipsContainer);
   }
+
+  // Chart caption — states what's plotted plus its real aggregate value
+  // ("Top 15 deals, $142.1M combined"), right above the chart itself, so
+  // the headline number never requires "flying over" to the right-hand
+  // column to be understood.
+  entry.captionEl.textContent = chapter.chartCaption || "";
 
   const dm = chapter.directMode;
 
