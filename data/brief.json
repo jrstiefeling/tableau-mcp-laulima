@@ -303,7 +303,8 @@
               1,
               0,
               1
-            ]
+            ],
+            "tone": "risk"
           },
           {
             "name": "Anthropic Headless Early Renewal",
@@ -314,7 +315,8 @@
               1,
               0
             ],
-            "marker": 1
+            "marker": 1,
+            "tone": "positive"
           },
           {
             "name": "DoorDash Renewals Off Cycle",
@@ -324,7 +326,8 @@
               1,
               0,
               1
-            ]
+            ],
+            "tone": "risk"
           },
           {
             "name": "Thomson Reuters Renewal 10 SFA",
@@ -355,7 +358,8 @@
               1,
               0
             ],
-            "marker": 2
+            "marker": 2,
+            "tone": "positive"
           },
           {
             "name": "WarnerMedia Renewal 44 SFA",
@@ -528,15 +532,22 @@
           "-48% Y/Y",
           "$1.1K open pipe",
           "$700K largest commit",
-          "",
-          ""
+          "$31.3M backloaded",
+          "+15% QoQ"
         ],
         "rectCaptions": [
           "Data Foundation ENTR",
           "Elizabeth Lawrence coverage",
           "MuleSoft commit stack",
-          "",
-          ""
+          "Oct-backloaded pipe",
+          "Analytics pipe-gen — bright spot"
+        ],
+        "cellTone": [
+          "risk",
+          "risk",
+          "risk",
+          "risk",
+          "positive"
         ],
         "chips": [
           {
@@ -603,7 +614,7 @@
       "source": "Tableau Specialist ACV Insights",
       "dashboard": "Specialist ACV Insights",
       "datasource": "Tableau Specialist RLS",
-      "chartType": "bump",
+      "chartType": "dumbbell",
       "phases": [
         {
           "headline": "Burdick, Leonard, and Walcott lead Day-1 CW",
@@ -942,25 +953,29 @@
             "label": "Jul 2 · DF priorities",
             "tip": "Data Foundation Q3 priorities: make every month, 100% Q3 pipe gen, CS stabilization. June finished 10% below Day-1 commit. Top performers: Julie Nemirovsky (MuleSoft+INFA) +145% Y/Y, Danilo Bordini +136%, Ryan Carrigan +58%.",
             "heroValue": "+145% Y/Y",
-            "heroCaption": "Julie Nemirovsky — top performer"
+            "heroCaption": "Julie Nemirovsky — top performer",
+            "tone": "positive"
           },
           {
             "label": "Jul 2 · TMT priorities",
             "tip": "TMT June +324% Y/Y, driven by Strat $97.7M (974% of plan) — Zayo $1.6M + Databricks $1.4M top deals. Manufactured C&C +19% Y/Y. Q3 priorities: run rate, Core Clouds (Sales/Service/Platform), pipe gen, Dreamforce.",
             "heroValue": "$97.7M · 974%",
-            "heroCaption": "TMT Strat vs. plan"
+            "heroCaption": "TMT Strat vs. plan",
+            "tone": "positive"
           },
           {
             "label": "Trend",
             "tip": "FQ2 close-day Commit $198M → FQ3 Day-1 Commit $112.4M. Pipe gen QoQ: Sales -15%, AI and Data +15%, Slack +33%, Marketing -14%, Platform -12%. Analytics FQ1 $296M → FQ2 $340M (+15%).",
             "heroValue": "$198M → $112.4M",
-            "heroCaption": "Commit trend"
+            "heroCaption": "Commit trend — down from FQ2 close",
+            "tone": "risk"
           },
           {
             "label": "Jul 27 · MNW",
             "tip": "MNW sub-org Q3 Fin Plan $1.97M, Commit $2.06M, AD Rollup $1.91M (96% of fin). Renewals: Rubrik $5.67M (evaluating pull to Sep), DigiCert $288K, Qualtrics $280K. Agentforce Co-Worker turns on Aug 4 for A4X customers.",
             "heroValue": "$2.06M",
-            "heroCaption": "MNW Q3 commit"
+            "heroCaption": "MNW Q3 commit",
+            "tone": "neutral"
           }
         ],
         "chips": [
@@ -1070,7 +1085,7 @@
       "source": "Tableau + prior brief + Org62",
       "dashboard": "KPI scorecard",
       "datasource": "Cross-source KPI table",
-      "chartType": "trendLine",
+      "chartType": "scaleBullet",
       "phases": [
         {
           "headline": "$7.07M closed against <strong>$112.4M</strong> commit",
@@ -1086,21 +1101,37 @@
         }
       ],
       "metrics": {
-        "labels": [
-          "$7.07M",
-          "$112.4M",
-          "$198M"
-        ],
-        "labelCaptions": [
-          "Day-1 Closed ACV",
-          "Day-1 Commit anchor",
-          "FQ2 close-day reference"
-        ],
-        "tips": [
-          "Closed ACV · $7.07M",
-          "Day-1 Commit anchor · $112.4M",
-          "FQ2 commit reference · $198M",
-          "Anthropic urgency node · $20.0M Commit, Aug 31"
+        "scaleMax": 210,
+        "points": [
+          {
+            "value": 7.07,
+            "label": "$7.07M",
+            "caption": "Day-1 Closed ACV",
+            "tone": "positive",
+            "tip": "Closed ACV · $7.07M"
+          },
+          {
+            "value": 112.4,
+            "label": "$112.4M",
+            "caption": "Day-1 Commit anchor",
+            "tone": "neutral",
+            "tip": "Day-1 Commit anchor · $112.4M",
+            "isTarget": true
+          },
+          {
+            "value": 198,
+            "label": "$198M",
+            "caption": "FQ2 close-day reference",
+            "tone": "neutral",
+            "tip": "FQ2 commit reference · $198M"
+          },
+          {
+            "value": 20,
+            "label": "$20.0M",
+            "caption": "Anthropic urgency node — Aug 31 Commit",
+            "tone": "risk",
+            "tip": "Anthropic urgency node · $20.0M Commit, Aug 31"
+          }
         ],
         "chips": [
           {
@@ -1180,21 +1211,23 @@
           }
         },
         "metrics": {
-          "labelTiers": {
-            "0": "grey",
-            "1": "red",
-            "2": "red"
-          },
-          "tierMarks": {
-            "0": "grey",
-            "1": "red",
-            "2": "red"
-          },
-          "tips": {
-            "0": "⚪ Direct mode: Closed ACV assumes a governed formula Org62 doesn't define — Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist.",
-            "1": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup with no Salesforce equivalent — ForecastCategory captures per-deal status only.",
-            "2": "🔴 Direct mode: same dependency — the FQ2 reference is a Tableau Forecasting SDM number, not reproducible from Org62.",
-            "3": "🟡 Direct mode: this deal-level urgency read comes straight from Org62 and is one of the few numbers here Salesforce alone gets right."
+          "points": {
+            "0": {
+              "directTier": "grey",
+              "tip": "⚪ Direct mode: Closed ACV assumes a governed formula Org62 doesn't define — Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist."
+            },
+            "1": {
+              "directTier": "red",
+              "tip": "🔴 Direct mode: this Commit figure is a Tableau Forecasting SDM rollup with no Salesforce equivalent — ForecastCategory captures per-deal status only."
+            },
+            "2": {
+              "directTier": "red",
+              "tip": "🔴 Direct mode: same dependency — the FQ2 reference is a Tableau Forecasting SDM number, not reproducible from Org62."
+            },
+            "3": {
+              "directTier": "yellow",
+              "tip": "🟡 Direct mode: this deal-level urgency read comes straight from Org62 and is one of the few numbers here Salesforce alone gets right."
+            }
           },
           "chips": {
             "0": {
@@ -1240,7 +1273,7 @@
           }
         }
       },
-      "chartCaption": "3 anchor metrics · $7.07M closed vs. $112.4M commit"
+      "chartCaption": "4 anchor metrics on one scale · $7.07M closed vs. $112.4M commit"
     },
     {
       "id": "deals",
@@ -1272,27 +1305,32 @@
           {
             "name": "Anthropic Headless",
             "value": "$20.0M",
-            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation."
+            "tip": "Anthropic Headless Early Renewal · $20.0M · Stage 05 / Commit · Aug 31 — largest committable deal in the portfolio; confirm close checklist, approvals, and documentation.",
+            "tone": "positive"
           },
           {
             "name": "Uber Renewal",
             "value": "$21.1M",
-            "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment."
+            "tip": "Uber Renewal 25 SFA · $21.1M · Stage 01 / Pipeline · Aug 31 — largest deal by amount, but Stage 01 with an Aug 31 close is a significant stage/date misalignment.",
+            "tone": "risk"
           },
           {
             "name": "DoorDash",
             "value": "$18.4M",
-            "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss."
+            "tip": "DoorDash Renewals Off Cycle · $18.4M · Stage 02 / Best Case · Aug 31 — second-largest August deal; a slip here would be a material miss.",
+            "tone": "risk"
           },
           {
             "name": "Green Dot",
             "value": "$1.6M",
-            "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days."
+            "tip": "INFA - Green Dot Corporation MDM · $1.6M · Stage 03 / Pipeline · Aug 31 — highest-urgency Data Foundation deal; needs advancement to Commit within 10 days.",
+            "tone": "risk"
           },
           {
             "name": "NVIDIA",
             "value": "$5.5M",
-            "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible."
+            "tip": "NVIDIA SELA Upside · $5.5M · Stage 02 / Pipeline · Oct 31 — largest ENTR Strat deal in the Data Foundation open pipe; needs a concrete August milestone to be credible.",
+            "tone": "risk"
           }
         ]
       },
