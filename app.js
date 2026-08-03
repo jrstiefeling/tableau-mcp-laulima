@@ -289,6 +289,20 @@ const FALLBACK_BRIEF = {
             "body": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind are both Slack-sourced. Salesforce contains zero record of either — a direct-only brief would say nothing about why August's progression quality matters."
           }
         },
+        "strikes": {
+          "1": [
+            {
+              "text": "Burdick ($2.15M), Leonard ($1.87M), and Walcott ($1.83M)",
+              "tier": "grey"
+            }
+          ],
+          "2": [
+            {
+              "text": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind",
+              "tier": "red"
+            }
+          ]
+        },
         "metrics": {
           "directTiers": {
             "c1": "grey",
@@ -464,6 +478,36 @@ const FALLBACK_BRIEF = {
             "body": "Other is a Tableau APM L1 residual bucket with no Salesforce field equivalent — the largest single Day-1 ACV line would not appear in a Salesforce-only query at all, let alone with the note that it likely needs Finplan normalization as a multi-cloud line."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "Total closed ACV of $7.07M",
+              "tier": "grey"
+            }
+          ],
+          "1": [
+            {
+              "text": "Analytics' $115K, entirely CMRCL",
+              "tier": "red"
+            }
+          ],
+          "2": [
+            {
+              "text": "the largest single Day-1 ACV line",
+              "tier": "grey"
+            }
+          ]
+        },
+        "actionStrikes": [
+          {
+            "text": "$3.25M Other/ENTR line",
+            "tier": "grey"
+          },
+          {
+            "text": "it's the single largest closed line",
+            "tier": "grey"
+          }
+        ],
         "metrics": {
           "subRings": {
             "0": {
@@ -824,6 +868,20 @@ const FALLBACK_BRIEF = {
             "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines. These are individually queryable straight from Org62 Opportunity records — the most Salesforce-friendly insight in this chapter."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "The Y/Y ENTR decline and Stage-filtered pipe view",
+              "tier": "red"
+            }
+          ],
+          "1": [
+            {
+              "text": "closed-won ACV and open pipe both attributed to a named SE",
+              "tier": "grey"
+            }
+          ]
+        },
         "metrics": {
           "tips": {
             "0": "🔴 Direct mode: Data Foundation ENTR's -48% Y/Y comparison and Stage-filtered pipe view require the Tableau ACV RLS trend; Org62 alone has no rolled-up Y/Y ENTR metric with this definition.",
@@ -1075,6 +1133,30 @@ const FALLBACK_BRIEF = {
             "body": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage) are only visible as \"unmapped roll-ups\" because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 has no field marking a deal as unmapped — this whole category, and the coverage-gap warning it implies, would not exist."
           }
         },
+        "strikes": {
+          "1": [
+            {
+              "text": "Mary Love's number",
+              "tier": "grey"
+            },
+            {
+              "text": "Elizabeth Lawrence's specific low-coverage warning",
+              "tier": "red"
+            }
+          ],
+          "2": [
+            {
+              "text": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage)",
+              "tier": "red"
+            }
+          ]
+        },
+        "actionStrikes": [
+          {
+            "text": "right now her coverage gap is total",
+            "tier": "red"
+          }
+        ],
         "metrics": {
           "rows": {
             "0": {
@@ -1286,6 +1368,32 @@ const FALLBACK_BRIEF = {
             "body": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit are Slack-sourced. This is the starkest gap in the whole brief: four real signals, zero Salesforce equivalents."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "June's 10%-below-commit finish, Julie Nemirovsky's +145% Y/Y, and Danilo Bordini's +136% Y/Y",
+              "tier": "red"
+            }
+          ],
+          "1": [
+            {
+              "text": "TMT's 974%-of-plan Strat performance, the Zayo and Databricks deal callouts, and the stated Q3 priorities (run rate, Core Clouds, pipe gen, Dreamforce)",
+              "tier": "red"
+            }
+          ],
+          "2": [
+            {
+              "text": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit",
+              "tier": "red"
+            }
+          ]
+        },
+        "actionStrikes": [
+          {
+            "text": "Confirm with the MNW team this week whether Rubrik's $5.67M renewal is really pulling into September, before it quietly reshapes the forecast either way.",
+            "tier": "red"
+          }
+        ],
         "metrics": {
           "allWiped": true,
           "wipedBannerText": "∅ No Salesforce equivalent for any of these 4 signals",
@@ -1491,6 +1599,30 @@ const FALLBACK_BRIEF = {
             "body": "At $20.0M (Stage 05, Commit), Anthropic Headless remains the highest-urgency node in the scorecard — this specific deal-level read is one of the few numbers here Salesforce alone gets right, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "Paul Burdick's $2.15M \"top specialist\" line",
+              "tier": "grey"
+            }
+          ],
+          "1": [
+            {
+              "text": "$112.4M and $198M",
+              "tier": "red"
+            }
+          ]
+        },
+        "actionStrikes": [
+          {
+            "text": "FQ2's $198M finish",
+            "tier": "red"
+          },
+          {
+            "text": "the $112.4M Day-1 anchor",
+            "tier": "red"
+          }
+        ],
         "metrics": {
           "points": {
             "0": {
@@ -1815,6 +1947,20 @@ const FALLBACK_BRIEF = {
             "body": "Four of the five remaining risks are plain Org62 queries (backloaded pipe, Green Dot, NVIDIA, prior-run validation) — but Elizabeth Lawrence's thin open-pipe risk needs the Tableau Specialist RLS join and would most likely not appear in a Salesforce-only register at all."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "the Slack-sourced ENTR dependency",
+              "tier": "red"
+            }
+          ],
+          "1": [
+            {
+              "text": "Elizabeth Lawrence's thin open-pipe risk",
+              "tier": "grey"
+            }
+          ]
+        },
         "metrics": {
           "risks": {
             "0": {
@@ -1926,6 +2072,34 @@ const FALLBACK_BRIEF = {
             "body": "TMT's Strat spike and Data Foundation's ENTR recovery only read as \"two parallel Q3 narratives\" because every source speaks Tableau's business language. Strip that away and a Salesforce-only pass reports two disconnected numbers with no connecting logic."
           }
         },
+        "strikes": {
+          "0": [
+            {
+              "text": "Closed ACV",
+              "tier": "red"
+            },
+            {
+              "text": "Specialist coverage",
+              "tier": "grey"
+            },
+            {
+              "text": "Slack framing",
+              "tier": "red"
+            }
+          ],
+          "1": [
+            {
+              "text": "This coverage-gap insight",
+              "tier": "grey"
+            }
+          ]
+        },
+        "actionStrikes": [
+          {
+            "text": "$423M unmapped open pipe",
+            "tier": "grey"
+          }
+        ],
         "metrics": {
           "sources": {
             "0": {
@@ -2036,6 +2210,18 @@ const FALLBACK_BRIEF = {
             "body": "Steps 1 through 4 are individual Org62 deals — fully actionable as written. But \"ENTR Strat bets\" and \"TMT Strat vs. Data Foundation accounts\" are Tableau/Slack cloud-and-segment framing; without it, these two steps would need to be rebuilt around raw account lists, not semantic groupings."
           }
         },
+        "strikes": {
+          "2": [
+            {
+              "text": "\"ENTR Strat bets\"",
+              "tier": "grey"
+            },
+            {
+              "text": "\"TMT Strat vs. Data Foundation accounts\"",
+              "tier": "red"
+            }
+          ]
+        },
         "metrics": {
           "steps": {
             "4": {
@@ -2113,6 +2299,19 @@ function mountPrimaryLabel(svg) {
     "font-family": "Inter, sans-serif",
     "font-weight": 700
   });
+  // Hard "X-out" badge — only ever drawn when this label's tier means
+  // "not available" / "wrong number" / "requires manual reconstruction"
+  // (red or grey), never for yellow ("workable, just ungoverned"), which
+  // keeps only its existing color treatment. A small ✕ pinned to the
+  // chip's top-right corner reads as "struck out" at a glance, distinct
+  // from a merely-recolored value.
+  const xBadge = svgEl("g", { class: "primary-label-x", "pointer-events": "none", opacity: 0 });
+  const xBg = svgEl("circle", { r: 8.5 });
+  const xS1 = svgEl("line", { "stroke-width": 2, "stroke-linecap": "round" });
+  const xS2 = svgEl("line", { "stroke-width": 2, "stroke-linecap": "round" });
+  xBadge.appendChild(xBg);
+  xBadge.appendChild(xS1);
+  xBadge.appendChild(xS2);
   // Leader line + anchor dot draw first so the label chip's own background
   // paints over the segment nearest the box, leaving a clean line that
   // visibly runs from the chip straight to the exact point on the shape
@@ -2124,6 +2323,7 @@ function mountPrimaryLabel(svg) {
   group.appendChild(bg);
   group.appendChild(valueText);
   group.appendChild(capText);
+  group.appendChild(xBadge);
   svg.appendChild(group);
 
   function render(cfg) {
@@ -2188,6 +2388,20 @@ function mountPrimaryLabel(svg) {
     // otherwise it would silently persist across phase/mode transitions.
     if (cfg.tier === "grey") bg.setAttribute("stroke-dasharray", "4 3");
     else bg.removeAttribute("stroke-dasharray");
+
+    // Hard X-out badge: pinned to the chip's top-right corner, only for
+    // red/grey tiers (never yellow — "workable, just ungoverned" keeps
+    // only its color treatment, no X).
+    if (cfg.tier === "red" || cfg.tier === "grey") {
+      const bx = cfg.x + width / 2;
+      const by = topY;
+      setAttrs(xBg, { cx: bx, cy: by, fill: "#1b1d27", stroke: tierColor, "stroke-width": 1.4 });
+      setAttrs(xS1, { x1: bx - 3.6, y1: by - 3.6, x2: bx + 3.6, y2: by + 3.6, stroke: tierColor });
+      setAttrs(xS2, { x1: bx - 3.6, y1: by + 3.6, x2: bx + 3.6, y2: by - 3.6, stroke: tierColor });
+      setAttrs(xBadge, { opacity: 1 });
+    } else {
+      setAttrs(xBadge, { opacity: 0 });
+    }
 
     // Tether: only draw a visible leader line + anchor dot when the label
     // chip doesn't already sit directly on top of the point it's
@@ -2257,6 +2471,40 @@ function mountIndexBadges(svg, points, opts = {}) {
   });
 }
 
+/* Hard "X-out" badge for a specific plotted shape/value — the per-shape
+   sibling to mountPrimaryLabel's own corner badge above. Every chart mount
+   function that colors an individual shape via a directTier override
+   (see DIRECT_TIER_COLORS/applyDirectTier) also drops one of these at that
+   shape's own position, so the tiered value reads as visibly "struck out"
+   on the chart itself, not just recolored — but only for red/grey
+   ("not available" / "wrong" / "requires manual reconstruction") tiers;
+   yellow ("workable, just ungoverned") is deliberately left un-X'd.
+   Returns a markX(x, y, tier) updater so callers can reposition/hide it on
+   every phase re-render, same pattern as the chart's own shapes. */
+function mountTierXBadge(svg, opts = {}) {
+  const r = opts.r ?? 8.5;
+  const g = svgEl("g", { class: "tier-x-badge", "pointer-events": "none", opacity: 0 });
+  const bg = svgEl("circle", { r, fill: "#1b1d27" });
+  const s1 = svgEl("line", { "stroke-width": 2, "stroke-linecap": "round" });
+  const s2 = svgEl("line", { "stroke-width": 2, "stroke-linecap": "round" });
+  g.appendChild(bg);
+  g.appendChild(s1);
+  g.appendChild(s2);
+  svg.appendChild(g);
+  return function markX(x, y, tier) {
+    if (tier !== "red" && tier !== "grey") {
+      setAttrs(g, { opacity: 0 });
+      return;
+    }
+    const color = DIRECT_TIER_COLORS[tier];
+    const k = r * 0.42;
+    setAttrs(bg, { cx: x, cy: y, stroke: color, "stroke-width": 1.4 });
+    setAttrs(s1, { x1: x - k, y1: y - k, x2: x + k, y2: y + k, stroke: color });
+    setAttrs(s2, { x1: x - k, y1: y + k, x2: x + k, y2: y - k, stroke: color });
+    setAttrs(g, { opacity: 1 });
+  };
+}
+
 function mountBubbles(svg, accent, metrics = {}) {
   const dim = "#d7dae3";
   const tips = metrics.tips || {};
@@ -2309,6 +2557,10 @@ function mountBubbles(svg, accent, metrics = {}) {
     { value: metrics.entrDeclineLabel || "-48% Y/Y", caption: "Data Foundation ENTR", tierKey: "c3", color: riskTone }
   ];
   const labelAnchorShape = [c1, c1, core];
+  // One X-out badge per tiered bubble, pinned to its own upper-right edge
+  // (not dead-center, so it reads as "overlaid on" the shape rather than
+  // replacing its value/tooltip hotspot).
+  const bubbleXMarks = { c1: mountTierXBadge(svg, { r: 8 }), c2: mountTierXBadge(svg, { r: 8 }), c3: mountTierXBadge(svg, { r: 8 }), c4: mountTierXBadge(svg, { r: 8 }) };
 
   return function update(phaseIndex) {
     const s = states[phaseIndex];
@@ -2321,6 +2573,10 @@ function mountBubbles(svg, accent, metrics = {}) {
     applyDirectTier(c2, tiers.c2, { opacity: s.c2.opacity });
     applyDirectTier(c3, tiers.c3, { opacity: s.c3.opacity });
     applyDirectTier(c4, tiers.c4, { opacity: s.c4.opacity });
+    ["c1", "c2", "c3", "c4"].forEach((key) => {
+      const st = s[key];
+      bubbleXMarks[key](st.cx + st.r * 0.58, st.cy - st.r * 0.58, tiers[key]);
+    });
 
     const cfg = labelByPhase[phaseIndex];
     const anchor = labelAnchorShape[phaseIndex];
@@ -2395,6 +2651,10 @@ function mountRadialRings(svg, accent, metrics = {}) {
     svg.appendChild(node);
     return node;
   });
+  // One X-out badge per tiered sub-ring, pinned to that ring's own 12
+  // o'clock point — only ever visible in phase 2, the one phase sub-rings
+  // themselves are shown in.
+  const subRingXMarks = subRingDefs.map((cfg) => (cfg.directTier ? mountTierXBadge(svg, { r: 7.5 }) : null));
 
   svg.appendChild(ringTotal);
   svg.appendChild(ringEntr);
@@ -2425,16 +2685,19 @@ function mountRadialRings(svg, accent, metrics = {}) {
       setAttrs(ringEntr, { opacity: 0 });
       setAttrs(ringCmrcl, { opacity: 0 });
       subRings.forEach((n) => setAttrs(n, { opacity: 0 }));
+      subRingXMarks.forEach((mark) => mark && mark(0, 0, null));
     } else if (phaseIndex === 1) {
       setAttrs(ringTotal, { opacity: 0 });
       setAttrs(ringEntr, { opacity: 1 });
       setAttrs(ringCmrcl, { opacity: 1 });
       subRings.forEach((n) => setAttrs(n, { opacity: 0 }));
+      subRingXMarks.forEach((mark) => mark && mark(0, 0, null));
     } else {
       setAttrs(ringTotal, { opacity: 0 });
       setAttrs(ringEntr, { opacity: 0.35 });
       setAttrs(ringCmrcl, { opacity: 0.2 });
       subRings.forEach((n) => setAttrs(n, { opacity: n.dataset.tierOpacity ? Number(n.dataset.tierOpacity) : 1 }));
+      subRingXMarks.forEach((mark, i) => mark && mark(cx, cy - Math.max(16, ringStart - i * ringStep), subRingDefs[i].directTier));
     }
   };
 }
@@ -2634,12 +2897,21 @@ function mountHeatGrid(svg, accent, metrics = {}) {
     { tone: accent }
   );
 
+  // One X-out badge per red/grey-tiered rect, pinned to that cell's own
+  // top-right corner so it reads as struck out on the mosaic itself, not
+  // just recolored.
+  const rectXMarks = rects.map((r) => mountTierXBadge(svg, { r: 7 }));
+
   return function update(phaseIndex) {
     const s = states[phaseIndex];
     rects.forEach((r, i) => {
       setAttrs(r, { opacity: s[i], fill: cellFill(i) });
       const tier = tierMarks[String(i)];
       if (tier) applyDirectTier(r, tier, { opacity: Math.max(s[i], tier === "grey" ? 0.4 : 0.55) });
+      const rx = Number(r.getAttribute("x"));
+      const ry = Number(r.getAttribute("y"));
+      const rw = Number(r.getAttribute("width"));
+      rectXMarks[i](rx + rw - 14, ry + 14, tier);
     });
     const heroIdx = phaseIndex;
     primaryLabel.render({
@@ -2762,8 +3034,13 @@ function mountDumbbell(svg, accent, metrics = {}) {
   const primaryLabel = mountPrimaryLabel(svg);
   const labelRows = elements.filter((el) => el.labelValue);
 
+  // One X-out badge per tiered row, pinned to the midpoint between its
+  // Closed Won dot and Open Pipe ring — the single point that best reads
+  // as "this whole row" rather than favoring one of its two values.
+  const rowXMarks = elements.map((el) => (el.directTier ? mountTierXBadge(svg, { r: 6.5 }) : null));
+
   return function update(phaseIndex) {
-    elements.forEach(({ connector, cwDot, opDot, tier, directTier }) => {
+    elements.forEach(({ connector, cwDot, opDot, tier, directTier }, i) => {
       const s = DUMBBELL_ROLE_STATES[tier][phaseIndex];
       const roleColor = DUMBBELL_ROLE_COLOR[tier] || accent;
       setAttrs(cwDot, { r: s.r, opacity: s.op, fill: roleColor });
@@ -2773,6 +3050,8 @@ function mountDumbbell(svg, accent, metrics = {}) {
         applyDirectTier(cwDot, directTier, { opacity: Math.max(s.op, 0.5), strokeWidth: 1.5 });
         applyDirectTier(opDot, directTier, { opacity: Math.max(s.op, 0.5), strokeWidth: 1.5, strokeShape: true });
         applyDirectTier(connector, directTier, { opacity: 0.4, strokeShape: true, strokeWidth: 1.5 });
+        const midX = (Number(cwDot.getAttribute("cx")) + Number(opDot.getAttribute("cx"))) / 2;
+        rowXMarks[i](midX, Number(cwDot.getAttribute("cy")), directTier);
       }
     });
     const active = labelRows.find((row) => row.labelPhase === phaseIndex) || labelRows[0];
@@ -2853,6 +3132,7 @@ function mountTimeline(svg, accent, metrics = {}) {
   // directly above) and mounted after the primary label so a badge is
   // never hidden if the two ever overlap.
   mountIndexBadges(svg, nodes.map((n) => ({ x: n.x - 20, y: y - 20 })), { tone: accent, r: 8 });
+  const nodeXMarks = nodes.map((n) => (n.wiped ? mountTierXBadge(svg, { r: 8 }) : null));
 
   return function update(phaseIndex) {
     const activeSet = active[phaseIndex];
@@ -2862,6 +3142,7 @@ function mountTimeline(svg, accent, metrics = {}) {
       if (node.wiped) {
         setAttrs(d.dot, { r: isActive ? 19 : 11, fill: "none", stroke: DIRECT_TIER_COLORS.red, "stroke-width": 2, "stroke-dasharray": "4 3", opacity: isActive ? 0.6 : 0.32 });
         setAttrs(d.tick, { height: 0, opacity: 0 });
+        nodeXMarks[i](node.x, y, "red");
       } else {
         // Signal encoding: an active node's dot picks up its own
         // tone (a genuinely positive post like TMT's +324% Y/Y, or a
@@ -2975,6 +3256,11 @@ function mountScaleBullet(svg, accent, metrics = {}) {
     const tName = svgEl("text", { class: "shape-static", x: tx, y: y - 32, "text-anchor": "middle", "font-size": 9.5, "font-weight": 700, fill: tpt.directTier ? DIRECT_TIER_COLORS[tpt.directTier] : "#565b6b", "font-family": "Inter, sans-serif", opacity: 0.85 });
     tName.textContent = "Commit target";
     svg.appendChild(tName);
+    // This target flag is static (mounted once, not phase-cycling), so its
+    // X-out badge is placed once too rather than in update().
+    if (tpt.directTier === "red" || tpt.directTier === "grey") {
+      mountTierXBadge(svg, { r: 7 })(tx, y - 30, tpt.directTier);
+    }
   }
 
   // The 3 heroIdxByPhase points (Closed ACV, FQ2 reference, Anthropic
@@ -3025,15 +3311,17 @@ function mountScaleBullet(svg, accent, metrics = {}) {
   const primaryLabel = mountPrimaryLabel(svg);
   primaryLabel.markAsHero();
   mountIndexBadges(svg, badgeTargets, { tone: accent, r: 8 });
+  const dotXMarks = dots.map(() => mountTierXBadge(svg, { r: 6.5 }));
 
   return function update(phaseIndex) {
     const heroIdx = heroIdxByPhase[phaseIndex] ?? heroIdxByPhase[0];
-    dots.forEach((d) => {
+    dots.forEach((d, i) => {
       const active = d.i === heroIdx;
       setAttrs(d.dot, { r: active ? 16 : 8, opacity: active ? 0.95 : 0.4, fill: d.color });
       setAttrs(d.label, { opacity: active ? 0.95 : 0.55 });
       const p = pts[d.i];
       if (p && p.directTier) applyDirectTier(d.dot, p.directTier, { opacity: active ? 0.85 : 0.45 });
+      dotXMarks[i](d.x, y, p && p.directTier);
     });
     const heroPoint = pts[heroIdx] || {};
     const heroDot = dots.find((d) => d.i === heroIdx);
@@ -3221,6 +3509,7 @@ function mountMatrix(svg, accent, metrics = {}) {
     ? items.findIndex((item) => item.labelValue)
     : alwaysOnIdx;
   const primaryLabel = mountPrimaryLabel(svg);
+  const itemXMarks = items.map((item) => (item.directTier ? mountTierXBadge(svg, { r: 7 }) : null));
 
   return function update(phaseIndex) {
     items.forEach((item, i) => {
@@ -3230,6 +3519,7 @@ function mountMatrix(svg, accent, metrics = {}) {
       if (item.directTier) {
         applyDirectTier(dots[i], item.directTier, { opacity: on ? 0.85 : 0.35 });
         setAttrs(halos[i], { stroke: DIRECT_TIER_COLORS[item.directTier] });
+        itemXMarks[i](item.pos[0], item.pos[1], item.directTier);
       }
     });
     const topRisk = items[topRiskIdx];
@@ -3315,6 +3605,11 @@ function mountNetwork(svg, accent, metrics = {}) {
       caption: flagIsGreyedOut ? "Coverage gap — invisible" : metrics.flag.label || "Coverage gap",
       tier: metrics.flag.directTier
     });
+    // The flag node is static (mounted once), so its X-out badge is placed
+    // once here too rather than in update().
+    if (metrics.flag.directTier === "red" || metrics.flag.directTier === "grey") {
+      mountTierXBadge(svg, { r: 8 })(fx, fy, metrics.flag.directTier);
+    }
   }
 
   const states = [
@@ -3322,6 +3617,15 @@ function mountNetwork(svg, accent, metrics = {}) {
     { hubR: 50, satR: [50, 34, 50, 34], spokeOp: 0.4 },
     { hubR: 70, satR: [30, 30, 30, 30], spokeOp: 0.65 }
   ];
+  // One X-out badge per tiered satellite — position is fixed across
+  // phases (only radius/opacity cycle), so a single static placement
+  // right after mount keeps update() from having to re-place it every
+  // phase.
+  sats.forEach((s) => {
+    if (s.directTier === "red" || s.directTier === "grey") {
+      mountTierXBadge(svg, { r: 8 })(s.x, s.y, s.directTier);
+    }
+  });
 
   return function update(phaseIndex) {
     const s = states[phaseIndex];
@@ -3371,6 +3675,7 @@ function mountRoadmap(svg, accent, metrics = {}) {
   // the track (not above) and mounted after the primary label, so a
   // badge is never hidden if the two ever overlap.
   mountIndexBadges(svg, steps.map((s) => ({ x: s.x, y: y + 34 })), { tone: accent, r: 8 });
+  const stepXMarks = steps.map((s) => (s.directTier ? mountTierXBadge(svg, { r: 7 }) : null));
 
   return function update(phaseIndex) {
     setAttrs(fill, { width: widths[phaseIndex] });
@@ -3379,7 +3684,10 @@ function mountRoadmap(svg, accent, metrics = {}) {
       const isActive = activeSet.includes(i);
       const isDone = i < activeSet[0];
       setAttrs(n, { r: isActive ? 16 : 10, fill: isActive || isDone ? accent : dim, stroke: "none", "stroke-dasharray": null, opacity: isActive ? 1 : isDone ? 0.7 : 0.4 });
-      if (steps[i].directTier) applyDirectTier(n, steps[i].directTier, { opacity: isActive ? 0.85 : 0.5 });
+      if (steps[i].directTier) {
+        applyDirectTier(n, steps[i].directTier, { opacity: isActive ? 0.85 : 0.5 });
+        stepXMarks[i](steps[i].x, y, steps[i].directTier);
+      }
     });
     const chip = chipData[phaseIndex];
     if (chip) {
@@ -3406,7 +3714,9 @@ function mountRoadmap(svg, accent, metrics = {}) {
 const state = {
   mode: "trusted",
   chapters: [],
-  activeId: null
+  activeId: null,
+  compareOn: false,
+  compareCollapsed: false
 };
 
 const storyRoot = document.getElementById("story");
@@ -3414,6 +3724,14 @@ const dotsRoot = document.getElementById("progress-dots");
 const tooltip = document.getElementById("chart-tooltip");
 const modeBadge = document.getElementById("mode-badge");
 const toggleBtn = document.getElementById("toggle-mode-btn");
+const compareToggleBtn = document.getElementById("compare-toggle-btn");
+const compareCard = document.getElementById("compare-card");
+const compareCardCollapseBtn = document.getElementById("compare-card-collapse");
+const compareCardIndicator = document.getElementById("compare-card-indicator");
+const compareCardDot = document.getElementById("compare-card-dot");
+const compareCardChapter = document.getElementById("compare-card-chapter");
+const compareCardFact = document.getElementById("compare-card-fact");
+const compareCardIndicatorDot = document.getElementById("compare-card-indicator-dot");
 const topbarNameEl = document.getElementById("topbar-name");
 const subjectNameEl = document.getElementById("subject-name");
 const subjectTitleEl = document.getElementById("subject-title");
@@ -3457,6 +3775,16 @@ function renderChips(chips, note) {
     if (c.offChart) classes.push("chip-offchart");
     chip.className = classes.join(" ");
     if (c.tip) chip.setAttribute("data-tip", c.tip);
+    // Hard X-out badge: only for tiers that mean "not available" / "wrong"
+    // / "requires manual reconstruction" (red/grey) — never for yellow
+    // ("workable, just ungoverned"), which keeps only its tinted border.
+    if (c.directTier === "red" || c.directTier === "grey") {
+      const xBadge = document.createElement("span");
+      xBadge.className = "chip-x-badge";
+      xBadge.textContent = "✕";
+      xBadge.setAttribute("aria-hidden", "true");
+      chip.appendChild(xBadge);
+    }
     const label = document.createElement("span");
     label.className = "chip-label";
     if (c.marker != null) {
@@ -3487,6 +3815,31 @@ function renderChips(chips, note) {
   });
   row.appendChild(list);
   return row;
+}
+
+/* In-place paragraph strikethrough — the load-bearing-claim-level sibling
+   to the 5-row breakdown card below. A chapter's directMode.strikes (keyed
+   by phase index) and directMode.actionStrikes each list the exact
+   substring(s) of that phase's already-rendered body/action HTML that the
+   missing Knowledge Layer invalidates, plus which trust tier colors the
+   strike. Applied as a plain string replace over the authored HTML (body
+   text is first-party/authored, same trust boundary as the <strong>/<ul>
+   markup it already contains) so a struck phrase can land partly or fully
+   inside an existing <strong> span without any parsing. Deliberately not
+   "strike every red/grey fact" — chapters name only the 1-2 phrases per
+   phase that carry the specific invalidated number/claim, so a paragraph
+   never turns into a wall of struck-through text. */
+function applyStrikes(html, strikes) {
+  if (!html || !strikes || !strikes.length) return html;
+  let out = html;
+  strikes.forEach((entry) => {
+    const text = typeof entry === "string" ? entry : entry.text;
+    const tier = typeof entry === "string" ? null : entry.tier;
+    if (!text || !out.includes(text)) return;
+    const cls = tier ? ` class="strike-${tier}"` : "";
+    out = out.replace(text, `<s${cls}>${text}</s>`);
+  });
+  return out;
 }
 
 /* Direct-only breakdown card — the second half of the "See it without
@@ -3744,11 +4097,12 @@ function renderChapterMode(entry) {
   // comma-heavy sentence when a phase is really 3+ parallel facts. Using
   // innerHTML (not textContent) is what makes both possible; content is
   // first-party/authored, so sanitization isn't a concern here.
+  const strikes = state.mode === "direct" && dm ? dm.strikes : null;
   eff.phases.forEach((phase, i) => {
     const seg = document.createElement("span");
     seg.className = "seg";
     if (/<ul[\s>]/i.test(phase.body || "")) seg.classList.add("seg-block");
-    seg.innerHTML = phase.body;
+    seg.innerHTML = strikes ? applyStrikes(phase.body, strikes[String(i)]) : phase.body;
     entry.paragraphEl.appendChild(seg);
     if (i < eff.phases.length - 1) entry.paragraphEl.appendChild(document.createTextNode(" "));
   });
@@ -3758,8 +4112,13 @@ function renderChapterMode(entry) {
   // distinct, independently-targetable element rather than a second clause
   // buried inside the standfirst. Authored once in trusted data and shown
   // in both modes: the recommended action doesn't change based on whether
-  // the Knowledge Layer is on, only how much you'd trust the numbers behind it.
-  entry.actionEl.innerHTML = chapter.suggestedAction || "";
+  // the Knowledge Layer is on, only how much you'd trust the numbers behind it —
+  // except where the action's own premise assumed a since-invalidated
+  // Tableau-sourced fact (directMode.actionStrikes), in which case the
+  // specific dependent phrase(s) get struck in place, same as the paragraph.
+  entry.actionEl.innerHTML = strikes
+    ? applyStrikes(chapter.suggestedAction || "", dm.actionStrikes)
+    : chapter.suggestedAction || "";
 
   entry.breakdownEl.innerHTML = "";
   if (state.mode === "direct" && dm && dm.breakdown) {
@@ -3905,6 +4264,7 @@ function updateActiveChapter() {
     state.activeId = best.chapter.id;
     state.chapters.forEach((e) => e.dot.classList.toggle("active", e === best));
     setBackdropTheme(best.chapter.accent);
+    if (state.compareOn) renderCompareCard(best.chapter);
   }
 }
 
@@ -3951,6 +4311,64 @@ function setMode(mode) {
 }
 
 toggleBtn.addEventListener("click", () => setMode(state.mode === "trusted" ? "direct" : "trusted"));
+
+/* -------------------------------- Compare toggle ----------------------------
+   A second, independent control: unlike the dark-mode toggle above, this
+   never touches body.direct-mode or re-renders any chapter — it only shows
+   a small floating card that mirrors whichever chapter the same
+   IntersectionObserver-driven updateActiveChapter() already decided is
+   "active" for the progress dots. Reusing chapter.directMode (the same
+   data source as the full direct-only mode) rather than duplicating any
+   copy, condensed to the single "Effect here" row — the one line that most
+   directly answers "what would be wrong with this section right now
+   without Tableau" — falling back to "Missing" if a chapter has no effect
+   row, and finally to badgeDirect's plain-language summary. */
+const COMPARE_TIER_COLOR = { red: "#ff7a5c", grey: "#b7c0d1", yellow: "#e5ac4d", mixed: "#ff7a5c" };
+
+function renderCompareCard(chapter) {
+  if (!chapter || !compareCardChapter) return;
+  const dm = chapter.directMode;
+  const tier = (dm && dm.tier) || "yellow";
+  compareCardDot.style.background = COMPARE_TIER_COLOR[tier] || COMPARE_TIER_COLOR.yellow;
+  compareCardIndicatorDot.style.background = compareCardDot.style.background;
+  compareCardChapter.textContent = chapter.kicker || chapter.title || "";
+  const breakdown = (dm && dm.breakdown) || {};
+  const fact =
+    breakdown.effect ||
+    breakdown.missing ||
+    (dm && dm.badgeDirect ? dm.badgeDirect.replace(/^[^\w"]+/, "") : "") ||
+    "No Knowledge Layer signal for this section.";
+  compareCardFact.textContent = fact;
+}
+
+function updateCompareVisibility() {
+  const showCard = state.compareOn && !state.compareCollapsed;
+  const showIndicator = state.compareOn && state.compareCollapsed;
+  compareCard.classList.toggle("visible", showCard);
+  compareCard.setAttribute("aria-hidden", showCard ? "false" : "true");
+  compareCardIndicator.classList.toggle("visible", showIndicator);
+}
+
+compareToggleBtn.addEventListener("click", () => {
+  state.compareOn = !state.compareOn;
+  state.compareCollapsed = false;
+  compareToggleBtn.setAttribute("aria-pressed", String(state.compareOn));
+  updateCompareVisibility();
+  if (state.compareOn) {
+    const activeEntry = state.chapters.find((e) => e.chapter.id === state.activeId) || state.chapters[0];
+    if (activeEntry) renderCompareCard(activeEntry.chapter);
+  }
+});
+
+compareCardCollapseBtn.addEventListener("click", () => {
+  state.compareCollapsed = true;
+  updateCompareVisibility();
+});
+
+compareCardIndicator.addEventListener("click", () => {
+  state.compareCollapsed = false;
+  updateCompareVisibility();
+});
 
 /* Sticky header identifies the brief product itself ("what this artifact
    is"), not its subject — so its text is built from meta.fiscalPeriod

@@ -92,6 +92,14 @@
             "body": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind are both Slack-sourced. Salesforce contains zero record of either — a direct-only brief would say nothing about why August's progression quality matters."
           }
         },
+        "strikes": {
+          "1": [
+            { "text": "Burdick ($2.15M), Leonard ($1.87M), and Walcott ($1.83M)", "tier": "grey" }
+          ],
+          "2": [
+            { "text": "TMT's +1070% Y/Y Strat spike and Data Foundation's -48% Y/Y ENTR headwind", "tier": "red" }
+          ]
+        },
         "metrics": {
           "directTiers": {
             "c1": "grey",
@@ -267,6 +275,21 @@
             "body": "Other is a Tableau APM L1 residual bucket with no Salesforce field equivalent — the largest single Day-1 ACV line would not appear in a Salesforce-only query at all, let alone with the note that it likely needs Finplan normalization as a multi-cloud line."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "Total closed ACV of $7.07M", "tier": "grey" }
+          ],
+          "1": [
+            { "text": "Analytics' $115K, entirely CMRCL", "tier": "red" }
+          ],
+          "2": [
+            { "text": "the largest single Day-1 ACV line", "tier": "grey" }
+          ]
+        },
+        "actionStrikes": [
+          { "text": "$3.25M Other/ENTR line", "tier": "grey" },
+          { "text": "it's the single largest closed line", "tier": "grey" }
+        ],
         "metrics": {
           "subRings": {
             "0": {
@@ -627,6 +650,14 @@
             "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines. These are individually queryable straight from Org62 Opportunity records — the most Salesforce-friendly insight in this chapter."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "The Y/Y ENTR decline and Stage-filtered pipe view", "tier": "red" }
+          ],
+          "1": [
+            { "text": "closed-won ACV and open pipe both attributed to a named SE", "tier": "grey" }
+          ]
+        },
         "metrics": {
           "tips": {
             "0": "🔴 Direct mode: Data Foundation ENTR's -48% Y/Y comparison and Stage-filtered pipe view require the Tableau ACV RLS trend; Org62 alone has no rolled-up Y/Y ENTR metric with this definition.",
@@ -878,6 +909,18 @@
             "body": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage) are only visible as \"unmapped roll-ups\" because Tableau's Specialist and ACV datasets share one Cloud taxonomy. Org62 has no field marking a deal as unmapped — this whole category, and the coverage-gap warning it implies, would not exist."
           }
         },
+        "strikes": {
+          "1": [
+            { "text": "Mary Love's number", "tier": "grey" },
+            { "text": "Elizabeth Lawrence's specific low-coverage warning", "tier": "red" }
+          ],
+          "2": [
+            { "text": "Sales ($769.7M OP), Other ($308.3M OP), and Integration ($423.2M OP, with zero named-specialist coverage)", "tier": "red" }
+          ]
+        },
+        "actionStrikes": [
+          { "text": "right now her coverage gap is total", "tier": "red" }
+        ],
         "metrics": {
           "rows": {
             "0": {
@@ -1089,6 +1132,20 @@
             "body": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit are Slack-sourced. This is the starkest gap in the whole brief: four real signals, zero Salesforce equivalents."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "June's 10%-below-commit finish, Julie Nemirovsky's +145% Y/Y, and Danilo Bordini's +136% Y/Y", "tier": "red" }
+          ],
+          "1": [
+            { "text": "TMT's 974%-of-plan Strat performance, the Zayo and Databricks deal callouts, and the stated Q3 priorities (run rate, Core Clouds, pipe gen, Dreamforce)", "tier": "red" }
+          ],
+          "2": [
+            { "text": "Agentforce Co-Worker going live Aug 4, Rubrik's $5.67M renewal evaluating a pull to September, and MNW's $2.06M sub-org Commit", "tier": "red" }
+          ]
+        },
+        "actionStrikes": [
+          { "text": "Confirm with the MNW team this week whether Rubrik's $5.67M renewal is really pulling into September, before it quietly reshapes the forecast either way.", "tier": "red" }
+        ],
         "metrics": {
           "allWiped": true,
           "wipedBannerText": "∅ No Salesforce equivalent for any of these 4 signals",
@@ -1294,6 +1351,18 @@
             "body": "At $20.0M (Stage 05, Commit), Anthropic Headless remains the highest-urgency node in the scorecard — this specific deal-level read is one of the few numbers here Salesforce alone gets right, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "Paul Burdick's $2.15M \"top specialist\" line", "tier": "grey" }
+          ],
+          "1": [
+            { "text": "$112.4M and $198M", "tier": "red" }
+          ]
+        },
+        "actionStrikes": [
+          { "text": "FQ2's $198M finish", "tier": "red" },
+          { "text": "the $112.4M Day-1 anchor", "tier": "red" }
+        ],
         "metrics": {
           "points": {
             "0": {
@@ -1618,6 +1687,14 @@
             "body": "Four of the five remaining risks are plain Org62 queries (backloaded pipe, Green Dot, NVIDIA, prior-run validation) — but Elizabeth Lawrence's thin open-pipe risk needs the Tableau Specialist RLS join and would most likely not appear in a Salesforce-only register at all."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "the Slack-sourced ENTR dependency", "tier": "red" }
+          ],
+          "1": [
+            { "text": "Elizabeth Lawrence's thin open-pipe risk", "tier": "grey" }
+          ]
+        },
         "metrics": {
           "risks": {
             "0": {
@@ -1729,6 +1806,19 @@
             "body": "TMT's Strat spike and Data Foundation's ENTR recovery only read as \"two parallel Q3 narratives\" because every source speaks Tableau's business language. Strip that away and a Salesforce-only pass reports two disconnected numbers with no connecting logic."
           }
         },
+        "strikes": {
+          "0": [
+            { "text": "Closed ACV", "tier": "red" },
+            { "text": "Specialist coverage", "tier": "grey" },
+            { "text": "Slack framing", "tier": "red" }
+          ],
+          "1": [
+            { "text": "This coverage-gap insight", "tier": "grey" }
+          ]
+        },
+        "actionStrikes": [
+          { "text": "$423M unmapped open pipe", "tier": "grey" }
+        ],
         "metrics": {
           "sources": {
             "0": {
@@ -1838,6 +1928,12 @@
             "headline": "Steps 5–6 need reframing without Tableau",
             "body": "Steps 1 through 4 are individual Org62 deals — fully actionable as written. But \"ENTR Strat bets\" and \"TMT Strat vs. Data Foundation accounts\" are Tableau/Slack cloud-and-segment framing; without it, these two steps would need to be rebuilt around raw account lists, not semantic groupings."
           }
+        },
+        "strikes": {
+          "2": [
+            { "text": "\"ENTR Strat bets\"", "tier": "grey" },
+            { "text": "\"TMT Strat vs. Data Foundation accounts\"", "tier": "red" }
+          ]
         },
         "metrics": {
           "steps": {

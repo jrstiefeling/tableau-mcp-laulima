@@ -23,11 +23,28 @@
       </div>
       <div class="topbar-actions">
         <span id="mode-badge" class="mode-badge">Trusted · Tableau MCP</span>
+        <button id="compare-toggle-btn" class="compare-toggle-btn" type="button" aria-pressed="false">
+          <span class="compare-toggle-track"><span class="compare-toggle-knob"></span></span>
+          <span class="compare-toggle-label">Compare</span>
+        </button>
         <button id="toggle-mode-btn" class="ghost-btn" type="button">See it without Tableau's Knowledge Layer</button>
       </div>
     </header>
 
     <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
+
+    <aside id="compare-card" class="compare-card" aria-hidden="true">
+      <button id="compare-card-collapse" class="compare-card-collapse" type="button" aria-label="Collapse compare card">×</button>
+      <div class="compare-card-header">
+        <span class="compare-card-dot" id="compare-card-dot" aria-hidden="true"></span>
+        <span class="compare-card-eyebrow">Without Tableau</span>
+      </div>
+      <p class="compare-card-chapter" id="compare-card-chapter"></p>
+      <p class="compare-card-fact" id="compare-card-fact"></p>
+    </aside>
+    <button id="compare-card-indicator" class="compare-card-indicator" type="button" aria-label="Expand compare card">
+      <span class="compare-card-indicator-dot" id="compare-card-indicator-dot" aria-hidden="true"></span>
+    </button>
 
     <main>
       <section class="hero">

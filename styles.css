@@ -144,6 +144,219 @@ body {
   transform: translateY(-1px);
 }
 
+/* Compare toggle — a small, persistent switch living in the topbar next to
+   the full dark-mode button, deliberately independent of it. Turning this
+   on does NOT touch body.direct-mode/the light/dark theme; it only starts
+   driving the floating .compare-card below off the same active-chapter
+   tracking that feeds the progress dots. The two controls are meant to be
+   used in any combination (see toggleCompare/toggleMode in app.js), so
+   neither one's markup or styling reaches into the other's state. */
+.compare-toggle-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  padding: 0.3rem 0.2rem;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.compare-toggle-btn:hover {
+  color: var(--ink);
+}
+
+.compare-toggle-track {
+  position: relative;
+  width: 30px;
+  height: 17px;
+  border-radius: 100px;
+  background: var(--line);
+  transition: background 0.3s ease;
+  flex-shrink: 0;
+}
+
+.compare-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--paper-raised);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 0.25s var(--ease);
+}
+
+.compare-toggle-btn[aria-pressed="true"] .compare-toggle-track {
+  background: var(--accent);
+}
+
+.compare-toggle-btn[aria-pressed="true"] .compare-toggle-knob {
+  transform: translateX(13px);
+}
+
+.compare-toggle-btn[aria-pressed="true"] .compare-toggle-label {
+  color: var(--ink);
+}
+
+/* ---------------- Compare card (scroll-synced "what's wrong" panel) ----------------
+   Fixed bottom-right, well clear of the vertical progress-dot rail. Sized
+   as a small card, not a sidebar — condensed to a tier dot + chapter name
+   + one fact line, because the whole point (per product direction) is a
+   side-by-side glance while staying in the light/trusted reading feed, not
+   a second thing competing for sustained attention. Collapses to a tiny
+   dot-only indicator (.compare-card-indicator) rather than fully
+   disappearing, so re-expanding doesn't require hunting back up to the
+   topbar switch. */
+.compare-card {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  width: 240px;
+  max-width: calc(100vw - 24px);
+  padding: 0.65rem 0.8rem 0.7rem;
+  border-radius: 12px;
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transform: translateY(10px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), background-color 0.55s var(--ease), border-color 0.55s var(--ease);
+}
+
+.compare-card.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.compare-card-collapse {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.compare-card-collapse:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+.compare-card-header {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 1.1rem 0.3rem 0;
+}
+
+.compare-card-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  background: var(--accent);
+  transition: background 0.3s ease;
+}
+
+.compare-card-eyebrow {
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.compare-card-chapter {
+  margin: 0 0 0.18rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.compare-card-fact {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.42;
+  color: var(--ink-soft);
+}
+
+.compare-card-indicator {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 50;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--paper-raised);
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  opacity: 0;
+  transform: scale(0.85);
+  pointer-events: none;
+  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.55s var(--ease), border-color 0.55s var(--ease);
+}
+
+.compare-card-indicator.visible {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+.compare-card-indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  transition: background 0.3s ease;
+}
+
+@media (max-width: 480px) {
+  .compare-toggle-label {
+    display: none;
+  }
+  .compare-toggle-btn {
+    gap: 0;
+    padding: 0.3rem;
+  }
+  .compare-card {
+    right: 10px;
+    bottom: 10px;
+    width: 210px;
+    max-width: calc(100vw - 20px);
+    padding: 0.55rem 0.7rem 0.6rem;
+  }
+  .compare-card-indicator {
+    right: 10px;
+    bottom: 10px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
 /* ---------------- Progress dots ---------------- */
 
 .progress-dots {
@@ -663,6 +876,26 @@ body {
   transition: cx 0.4s var(--ease), cy 0.4s var(--ease), fill 0.35s ease, opacity 0.35s ease;
 }
 
+/* Hard X-out badge overlaid on a primary label or shape when its underlying
+   value is red/grey tier (see mountPrimaryLabel + mountTierXBadge in
+   app.js). Never rendered for yellow tier — that's "workable, just
+   ungoverned" and keeps only its recolor. Transitions on opacity/position
+   so the badge glides with its label instead of popping between phases. */
+.primary-label-x,
+.tier-x-badge {
+  transition: opacity 0.3s ease;
+}
+
+.primary-label-x circle,
+.tier-x-badge circle {
+  transition: cx 0.4s var(--ease), cy 0.4s var(--ease), stroke 0.35s ease;
+}
+
+.primary-label-x line,
+.tier-x-badge line {
+  transition: x1 0.4s var(--ease), y1 0.4s var(--ease), x2 0.4s var(--ease), y2 0.4s var(--ease), stroke 0.35s ease;
+}
+
 /* Idle "breathing" pulse on the chart's hero shape once auto-play settles,
    so sections don't feel completely static after they've revealed. */
 .chart-hero {
@@ -713,6 +946,7 @@ body {
 }
 
 .chip {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.15rem;
@@ -723,6 +957,38 @@ body {
   min-width: 108px;
   max-width: 210px;
   transition: border-color 0.3s ease, background 0.3s ease, color 0.3s ease;
+}
+
+/* Hard X-out badge — pinned to a red/grey-tier chip's corner (see app.js
+   renderChips). Deliberately never added for yellow-tier chips: those stay
+   "workable, just ungoverned," signaled only by their existing tinted
+   border/value, not a strike. A literal ✕ (not just a recolor) is the
+   point — the metric behind this chip isn't just untrusted, it's gone or
+   wrong without Tableau's Knowledge Layer. */
+.chip-x-badge {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: 800;
+  line-height: 1;
+  background: #1b1d27;
+  border: 1.4px solid currentColor;
+  box-shadow: 0 0 0 2px var(--paper-raised);
+}
+
+.chip.tier-red .chip-x-badge {
+  color: #ff8a68;
+}
+
+.chip.tier-grey .chip-x-badge {
+  color: #b7c0d1;
 }
 
 .chip[data-tip] {
@@ -1025,6 +1291,29 @@ body {
   font-weight: 500;
   line-height: 1.48;
   color: var(--ink);
+}
+
+/* Direct-mode claim strikethrough (see applyStrikes in app.js) — struck
+   phrases are tinted in their own tier color rather than a flat red, so a
+   grey ("would require manual reconstruction") strike reads visually
+   distinct from a red ("wrong/unavailable") one, matching the same
+   red/grey vocabulary used everywhere else in direct mode. Only active
+   inside .direct-mode: in the trusted feed these spans are never created,
+   so normal paragraphs are unaffected. */
+.direct-mode .detail-paragraph s,
+.direct-mode .action-text s {
+  text-decoration-thickness: 1.5px;
+  text-decoration-skip-ink: none;
+}
+
+.direct-mode s.strike-red {
+  color: color-mix(in srgb, #ff7a5c 82%, var(--ink-soft));
+  text-decoration-color: color-mix(in srgb, #ff7a5c 75%, transparent);
+}
+
+.direct-mode s.strike-grey {
+  color: color-mix(in srgb, #b7c0d1 75%, var(--ink-soft));
+  text-decoration-color: color-mix(in srgb, #b7c0d1 80%, transparent);
 }
 
 /* Direct-only breakdown card — the structured "what breaks, why, and what
