@@ -564,10 +564,10 @@ body {
 
 .chapter {
   position: relative;
-  min-height: 96vh;
+  min-height: 94vh;
   display: flex;
   align-items: center;
-  padding: 7vh 0;
+  padding: 4.5vh 0;
 }
 
 .chapter-stage {
@@ -578,7 +578,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding: 2rem 1.5rem;
+  padding: 1.4rem 1.5rem;
 }
 
 .chapter-backdrop {
@@ -633,10 +633,10 @@ body {
 
 .chapter-title {
   font-family: var(--font-display);
-  font-size: clamp(1.4rem, 2.6vw, 1.95rem);
+  font-size: clamp(1.32rem, 2.4vw, 1.8rem);
   font-weight: 600;
   text-align: center;
-  margin: 0 0 1.6rem;
+  margin: 0 0 1.1rem;
   max-width: 34ch;
   opacity: 0;
   transform: translateY(10px);
@@ -651,7 +651,7 @@ body {
 .chapter-columns {
   display: flex;
   align-items: center;
-  gap: 2.75rem;
+  gap: 2.25rem;
   width: 100%;
 }
 
@@ -666,13 +666,13 @@ body {
    right-hand column. */
 .chart-caption {
   width: 100%;
-  max-width: 620px;
-  margin: 0 auto 0.65rem;
+  max-width: 540px;
+  margin: 0 auto 0.5rem;
   text-align: center;
   font-family: var(--font-display);
   font-weight: 600;
   font-style: italic;
-  font-size: 0.92rem;
+  font-size: 0.88rem;
   color: var(--ink-soft);
   min-height: 1.3em;
   transition: color 0.55s var(--ease);
@@ -691,7 +691,7 @@ body {
 
 .chart-viewport svg {
   width: 100%;
-  max-width: 620px;
+  max-width: 540px;
   height: auto;
   overflow: visible;
 }
@@ -922,9 +922,9 @@ body {
    the original brief's numbers without lengthening the flowing paragraph. */
 
 .chart-chips {
-  margin-top: 1.1rem;
+  margin-top: 0.8rem;
   width: 100%;
-  max-width: 620px;
+  max-width: 540px;
 }
 
 .chart-chips-note {
@@ -993,6 +993,28 @@ body {
 
 .chip[data-tip] {
   cursor: help;
+}
+
+/* "+N more" chip-density toggle (see splitChipsForDensity in app.js) —
+   dashed and text-only so it visually reads as "more exists here," not as
+   another fact-bearing chip competing with the real ones. */
+.chip-more {
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink-soft);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.02em;
+  border-style: dashed;
+  background: transparent;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.55s var(--ease);
+}
+
+.chip-more:hover {
+  color: var(--ink);
+  border-color: var(--ink-soft);
 }
 
 .chip-label {
@@ -1106,67 +1128,100 @@ body {
   transform: translateX(0);
 }
 
-/* Executive-summary "standfirst" — a short, IMPOSSIBLE-TO-MISS lede that
-   primes the reader before the phase-0 headline/detail unfolds. Styled as
-   a distinct tinted card (not just an italic line) — accent-colored left
-   rule, background tint, a bold eyebrow with an icon, and noticeably
-   larger type than the body paragraph below it — so a first-glance scan
-   of the page catches it even without reading closely. */
-.detail-standfirst {
-  margin: 0 0 1.35rem;
-  padding: 0.85rem 1rem 0.9rem 1.1rem;
-  border-radius: 10px;
-  border-left: 4px solid var(--chapter-accent, var(--accent));
-  background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 9%, var(--paper-raised));
-  transition: var(--theme-transition);
-}
-
-.standfirst-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--chapter-accent, var(--accent));
-  margin-bottom: 0.4rem;
-}
-
-.standfirst-eyebrow::before {
-  content: "✺";
-  font-size: 0.85rem;
-  line-height: 1;
-}
-
-.standfirst-text {
-  margin: 0;
-  font-family: var(--font-display);
-  font-style: italic;
-  font-weight: 600;
-  font-size: 1.16rem;
-  line-height: 1.45;
-  color: var(--ink);
-  transition: color 0.55s var(--ease);
-}
-
+/* Quick-take headline — the phase-0 headline restated in display type,
+   bridging the chart-forward chapter title above and the flowing prose
+   below. Tightened (smaller size, no border-bottom) versus its original
+   treatment so it reads as a lightweight bridge, not a fourth full
+   headline competing with the chapter title and the paragraph's own bold
+   lede for the same "this is the takeaway" role. */
 .detail-brief {
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.28rem;
   font-weight: 600;
-  line-height: 1.3;
-  margin: 0 0 1.15rem;
-  padding-bottom: 1.15rem;
-  border-bottom: 1px solid var(--line);
-  transition: border-color 0.55s var(--ease), color 0.55s var(--ease);
+  line-height: 1.28;
+  margin: 0 0 0.65rem;
 }
 
+/* One flowing text block instead of three separate bordered/tinted UI
+   cards (a boxed "In short" standfirst above, the prose, and a boxed
+   "Suggested action" card below — see renderChapterMode in app.js). The
+   lede and the action are now typographic roles inside this SAME
+   paragraph rather than separate DOM chrome: bold ink for the opening "so
+   what" sentence, plain for the narrative, italic + accent + arrow for
+   the closing recommended action. Removing the two boxes' borders,
+   backgrounds, and independent margins is most of this section's
+   reclaimed vertical space. */
 .detail-paragraph {
   margin: 0;
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--ink-soft);
-  line-height: 1.75;
+  line-height: 1.68;
   transition: color 0.55s var(--ease);
+}
+
+.lede-inline {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Closing "suggested action" sentence — same paragraph, distinct role:
+   italic + accent-tinted + a small inline → marker, so it still reads as
+   a deliberate "here's the move" beat without needing its own card. */
+.action-inline {
+  font-style: italic;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 68%, var(--ink));
+}
+
+.action-inline::before {
+  content: "→ ";
+  font-style: normal;
+  font-weight: 800;
+}
+
+/* Progressive-disclosure clamp — only engages when a chapter's merged
+   lede + narrative + action genuinely overflows a one-screen-friendly
+   height (see setupReadMore in app.js, which measures real content height
+   and only adds .clamped + reveals the button when needed). Short
+   chapters never show this at all. */
+.paragraph-shell {
+  position: relative;
+}
+
+.paragraph-shell.clamped {
+  max-height: 15.5rem;
+  overflow: hidden;
+}
+
+.paragraph-shell.clamped::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.4rem;
+  background: linear-gradient(to bottom, transparent, var(--paper) 85%);
+  pointer-events: none;
+  transition: background 0.55s var(--ease);
+}
+
+.read-more-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 80%, var(--ink));
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.read-more-btn:hover {
+  text-decoration: underline;
 }
 
 .detail-paragraph .seg {
@@ -1253,55 +1308,16 @@ body {
   }
 }
 
-/* Suggested Action — one crisp, concrete next step per chapter (see
-   chapter.suggestedAction in data/brief.json). Deliberately its own small,
-   clearly-labeled slot rather than folded into the "In short" standfirst
-   above: keeping insight (what happened) and action (what to do about it)
-   as visually distinct components means either can be restyled later
-   (e.g. a future strikethrough/compare treatment) without the two
-   fighting for the same box. Compact, single accent-tinted rule on the
-   left — same restrained language as .detail-standfirst but visually
-   quieter, so it reads as a follow-through beat, not a second headline. */
-.suggested-action {
-  margin: 1.1rem 0 0;
-  padding: 0.6rem 0.85rem 0.65rem;
-  border-radius: 10px;
-  border-left: 3px solid color-mix(in srgb, var(--chapter-accent, var(--accent)) 65%, transparent);
-  background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 5%, var(--paper-raised));
-  transition: var(--theme-transition);
-}
-
-.action-label {
-  display: block;
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 70%, var(--ink-soft));
-  margin-bottom: 0.22rem;
-}
-
-.action-label::before {
-  content: "→ ";
-}
-
-.action-text {
-  margin: 0;
-  font-size: 0.86rem;
-  font-weight: 500;
-  line-height: 1.48;
-  color: var(--ink);
-}
-
 /* Direct-mode claim strikethrough (see applyStrikes in app.js) — struck
    phrases are tinted in their own tier color rather than a flat red, so a
    grey ("would require manual reconstruction") strike reads visually
    distinct from a red ("wrong/unavailable") one, matching the same
    red/grey vocabulary used everywhere else in direct mode. Only active
    inside .direct-mode: in the trusted feed these spans are never created,
-   so normal paragraphs are unaffected. */
-.direct-mode .detail-paragraph s,
-.direct-mode .action-text s {
+   so normal paragraphs are unaffected. Now covers the action-inline
+   sentence too, since it lives inside .detail-paragraph rather than its
+   own separate element. */
+.direct-mode .detail-paragraph s {
   text-decoration-thickness: 1.5px;
   text-decoration-skip-ink: none;
 }
@@ -1391,7 +1407,7 @@ body.direct-mode .direct-breakdown {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 1.4rem;
+  margin-top: 0.9rem;
   gap: 0.75rem;
 }
 
@@ -1705,12 +1721,6 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
   }
   .db-text {
     font-size: 0.74rem;
-  }
-  .suggested-action {
-    padding: 0.55rem 0.7rem 0.6rem;
-  }
-  .action-text {
-    font-size: 0.82rem;
   }
   .subject-intro {
     justify-content: flex-start;

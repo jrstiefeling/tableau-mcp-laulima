@@ -2622,7 +2622,7 @@ function mountRadialRings(svg, accent, metrics = {}) {
     const rad = ((deg - 90) * Math.PI) / 180;
     const tx = cx + tickR * Math.cos(rad);
     const ty = cy + tickR * Math.sin(rad);
-    const tick = svgEl("text", { class: "shape-static", x: tx, y: ty + 3.5, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.75 });
+    const tick = svgEl("text", { class: "shape-static", x: tx, y: ty + 3.5, "text-anchor": "middle", "font-size": 8, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.5 });
     tick.textContent = `${i * 25}%`;
     svg.appendChild(tick);
   });
@@ -2727,7 +2727,7 @@ function mountLollipop(svg, accent, metrics = {}) {
   for (let v = axisStep; v <= maxScale; v += axisStep) {
     const gy = baseline - scaleH(v);
     svg.appendChild(svgEl("line", { class: "shape-static", x1: leftX - 6, y1: gy, x2: rightX + 6, y2: gy, stroke: "#efece4", "stroke-width": 1 }));
-    const gl = svgEl("text", { class: "shape-static", x: leftX - 14, y: gy + 3.5, "text-anchor": "end", "font-size": 9.5, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    const gl = svgEl("text", { class: "shape-static", x: leftX - 14, y: gy + 3.5, "text-anchor": "end", "font-size": 9.5, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7 });
     gl.textContent = `$${v}M`;
     svg.appendChild(gl);
   }
@@ -2983,7 +2983,7 @@ function mountDumbbell(svg, accent, metrics = {}) {
   for (let v = 0; v <= maxScale + 0.01; v += axisStep) {
     const gx = valueToX(v);
     svg.appendChild(svgEl("line", { class: "shape-static", x1: gx, y1: yTop - 14, x2: gx, y2: yBottom + 8, stroke: "#efece4", "stroke-width": 1 }));
-    const gl = svgEl("text", { class: "shape-static", x: gx, y: yTop - 20, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    const gl = svgEl("text", { class: "shape-static", x: gx, y: yTop - 20, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7 });
     gl.textContent = `$${v % 1 === 0 ? v : v.toFixed(1)}M`;
     svg.appendChild(gl);
   }
@@ -3222,7 +3222,7 @@ function mountScaleBullet(svg, accent, metrics = {}) {
     if (v > scaleMax + 1) return;
     const tx = valueToX(v);
     svg.appendChild(svgEl("line", { class: "shape-static", x1: tx, y1: y - 6, x2: tx, y2: y + 6, stroke: "#c9cee0", "stroke-width": 1.4 }));
-    const tl = svgEl("text", { class: "shape-static", x: tx, y: y + 22, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    const tl = svgEl("text", { class: "shape-static", x: tx, y: y + 22, "text-anchor": "middle", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7 });
     tl.textContent = `$${v}M`;
     svg.appendChild(tl);
   });
@@ -3378,7 +3378,7 @@ function mountLadder(svg, accent, metrics = {}) {
     if (v > maxVal + 0.5) return;
     const gy = baseline - scaleH(v);
     svg.appendChild(svgEl("line", { class: "shape-static", x1: 70, y1: gy, x2: 712, y2: gy, stroke: "#f0eee7", "stroke-width": 1 }));
-    const gl = svgEl("text", { class: "shape-static", x: 62, y: gy + 3.5, "text-anchor": "end", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600 });
+    const gl = svgEl("text", { class: "shape-static", x: 62, y: gy + 3.5, "text-anchor": "end", "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7 });
     gl.textContent = `$${v}M`;
     svg.appendChild(gl);
   });
@@ -3461,13 +3461,13 @@ function mountMatrix(svg, accent, metrics = {}) {
   ["Low", "Med", "High"].forEach((word, i) => {
     svg.appendChild(svgEl("text", {
       class: "shape-static", x: x0 - 10, y: y0 + h - (h / 3) * i - (h / 6), "text-anchor": "end",
-      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600
+      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7
     })).textContent = word;
   });
   ["Low", "Med", "High"].forEach((word, i) => {
     svg.appendChild(svgEl("text", {
       class: "shape-static", x: x0 + (w / 3) * i + (w / 6), y: y0 + h + 16, "text-anchor": "middle",
-      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600
+      "font-size": 9, fill: "#9aa6b2", "font-family": "Inter, sans-serif", "font-weight": 600, opacity: 0.7
     })).textContent = word;
   });
 
@@ -3757,6 +3757,79 @@ const EASE_VARIANTS = [
      simply aren't part of what's drawn above (a different aggregation,
      a different chart's figure, etc.) — dashed/muted styling plus a
      small "↗" cue makes that explicit instead of leaving it to guesswork. */
+function buildChipEl(c) {
+  const chip = document.createElement("span");
+  const classes = ["chip"];
+  if (c.directTier) classes.push(`tier-${c.directTier}`);
+  if (c.offChart) classes.push("chip-offchart");
+  chip.className = classes.join(" ");
+  if (c.tip) chip.setAttribute("data-tip", c.tip);
+  // Hard X-out badge: only for tiers that mean "not available" / "wrong"
+  // / "requires manual reconstruction" (red/grey) — never for yellow
+  // ("workable, just ungoverned"), which keeps only its tinted border.
+  if (c.directTier === "red" || c.directTier === "grey") {
+    const xBadge = document.createElement("span");
+    xBadge.className = "chip-x-badge";
+    xBadge.textContent = "✕";
+    xBadge.setAttribute("aria-hidden", "true");
+    chip.appendChild(xBadge);
+  }
+  const label = document.createElement("span");
+  label.className = "chip-label";
+  if (c.marker != null) {
+    const marker = document.createElement("span");
+    marker.className = "chip-marker";
+    marker.textContent = c.marker;
+    label.appendChild(marker);
+  }
+  label.appendChild(document.createTextNode(c.label));
+  const value = document.createElement("span");
+  value.className = "chip-value";
+  value.textContent = c.value;
+  chip.appendChild(label);
+  chip.appendChild(value);
+  // Optional secondary line — for chips whose real content is two
+  // distinct facts (a dollar figure plus the deal/name it belongs to,
+  // or two combined numbers) rather than one, so that combination
+  // renders as a clearly separated sub-line instead of one crammed
+  // "$25.0M · DoorDash + Green Dot"-style string with no room to wrap
+  // cleanly at narrow widths.
+  if (c.detail) {
+    const detail = document.createElement("span");
+    detail.className = "chip-detail";
+    detail.textContent = c.detail;
+    chip.appendChild(detail);
+  }
+  return chip;
+}
+
+/* Chip-row density control — a chapter that has grown to 4+ supplementary
+   rows (e.g. Q1's 6-way CMRCL breakdown, Q4's 7 book-wide roll-ups, the
+   KPI scorecard's 8 "related figures from elsewhere" chips) no longer
+   dumps all of them on-canvas: only the chips that are load-bearing for
+   reading the chart stay always-visible, everything else collapses behind
+   a compact "+N more" toggle so a first glance never requires scrolling
+   past a wall of chip rows to reach the narrative text. "Load-bearing"
+   here means: tied to a numbered badge drawn on the chart itself (marker
+   != null — hiding those would break the chip↔shape correspondence the
+   numbered-badge system depends on), or, for chip sets with no markers at
+   all, simply the first couple of entries (chip arrays are authored
+   largest/most-important first, e.g. Q1's CMRCL rows are already sorted
+   descending by value). */
+function splitChipsForDensity(chips) {
+  const hasMarker = chips.some((c) => c.marker != null && c.marker !== "");
+  if (hasMarker) {
+    return {
+      visible: chips.filter((c) => c.marker != null && c.marker !== ""),
+      hidden: chips.filter((c) => !(c.marker != null && c.marker !== ""))
+    };
+  }
+  if (chips.length > 4) {
+    return { visible: chips.slice(0, 2), hidden: chips.slice(2) };
+  }
+  return { visible: chips, hidden: [] };
+}
+
 function renderChips(chips, note) {
   const row = document.createElement("div");
   row.className = "chart-chips";
@@ -3768,51 +3841,33 @@ function renderChips(chips, note) {
   }
   const list = document.createElement("div");
   list.className = "chart-chips-list";
-  chips.forEach((c) => {
-    const chip = document.createElement("span");
-    const classes = ["chip"];
-    if (c.directTier) classes.push(`tier-${c.directTier}`);
-    if (c.offChart) classes.push("chip-offchart");
-    chip.className = classes.join(" ");
-    if (c.tip) chip.setAttribute("data-tip", c.tip);
-    // Hard X-out badge: only for tiers that mean "not available" / "wrong"
-    // / "requires manual reconstruction" (red/grey) — never for yellow
-    // ("workable, just ungoverned"), which keeps only its tinted border.
-    if (c.directTier === "red" || c.directTier === "grey") {
-      const xBadge = document.createElement("span");
-      xBadge.className = "chip-x-badge";
-      xBadge.textContent = "✕";
-      xBadge.setAttribute("aria-hidden", "true");
-      chip.appendChild(xBadge);
-    }
-    const label = document.createElement("span");
-    label.className = "chip-label";
-    if (c.marker != null) {
-      const marker = document.createElement("span");
-      marker.className = "chip-marker";
-      marker.textContent = c.marker;
-      label.appendChild(marker);
-    }
-    label.appendChild(document.createTextNode(c.label));
-    const value = document.createElement("span");
-    value.className = "chip-value";
-    value.textContent = c.value;
-    chip.appendChild(label);
-    chip.appendChild(value);
-    // Optional secondary line — for chips whose real content is two
-    // distinct facts (a dollar figure plus the deal/name it belongs to,
-    // or two combined numbers) rather than one, so that combination
-    // renders as a clearly separated sub-line instead of one crammed
-    // "$25.0M · DoorDash + Green Dot"-style string with no room to wrap
-    // cleanly at narrow widths.
-    if (c.detail) {
-      const detail = document.createElement("span");
-      detail.className = "chip-detail";
-      detail.textContent = c.detail;
-      chip.appendChild(detail);
-    }
-    list.appendChild(chip);
-  });
+
+  const { visible, hidden } = splitChipsForDensity(chips);
+  visible.forEach((c) => list.appendChild(buildChipEl(c)));
+
+  if (hidden.length) {
+    let expanded = false;
+    const moreBtn = document.createElement("button");
+    moreBtn.type = "button";
+    moreBtn.className = "chip chip-more";
+    moreBtn.textContent = `+${hidden.length} more`;
+    moreBtn.addEventListener("click", () => {
+      expanded = !expanded;
+      if (expanded) {
+        hidden.forEach((c) => {
+          const el = buildChipEl(c);
+          el.classList.add("chip-extra");
+          list.insertBefore(el, moreBtn);
+        });
+        moreBtn.textContent = "Show less";
+      } else {
+        list.querySelectorAll(".chip-extra").forEach((el) => el.remove());
+        moreBtn.textContent = `+${hidden.length} more`;
+      }
+    });
+    list.appendChild(moreBtn);
+  }
+
   row.appendChild(list);
   return row;
 }
@@ -3979,10 +4034,11 @@ function buildChapters(chapters) {
     const detailCol = document.createElement("div");
     detailCol.className = "detail-col";
     detailCol.innerHTML = `
-      <div class="detail-standfirst"><span class="standfirst-eyebrow">In short</span><p class="standfirst-text"></p></div>
       <p class="detail-brief"></p>
-      <p class="detail-paragraph"></p>
-      <div class="suggested-action"><span class="action-label">Suggested action</span><p class="action-text"></p></div>
+      <div class="paragraph-shell">
+        <p class="detail-paragraph"></p>
+      </div>
+      <button class="read-more-btn" type="button" hidden>Read more <span aria-hidden="true">↓</span></button>
       <div class="direct-breakdown"></div>
       <div class="detail-meta"><div class="phase-track"><div class="phase-fill"></div></div></div>
     `;
@@ -4019,10 +4075,10 @@ function buildChapters(chapters) {
       chartCol,
       captionEl: caption,
       chipsContainer: null,
-      standfirstEl: detailCol.querySelector(".standfirst-text"),
       detailBriefEl: detailCol.querySelector(".detail-brief"),
+      paragraphShellEl: detailCol.querySelector(".paragraph-shell"),
       paragraphEl: detailCol.querySelector(".detail-paragraph"),
-      actionEl: detailCol.querySelector(".suggested-action .action-text"),
+      readMoreBtn: detailCol.querySelector(".read-more-btn"),
       breakdownEl: detailCol.querySelector(".direct-breakdown"),
       fillEl: detailCol.querySelector(".phase-fill"),
       dot,
@@ -4030,8 +4086,20 @@ function buildChapters(chapters) {
       phase: 0,
       breathing: false,
       hasEntered: false,
-      ratio: 0
+      ratio: 0,
+      expanded: false
     };
+    // Read-more affordance for the merged lede/narrative/action paragraph
+    // (see setupReadMore) — bound once here rather than inside
+    // renderChapterMode, since that function reruns on every mode toggle
+    // and would otherwise stack duplicate listeners on the same button.
+    entry.readMoreBtn.addEventListener("click", () => {
+      entry.expanded = !entry.expanded;
+      entry.paragraphShellEl.classList.toggle("clamped", !entry.expanded);
+      entry.readMoreBtn.innerHTML = entry.expanded
+        ? 'Show less <span aria-hidden="true">↑</span>'
+        : 'Read more <span aria-hidden="true">↓</span>';
+    });
     state.chapters.push(entry);
     renderChapterMode(entry);
   });
@@ -4043,6 +4111,32 @@ function buildChapters(chapters) {
    CSS filter), the supplementary chips, the headline/paragraph copy, the
    direct-mode note, and the per-chapter trust badge. Called once at build
    time (trusted mode) and again for every chapter whenever setMode() runs. */
+/* Progressive-disclosure clamp for the merged lede/narrative/action
+   paragraph (see renderChapterMode). Most chapters' merged text fits
+   comfortably without a clamp — those never show the affordance at all.
+   Only a chapter whose combined lede + phase prose + action genuinely
+   overflows a ~one-screen-friendly height gets the fade + "Read more"
+   toggle, so length control is automatic/content-driven rather than a
+   fixed rule applied uniformly regardless of how much a chapter actually
+   has to say. Re-run on every renderChapterMode call (mode toggle changes
+   the lede/body text length), always resetting to collapsed first. */
+function setupReadMore(entry) {
+  entry.expanded = false;
+  entry.readMoreBtn.hidden = true;
+  entry.readMoreBtn.innerHTML = 'Read more <span aria-hidden="true">↓</span>';
+  entry.paragraphShellEl.classList.remove("clamped");
+  requestAnimationFrame(() => {
+    entry.paragraphShellEl.classList.add("clamped");
+    const full = entry.paragraphEl.scrollHeight;
+    const visible = entry.paragraphShellEl.clientHeight;
+    if (full > visible + 4) {
+      entry.readMoreBtn.hidden = false;
+    } else {
+      entry.paragraphShellEl.classList.remove("clamped");
+    }
+  });
+}
+
 function renderChapterMode(entry) {
   const chapter = entry.chapter;
   const eff = buildEffectiveChapter(chapter, state.mode);
@@ -4081,16 +4175,27 @@ function renderChapterMode(entry) {
 
   const dm = chapter.directMode;
 
-  // "So what" standfirst — a one-sentence lede that primes the reader
-  // before the phase-0 headline/detail unfolds. Trusted mode uses the
-  // chapter's authored standfirst; direct mode reuses the same dm.note
-  // already written for the info-panel/notes strip rather than inventing
-  // a third near-duplicate summary of the same governance framing.
-  entry.standfirstEl.textContent =
-    state.mode === "direct" && dm && dm.note ? dm.note : chapter.standfirst || "";
-
   entry.detailBriefEl.innerHTML = eff.phases[0].headline;
   entry.paragraphEl.innerHTML = "";
+
+  // One flowing text block instead of three separate bordered chrome
+  // pieces (a boxed "In short" standfirst above, the phase prose, and a
+  // boxed "Suggested action" card below). The lede and the action are now
+  // typographic roles inside the SAME paragraph — bold/ink for the lede,
+  // plain for the narrative, italic+accent+arrow for the action — so the
+  // section reads as one cohesive piece of prose with internal hierarchy,
+  // not three disconnected UI cards competing for attention and vertical
+  // space. Trusted mode uses the chapter's authored standfirst as the
+  // lede; direct mode reuses the same dm.note already written for the
+  // info-panel rather than inventing a third near-duplicate summary.
+  const leadText = state.mode === "direct" && dm && dm.note ? dm.note : chapter.standfirst || "";
+  if (leadText) {
+    const lede = document.createElement("span");
+    lede.className = "lede-inline";
+    lede.textContent = `${leadText} `;
+    entry.paragraphEl.appendChild(lede);
+  }
+
   // Body text is authored as first-party HTML (see data/brief.json): a
   // <strong> around the single most load-bearing number/claim per phase,
   // and occasionally a small <ul class="detail-list"> in place of a
@@ -4107,23 +4212,33 @@ function renderChapterMode(entry) {
     if (i < eff.phases.length - 1) entry.paragraphEl.appendChild(document.createTextNode(" "));
   });
 
-  // Suggested Action — one crisp, concrete next step per chapter, kept in
-  // its own labeled slot (not folded into "In short") so it stays a
-  // distinct, independently-targetable element rather than a second clause
-  // buried inside the standfirst. Authored once in trusted data and shown
-  // in both modes: the recommended action doesn't change based on whether
-  // the Knowledge Layer is on, only how much you'd trust the numbers behind it —
-  // except where the action's own premise assumed a since-invalidated
-  // Tableau-sourced fact (directMode.actionStrikes), in which case the
-  // specific dependent phrase(s) get struck in place, same as the paragraph.
-  entry.actionEl.innerHTML = strikes
+  // Suggested Action — still one crisp, concrete next step per chapter,
+  // authored once in trusted data and shown in both modes (the recommended
+  // action doesn't change based on whether the Knowledge Layer is on, only
+  // how much you'd trust the numbers behind it) — except where the
+  // action's own premise assumed a since-invalidated Tableau-sourced fact
+  // (directMode.actionStrikes), in which case the specific dependent
+  // phrase(s) get struck in place, same as the paragraph. Now rendered as
+  // the paragraph's own closing sentence (italic, accent-colored, →
+  // marker) instead of a separate bordered card, so it always reads as
+  // part of the same thought instead of a follow-up UI element.
+  const actionText = strikes
     ? applyStrikes(chapter.suggestedAction || "", dm.actionStrikes)
     : chapter.suggestedAction || "";
+  if (actionText) {
+    entry.paragraphEl.appendChild(document.createTextNode(" "));
+    const action = document.createElement("span");
+    action.className = "action-inline seg";
+    action.innerHTML = actionText;
+    entry.paragraphEl.appendChild(action);
+  }
 
   entry.breakdownEl.innerHTML = "";
   if (state.mode === "direct" && dm && dm.breakdown) {
     entry.breakdownEl.appendChild(renderDirectBreakdown(dm.breakdown));
   }
+
+  setupReadMore(entry);
 
   updateTrustIndicator(entry);
 }
