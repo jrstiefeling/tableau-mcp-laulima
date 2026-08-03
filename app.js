@@ -3404,6 +3404,10 @@ const tooltip = document.getElementById("chart-tooltip");
 const modeBadge = document.getElementById("mode-badge");
 const toggleBtn = document.getElementById("toggle-mode-btn");
 const dataBadge = document.getElementById("data-badge");
+const topbarNameEl = document.getElementById("topbar-name");
+const subjectNameEl = document.getElementById("subject-name");
+const subjectTitleEl = document.getElementById("subject-title");
+const subjectInitialsEl = document.getElementById("subject-initials");
 
 const infoPanel = document.createElement("div");
 infoPanel.className = "info-panel";
@@ -3931,6 +3935,39 @@ function renderDataBadge(meta) {
   dataBadge.title = meta.generatedAt ? `Generated ${new Date(meta.generatedAt).toLocaleString()}${meta.note ? `\n${meta.note}` : ""}` : meta.note || "";
 }
 
+/* Sticky header identifies the brief product itself ("what this artifact
+   is"), not its subject — so its text is built from meta.fiscalPeriod
+   (falling back to a formatted meta.generatedAt if the fiscal period is
+   ever missing) rather than hardcoded, so it can never drift from the data
+   it's describing. The document <title> mirrors it for the browser tab. */
+function renderProductHeader(meta) {
+  const period =
+    meta.fiscalPeriod ||
+    (meta.generatedAt ? new Date(meta.generatedAt).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : "");
+  const label = period ? `Daily Brief · ${period}` : "Daily Brief";
+  if (topbarNameEl) topbarNameEl.textContent = label;
+  document.title = period ? `Tableau Daily Brief in Claude · ${period}` : "Tableau Daily Brief in Claude";
+}
+
+/* Subject card — "who this brief is for" — sits right before the story
+   begins. Name/title/initials are all derived from meta so a different
+   subject in a future run never requires a markup edit. */
+function renderSubjectCard(meta) {
+  const name = meta.subjectName || "";
+  const title = meta.subjectTitle || "";
+  if (subjectNameEl) subjectNameEl.textContent = name;
+  if (subjectTitleEl) subjectTitleEl.textContent = title;
+  if (subjectInitialsEl) {
+    const initials = name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((part) => part[0].toUpperCase())
+      .join("");
+    subjectInitialsEl.textContent = initials || "?";
+  }
+}
+
 /* Re-runs each chart's own update(phase) (not a full renderChapterMode
    remount) on resize so the primary label's narrow-viewport caption
    handling reacts if the window crosses the 480px breakpoint — cheap,
@@ -3951,6 +3988,8 @@ window.addEventListener("resize", () => {
 loadBrief().then((brief) => {
   state.meta = brief.meta || {};
   renderDataBadge(state.meta);
+  renderProductHeader(state.meta);
+  renderSubjectCard(state.meta);
   buildChapters(brief.chapters);
   observeChapters();
 });

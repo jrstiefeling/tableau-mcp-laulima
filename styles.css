@@ -292,6 +292,76 @@ body {
   50% { opacity: 0.6; transform: translateY(4px); }
 }
 
+/* ---------------- Subject intro ----------------
+   A compact "this brief is for [person]" card that sits between the hero
+   and the first chapter — a transition beat, not a second hero. Deliberately
+   small (avatar + two lines of text) so it never reads as dead space, and
+   its name/title text is populated dynamically from meta.subjectName /
+   meta.subjectTitle by app.js rather than hardcoded here. */
+
+.subject-intro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 1.9rem 1.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: var(--theme-transition);
+}
+
+.subject-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--accent), #7c5cfc);
+  box-shadow: var(--shadow-sm);
+}
+
+.subject-initials {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.02rem;
+  color: #ffffff;
+  letter-spacing: 0.01em;
+}
+
+.subject-meta {
+  text-align: left;
+}
+
+.subject-label {
+  margin: 0 0 0.15rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  transition: color 0.55s var(--ease);
+}
+
+.subject-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.12rem;
+  line-height: 1.25;
+}
+
+.subject-title {
+  margin: 0.12rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+  transition: color 0.55s var(--ease);
+}
+
 /* ---------------- Story / Chapters ---------------- */
 
 .story {
@@ -1090,19 +1160,25 @@ body.direct-mode .direct-breakdown {
   transition: color 0.55s var(--ease);
 }
 
-.inline-info {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1px solid var(--ink-soft);
-  transition: border-color 0.55s var(--ease);
-  font-size: 0.62rem;
-  font-style: italic;
-  font-family: var(--font-display);
-  vertical-align: middle;
+/* Closing statement — the thesis's own close, grounded in this specific
+   brief. Left-aligned prose (not centered like the rest of .closing) reads
+   more like a deliberate closing note than another headline. */
+.closing-statement {
+  max-width: 640px;
+  margin: 0 auto 2.75rem;
+  text-align: left;
+}
+
+.closing-statement p {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: 1rem;
+  line-height: 1.7;
+  transition: color 0.55s var(--ease);
+}
+
+.closing-statement p:last-child {
+  margin-bottom: 0;
 }
 
 /* ---------------- Direct-only compare mode ---------------- */
@@ -1168,6 +1244,17 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
 @media (max-width: 760px) {
   .closing-grid {
     grid-template-columns: 1fr;
+  }
+  .closing-statement {
+    text-align: left;
+  }
+  .subject-intro {
+    padding: 1.6rem 1.5rem;
+    gap: 0.85rem;
+  }
+  .subject-avatar {
+    width: 50px;
+    height: 50px;
   }
   .chapter {
     min-height: 0;
@@ -1250,5 +1337,13 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
   }
   .db-text {
     font-size: 0.74rem;
+  }
+  .subject-intro {
+    justify-content: flex-start;
+    text-align: left;
+    max-width: 100%;
+  }
+  .subject-name {
+    font-size: 1.02rem;
   }
 }
