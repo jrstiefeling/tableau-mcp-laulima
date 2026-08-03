@@ -125,6 +125,48 @@ body {
   background: rgba(255, 138, 104, 0.14);
 }
 
+/* Demo/Real data-source toggle — a compact two-option segmented pill, kept
+   visually distinct from the Compare switch (track+knob) and the
+   Knowledge Layer ghost button (full theme flip) right next to it, so all
+   three read as different kinds of controls at a glance. Unlike those two,
+   picking a new value here doesn't re-render in place — app.js persists
+   the choice and reloads against data/live.json, since a data-source
+   change touches every chapter's numbers, not just styling (see
+   navigateToDataSource in app.js). */
+.data-toggle {
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px;
+  border-radius: 100px;
+  background: var(--line);
+  transition: background-color 0.55s var(--ease);
+}
+
+.data-toggle-opt {
+  font: inherit;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink-soft);
+  background: transparent;
+  border: none;
+  border-radius: 100px;
+  padding: 0.32rem 0.65rem;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.data-toggle-opt:hover {
+  color: var(--ink);
+}
+
+.data-toggle-opt.is-active {
+  background: var(--paper-raised);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
 .ghost-btn {
   font: inherit;
   font-size: 0.78rem;
@@ -354,6 +396,71 @@ body {
     bottom: 10px;
     width: 36px;
     height: 36px;
+  }
+}
+
+/* ---------------- Data fallback notice ----------------
+   Only shown when "Real" is selected but data/live.json doesn't exist yet
+   (or fails to parse) — a small dismissible strip directly under the
+   topbar so the page explains the fallback instead of looking broken.
+   Hidden via the [hidden] attribute (not a CSS class) so it never
+   reserves layout space while inactive, and lives outside .topbar-actions
+   entirely so it can never crowd the topbar controls. */
+.data-fallback-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1rem;
+  background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  border-bottom: 1px solid var(--line);
+  transition: var(--theme-transition);
+}
+
+/* Author-stylesheet `display: flex` above otherwise beats the UA
+   stylesheet's `[hidden] { display: none }` on specificity ties, so the
+   `hidden` attribute needs an explicit, higher-specificity override here
+   to actually hide the banner when JS sets it. */
+.data-fallback-banner[hidden] {
+  display: none;
+}
+
+.data-fallback-banner-text {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-align: center;
+}
+
+.data-fallback-banner-dismiss {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.data-fallback-banner-dismiss:hover {
+  background: var(--line);
+  color: var(--ink);
+}
+
+@media (max-width: 480px) {
+  .data-fallback-banner {
+    padding: 0.45rem 0.7rem;
+    gap: 0.4rem;
+  }
+  .data-fallback-banner-text {
+    font-size: 0.68rem;
   }
 }
 
@@ -1706,6 +1813,10 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
     justify-content: flex-start;
     gap: 0.4rem;
     flex-wrap: wrap;
+  }
+  .data-toggle-opt {
+    font-size: 0.6rem;
+    padding: 0.28rem 0.5rem;
   }
   .mode-badge {
     font-size: 0.62rem;

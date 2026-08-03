@@ -22,6 +22,10 @@
         </div>
       </div>
       <div class="topbar-actions">
+        <div id="data-source-toggle" class="data-toggle" role="group" aria-label="Data source">
+          <button id="data-toggle-demo" class="data-toggle-opt is-active" type="button" aria-pressed="true">Demo</button>
+          <button id="data-toggle-real" class="data-toggle-opt" type="button" aria-pressed="false">Real</button>
+        </div>
         <span id="mode-badge" class="mode-badge">Trusted · Tableau MCP</span>
         <button id="compare-toggle-btn" class="compare-toggle-btn" type="button" aria-pressed="false">
           <span class="compare-toggle-track"><span class="compare-toggle-knob"></span></span>
@@ -30,6 +34,11 @@
         <button id="toggle-mode-btn" class="ghost-btn" type="button">See it without Tableau's Knowledge Layer</button>
       </div>
     </header>
+
+    <div id="data-fallback-banner" class="data-fallback-banner" role="status" aria-live="polite" hidden>
+      <span class="data-fallback-banner-text">No live data yet — showing the demo snapshot.</span>
+      <button id="data-fallback-banner-dismiss" class="data-fallback-banner-dismiss" type="button" aria-label="Dismiss notice">×</button>
+    </div>
 
     <div class="progress-dots" id="progress-dots" aria-hidden="true"></div>
 

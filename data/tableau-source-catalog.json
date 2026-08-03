@@ -1,5 +1,5 @@
 {
-  "_readme": "Runbook mapping each brief section to its live source, mirroring the Tableau MCP Multi-Dashboard Intelligence Brief skill package (Sub-Canvas A: LUID catalog, Sub-Canvas C: query protocols, Sub-Canvas E: Tableau Next MCP / SDM protocol). This is what the agent follows when asked to 'switch this over to live data'. It does not contain credentials — only LUIDs, field captions, and query shapes, all of which are safe to keep in a public repo.",
+  "_readme": "Runbook mapping each brief section to its live source, mirroring the Tableau MCP Multi-Dashboard Intelligence Brief skill package (Sub-Canvas A: LUID catalog, Sub-Canvas C: query protocols, Sub-Canvas E: Tableau Next MCP / SDM protocol). This is what the agent follows when asked to 'switch this over to live data'. It does not contain credentials — only LUIDs, field captions, and query shapes, all of which are safe to keep in a public repo. Updated Aug 2026 pass: connections.tableauNextMcp now reflects the CURRENT, complete Tableau Next MCP tool surface (20 tools, not just analyze_data) — see that section and discoveryWorkflowExamples below before running anything against Tableau Next MCP.",
 
   "subject": {
     "name": "Lenore Lang",
@@ -19,11 +19,36 @@
         "numericRange": "{ field: { fieldCaption }, filterType: 'QUANTITATIVE_NUMERICAL', quantitativeFilterType: 'RANGE', min, max }"
       }
     },
+
     "tableauNextMcp": {
-      "tool": "analyze_data",
-      "notes": "Completely different server/schema/auth from Cloud MCP. Call as analyze_data(utterance, targetEntityIdOrApiName, targetEntityType: 'sdm'). Natural language only — no field captions, no filter objects.",
-      "semanticDataModels": ["Sls_Forecasting_Metrics_Expanded", "Sls_Specialist_Reporting"]
+      "server": "Tableau Next MCP",
+      "notes": "Completely different server/schema/auth from Tableau Cloud MCP — do not mix tool calls or LUIDs between the two. This is the CURRENT, complete tool surface (verbatim from official Tableau Next MCP Server documentation, Aug 2026 pass) — it supersedes the older draft of this file, which only listed analyze_data and treated it as the whole surface. Nothing below is queryable sight-unseen: no SDM apiName/id, dashboard id, workspace id, or metric apiName should ever be hardcoded from memory or copied from an older draft of this catalog — they must come from a live list_*/search_assets/get_* call in the actual runtime environment, every single run. Every identifier placeholder below is written as \"<TBD: ...>\" for exactly that reason — treat any prior version of this file with concrete-looking SDM names as unverified and re-discover instead of trusting it.",
+      "discoveryFirstWorkflow": "Discovery is always step 0, never assumed: (1) find the right workspace and/or SDM — list_workspaces, search_assets (keyword + optional type filter), and/or list_semantic_models; (2) understand what's actually queryable on the candidate SDM before asking it anything — get_semantic_model for businessPreferences/scope, list_semantic_model_metrics + get_semantic_model_metric for governed KPIs, list_semantic_model_data_objects/measures/dimensions if you need to know what fields exist, list_semantic_model_calculated_measures/calculated_dimensions for derived fields, get_semantic_model_logical_view if the join/relationship shape matters; (3) only then get numbers — analyze_data(utterance, target_entity_type: 'sdm', target_entity_name_or_id: <the SDM apiName confirmed in step 1-2>) with a natural-language utterance built from the exact metric/dimension names step 2 confirmed exist, not guessed ones. Never call analyze_data speculatively against an unconfirmed SDM name or an invented metric name — resolve identifiers first, every time, because none of this brief's SDM apiNames/ids are knowable in advance.",
+      "tools": {
+        "analyze_data": "Execute a natural-language question via the Analytics Agent against a target SDM. Inputs: utterance (string), target_entity_type must be 'sdm', target_entity_name_or_id (string; SDM apiName or id). Returns: answer (string; natural-language result). No metadata or SQL. Use when you want the agent to answer a question; if a complex question fails, break it into simpler questions and do deep thinking client-side; do NOT use for metadata discovery — use the list_*/get_* tools below for that.",
+        "list_dashboards": "Enumerate Tableau Next dashboards (metadata only). Returns items with id, name/label, owning workspace (id/name), lastModifiedDate.",
+        "get_dashboard": "Retrieve a single dashboard's full metadata.",
+        "list_visualizations": "Enumerate visualizations/worksheets (metadata only). Returns items with id, name/label, parent dashboard/workbook, owning workspace, timestamps.",
+        "get_visualization": "Retrieve a single visualization's full metadata.",
+        "list_semantic_models": "Enumerate semantic models (SDMs) available to the caller. Returns count, items[] with id, apiName, label, optional description, dataspace, categories. This is the primary way to find a real SDM apiName — never assume one.",
+        "get_semantic_model": "Retrieve a single semantic model's profile, including businessPreferences (guidance lines) — read this before querying to confirm scope/grain/intent match what the chapter needs.",
+        "list_semantic_model_data_objects": "List data objects/entities in an SDM. Returns items[] with apiName, label, dataObjectName, filters[].",
+        "list_semantic_model_relationships": "List relationships between data objects in an SDM. Returns items[] with apiName, label, leftSemanticDefinitionApiName, rightSemanticDefinitionApiName, joinType, criteria.",
+        "list_semantic_model_measures": "List measures (numeric aggregateable fields) for a data object.",
+        "list_semantic_model_dimensions": "List dimensions (categorical/date/text group-by fields) for a data object.",
+        "list_semantic_model_metrics": "List business metrics/KPIs defined in an SDM. Returns metrics[] with apiName, label. Prefer these governed metrics over composing raw measures whenever one exists for what the chapter needs.",
+        "get_semantic_model_metric": "Retrieve a single metric's full definition: apiName, label, measurementReference, timeDimensionReference, additionalDimensions, timeGrains[], filters[], aggregationType, isCumulative.",
+        "list_semantic_model_calculated_dimensions": "List calculated (derived) dimensions in an SDM.",
+        "list_semantic_model_calculated_measures": "List calculated measures in an SDM. Returns items[] with apiName, label, dataType, expression, displayCategory, level, aggregationType.",
+        "get_semantic_model_logical_view": "Retrieve a logical view's structure: apiName, label, semanticDataObjects[], semanticRelationships[], semanticUnions[], filters[].",
+        "list_workspaces": "Enumerate workspaces (or fetch one by id). Returns workspaces[] with id, name, label, description, createdBy/Date, lastModifiedBy/Date, permissions, url.",
+        "list_workspace_assets": "List assets in a workspace. Returns workspaceAssets[] with assetId, assetType (AnalyticsDashboard | AnalyticsVisualization | SemanticModel), assetUsageType (Created | Referenced), createdBy, createdDate, url.",
+        "search_assets": "Search for assets by keyword and optional type filter. Returns assets[] with id, name, type, createdBy, createdDate, lastModifiedBy, lastModifiedDate. Good first call when you don't yet know which workspace or SDM is relevant."
+      },
+      "semanticDataModels": "<TBD: none confirmed as of this writing — run list_semantic_models (and/or search_assets) live to find whichever SDM(s) actually cover Lenore Lang's TMT sales data. Any SDM name that appeared in an older draft of this file was an unverified placeholder, not a confirmed identifier — re-discover, don't reuse.",
+      "sourcedFrom": "Official Tableau Next MCP Server tool-surface documentation supplied to the user, Aug 2026 pass."
     },
+
     "salesforceOrg62": {
       "tool": "SOQL (Org62)",
       "notes": "Full peer data source, not just enrichment. Deal Spotlight and Risk Register MUST trace to live Org62 SOQL, never SDM aggregates."
@@ -33,6 +58,46 @@
       "notes": "Anchor all searches to the subject (from:/with: the subject's Slack ID), never the running user."
     }
   },
+
+  "discoveryWorkflowExamples": [
+    {
+      "chapterId": "exec",
+      "goal": "Executive Summary's headline closed-ACV figure, via Tableau Next MCP (e.g. if the running client only has Tableau Next MCP configured and not Tableau Cloud MCP).",
+      "steps": [
+        "0. Nothing below is knowable in advance — treat every apiName/id as unresolved until a discovery call confirms it, even if it looks like it should be obvious.",
+        "1. search_assets(query: 'sales forecasting', type: <SDM/semantic model filter if supported>) and/or list_workspaces to find the workspace holding TMT/Sales analytics assets.",
+        "2. list_semantic_models (scoped to that workspace if the tool supports it) to find candidate SDMs — look for something describing closed/won opportunity ACV or sales forecasting. Actual apiName is <TBD: confirm via this call, do not assume a name from an older draft>.",
+        "3. get_semantic_model on the strongest candidate to read businessPreferences and confirm it's scoped correctly (right grain, right org/segment, not a decommissioned or draft SDM).",
+        "4. list_semantic_model_metrics on that SDM, then get_semantic_model_metric on anything resembling a governed 'Closed ACV' or 'Won ACV' metric — confirm its aggregationType, timeDimensionReference, and filters before trusting it matches what the Executive Summary currently means by 'closed ACV'.",
+        "5. analyze_data(utterance: \"What is the total closed ACV for Lenore Lang's team in the current fiscal quarter?\", target_entity_type: 'sdm', target_entity_name_or_id: <TBD: SDM apiName confirmed in steps 2-4>).",
+        "6. analyze_data returns prose, not a structured number — read the returned sentence carefully and extract the dollar figure explicitly (don't regex-guess it), then map it into brief.json's exec chapter metrics alongside the other composite sources for this chapter (Commit via Tableau Cloud MCP, ENTR Y/Y via Org62, top signals via Slack)."
+      ]
+    },
+    {
+      "chapterId": "q1",
+      "goal": "Q1's cloud + segment mix breakdown (a multi-category chart, harder than a single number since analyze_data answers in prose).",
+      "steps": [
+        "0. Same rule as always — no SDM apiName, dimension name, or metric name below is assumed correct until confirmed live.",
+        "1. list_semantic_models / search_assets to find the SDM that models closed business by cloud/product-line and by customer segment (this may or may not be the same SDM used for the Executive Summary figure — verify, don't assume).",
+        "2. list_semantic_model_dimensions (and list_semantic_model_calculated_dimensions) on that SDM to confirm there's a real dimension for 'cloud'/'APM' grouping and one for 'segment' — note their actual apiName/label; do not reuse the old Tableau Cloud MCP field caption 'APM L1/L2/L3' as if it exists in this SDM.",
+        "3. list_semantic_model_metrics + get_semantic_model_metric to confirm a governed ACV-type measure exists and check its additionalDimensions/timeDimensionReference — this tells you whether it can even be sliced by both dimensions from step 2 in one shot.",
+        "4. analyze_data(utterance: \"Break down closed ACV for Lenore Lang's team this fiscal quarter by cloud category and by customer segment\", target_entity_type: 'sdm', target_entity_name_or_id: <TBD: SDM apiName from step 1>) — if the single combined breakdown comes back too coarse or unparseable from prose, fall back to one analyze_data call per cloud category (\"What is closed ACV for the <category> cloud this quarter, broken down by segment?\") and compose the chart's per-category rows client-side.",
+        "5. Parse each returned answer into q1's queryTemplate-shaped rows (category + amount pairs) and sanity-check the totals sum to the same closed-ACV figure resolved in the exec chapter's workflow above — a mismatch usually means the SDM's grain/filters differ from what Tableau Cloud MCP's 'Closed Business ACV' datasource used, which is worth flagging rather than silently reconciling."
+      ]
+    },
+    {
+      "chapterId": "kpi",
+      "goal": "KPI Scorecard's Commit and Coverage figures (current + prior quarter) via Tableau Next MCP, replacing the old hardcoded-SDM-name query.",
+      "steps": [
+        "0. The old draft of this file named a specific SDM here ('Sls_Forecasting_Metrics_Expanded') — that was never confirmed live and should be treated as a guess, not a fact. Re-discover.",
+        "1. list_semantic_models / search_assets for an SDM covering forecast Commit and pipeline Coverage (these may live in the same SDM as ACV, or a separate forecasting-specific one — confirm rather than assume either way).",
+        "2. get_semantic_model to confirm scope, then list_semantic_model_metrics + get_semantic_model_metric on anything named like 'Commit' and 'Coverage' to get their exact apiName, aggregationType, and timeGrains (Coverage in particular is often a calculated/derived measure — check list_semantic_model_calculated_measures too if it's not a plain metric).",
+        "3. analyze_data(utterance: \"What is Lenore Lang's team's Commit amount and pipeline Coverage ratio for the current fiscal quarter compared to the prior fiscal quarter?\", target_entity_type: 'sdm', target_entity_name_or_id: <TBD: SDM apiName from step 1-2>).",
+        "4. If the agent's answer conflates the two quarters or rounds ambiguously, split into two calls — one utterance per quarter — rather than trying to parse a compound comparison out of a single prose answer.",
+        "5. Cross-check the returned Commit figure against the Tableau Cloud MCP 'Analytics Forecast Center (Commit)' datasource query for this same chapter (still the primary source per the queries list below) — Tableau Next MCP here is a secondary/coverage reference, not the source of truth, so a discrepancy should be surfaced, not silently overwritten."
+      ]
+    }
+  ],
 
   "sections": [
     {
@@ -44,7 +109,8 @@
         { "via": "tableauCloudMcp", "luid": "91538d3e-1c31-4e6e-9dc8-5ed6f0b96200", "dashboard": "Analytics Forecast Center (Commit)", "fields": ["Commit Forecast Amount"], "aggregate": "SUM", "filters": ["SET on Org62 User Name = subject roster"] },
         { "via": "salesforceOrg62", "purpose": "ENTR Y/Y decline reference" },
         { "via": "slack", "purpose": "top signals for narrative framing" }
-      ]
+      ],
+      "tableauNextMcpAlternative": "If Tableau Cloud MCP isn't available in the running environment, see discoveryWorkflowExamples[chapterId='exec'] for the equivalent Tableau Next MCP discovery-to-query sequence for this chapter's closed-ACV figure."
     },
     {
       "chapterId": "q1",
@@ -65,7 +131,8 @@
         "filters": ["SET on OvA Owner Name = subject roster", "QUANTITATIVE_DATE range on Close Date = current fiscal quarter"]
       },
       "doNotFilterOn": ["Is Closed?", "Is Won?", "Is ACV?"],
-      "fallback": "None needed — directly queryable."
+      "fallback": "None needed — directly queryable.",
+      "tableauNextMcpAlternative": "If Tableau Cloud MCP isn't available, see discoveryWorkflowExamples[chapterId='q1'] for the Tableau Next MCP discovery-to-query sequence — note that analyze_data returns prose, not a structured breakdown, so multiple utterances (or careful parsing) may be needed to reconstruct this chart's per-category rows."
     },
     {
       "chapterId": "q2",
@@ -123,7 +190,7 @@
       "queries": [
         { "via": "tableauCloudMcp", "luid": "c4e2cc15-fe0e-4632-91ba-5fd9506257c7", "purpose": "Closed ACV" },
         { "via": "tableauCloudMcp", "luid": "91538d3e-1c31-4e6e-9dc8-5ed6f0b96200", "purpose": "Commit + prior-quarter reference" },
-        { "via": "tableauNextMcp", "sdm": "Sls_Forecasting_Metrics_Expanded", "utterance": "What is Lenore Lang's current and prior quarter Commit and Coverage?", "purpose": "Coverage_clc / Commit_clc if TABNEXT_SDM_AVAILABLE" },
+        { "via": "tableauNextMcp", "sdm": "<TBD: SDM apiName from list_semantic_models — do not reuse the old hardcoded name from a prior draft; see discoveryWorkflowExamples[chapterId='kpi'] for the full discovery-to-query sequence>", "utterance": "What is Lenore Lang's current and prior quarter Commit and Coverage?", "purpose": "Coverage / Commit secondary reference, once a live SDM + metric are confirmed queryable — Tableau Cloud MCP above remains primary for this chapter" },
         { "via": "salesforceOrg62", "purpose": "fallback + Anthropic Headless urgency flag" }
       ]
     },
@@ -156,12 +223,13 @@
   ],
 
   "switchOverProcedure": [
-    "1. Confirm the 'user-tableau' (or equivalent) MCP server shows serverStatus: 'ok' via GetMcpTools — reconnect/re-auth in Cursor settings if not.",
-    "2. For each section above, run the listed query via the named MCP tool or Org62 SOQL, following the filter/schema rules in 'connections'.",
+    "0. Discovery first, always: none of this brief's SDM apiNames/ids, dashboard ids, or workspace ids are knowable in advance — run the relevant discovery tools live (list_workspaces / search_assets / list_semantic_models for Tableau Next MCP; confirm LUIDs still resolve for Tableau Cloud MCP) before running any query below, even for sections that look like they already have concrete identifiers filled in from a previous run.",
+    "1. Confirm the 'user-tableau' (or equivalent) MCP server shows serverStatus: 'ok' via GetMcpTools — reconnect/re-auth in Cursor settings if not. MCP server credentials/configuration live entirely outside this repo (the AI client's local MCP config, e.g. Cursor's ~/.cursor/mcp.json) and are never touched or referenced here.",
+    "2. For each section above, run the listed query via the named MCP tool (see connections.tableauCloudMcp / connections.tableauNextMcp — the latter's full 20-tool surface and discovery-first workflow are documented there) or Org62 SOQL, following the filter/schema rules in 'connections'. See discoveryWorkflowExamples above for 3 worked chapter examples of the Tableau Next MCP discovery-to-analyze_data sequence specifically.",
     "3. Map each result into data/brief.json's existing schema per chapter (phases[].headline/body text, and the chartType-specific metrics{} block) — do not change chartType or chapter id.",
-    "4. Set meta.dataMode = 'live', meta.dataModeLabel = 'Live · Tableau MCP', and meta.generatedAt = the query timestamp.",
+    "4. Set meta.dataMode = 'live', meta.dataModeLabel = 'Live · Tableau MCP', and meta.generatedAt = the query timestamp. Write the result to data/live.json (not data/brief.json) so the app's Demo/Real toggle can show either snapshot side by side — see README's Data layer section.",
     "5. Update each chapter's freshness/source/dashboard/datasource strings to reflect the real query just run.",
-    "6. Run the local Playwright smoke test (see README) to confirm charts and tooltips render the new numbers correctly.",
-    "7. Commit and push data/brief.json — GitHub Pages redeploys automatically within about a minute."
+    "6. Run the local Playwright smoke test (see README) to confirm charts and tooltips render the new numbers correctly, and toggle Demo/Real in the running page to confirm both snapshots render cleanly.",
+    "7. Commit and push data/live.json — GitHub Pages redeploys automatically within about a minute."
   ]
 }

@@ -2240,18 +2240,36 @@ const FALLBACK_BRIEF = {
   ]
 };
 
-async function loadBrief() {
+async function fetchBriefJson(path) {
+  const res = await fetch(`${path}?v=${Date.now()}`, { cache: "no-store" });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  if (!json || !Array.isArray(json.chapters) || !json.chapters.length) throw new Error(`Malformed ${path}`);
+  return json;
+}
+
+/* source is "demo" (data/brief.json, default) or "real" (data/live.json,
+   written by an agent after a live Tableau MCP pass — not present until
+   then). Returns { brief, fellBackToDemo }: fellBackToDemo is true only
+   when "real" was requested but data/live.json was missing/malformed, so
+   the caller can surface a small "no live data yet" notice rather than
+   silently pretending the demo snapshot is live. data/brief.json itself
+   is expected to always exist; if even that fetch fails (e.g. opened via
+   file:// or offline), the embedded FALLBACK_BRIEF keeps the page from
+   ever breaking, same as before this toggle existed. */
+async function loadBrief(source) {
+  if (source === "real") {
+    try {
+      return { brief: await fetchBriefJson("./data/live.json"), fellBackToDemo: false };
+    } catch (err) {
+      console.warn("[brief] No live data yet, falling back to demo snapshot —", err.message);
+    }
+  }
   try {
-    const params = new URLSearchParams(window.location.search);
-    const url = params.get("data") === "live" ? "./data/live.json" : "./data/brief.json";
-    const res = await fetch(`${url}?v=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
-    if (!json || !Array.isArray(json.chapters) || !json.chapters.length) throw new Error("Malformed brief.json");
-    return json;
+    return { brief: await fetchBriefJson("./data/brief.json"), fellBackToDemo: source === "real" };
   } catch (err) {
     console.warn("[brief] Falling back to embedded snapshot —", err.message);
-    return FALLBACK_BRIEF;
+    return { brief: FALLBACK_BRIEF, fellBackToDemo: source === "real" };
   }
 }
 
@@ -3709,6 +3727,29 @@ function mountRoadmap(svg, accent, metrics = {}) {
   };
 }
 
+/* -------------------------- Data source selection ------------------------ */
+/* "demo" -> data/brief.json (default, always present). "real" ->
+   data/live.json (agent-written once a live Tableau MCP pass has run; not
+   present yet — see loadBrief()'s fallback). Resolved once at boot from
+   the ?data= URL param (kept working as a direct-link shortcut, in sync
+   with the topbar toggle below) or a prior session's toggle choice, so a
+   plain refresh doesn't silently reset a deliberate selection. */
+const DATA_SOURCE_STORAGE_KEY = "tableauBrief.dataSource";
+
+function getInitialDataSource() {
+  const params = new URLSearchParams(window.location.search);
+  const urlValue = params.get("data");
+  if (urlValue === "live") return "real";
+  if (urlValue === "demo") return "demo";
+  try {
+    const stored = sessionStorage.getItem(DATA_SOURCE_STORAGE_KEY);
+    if (stored === "real" || stored === "demo") return stored;
+  } catch (err) {
+    /* sessionStorage unavailable (e.g. private browsing) — default below */
+  }
+  return "demo";
+}
+
 /* ------------------------------- App state ------------------------------- */
 
 const state = {
@@ -3716,7 +3757,8 @@ const state = {
   chapters: [],
   activeId: null,
   compareOn: false,
-  compareCollapsed: false
+  compareCollapsed: false,
+  dataSource: getInitialDataSource()
 };
 
 const storyRoot = document.getElementById("story");
@@ -3724,6 +3766,10 @@ const dotsRoot = document.getElementById("progress-dots");
 const tooltip = document.getElementById("chart-tooltip");
 const modeBadge = document.getElementById("mode-badge");
 const toggleBtn = document.getElementById("toggle-mode-btn");
+const dataToggleDemoBtn = document.getElementById("data-toggle-demo");
+const dataToggleRealBtn = document.getElementById("data-toggle-real");
+const dataFallbackBanner = document.getElementById("data-fallback-banner");
+const dataFallbackBannerDismiss = document.getElementById("data-fallback-banner-dismiss");
 const compareToggleBtn = document.getElementById("compare-toggle-btn");
 const compareCard = document.getElementById("compare-card");
 const compareCardCollapseBtn = document.getElementById("compare-card-collapse");
@@ -4485,6 +4531,75 @@ compareCardIndicator.addEventListener("click", () => {
   updateCompareVisibility();
 });
 
+/* -------------------------------- Data source toggle ----------------------
+   A third, independent topbar control (Demo/Real), distinct from both the
+   Knowledge Layer toggle and the Compare toggle above — all three keep
+   working in any combination. Unlike those two (which re-render the
+   existing chapters in place), switching data source changes every
+   chapter's headline, chart data, and metrics, so this persists the
+   choice and does a full reload against the newly selected file rather
+   than hot-swapping live chart/timer/observer state in place. The
+   pre-existing ?data=live URL flag is kept working as a direct-link
+   shortcut — it's the same underlying mechanism this toggle drives, so
+   both stay in sync automatically (see getInitialDataSource above). */
+function persistDataSource(source) {
+  try {
+    sessionStorage.setItem(DATA_SOURCE_STORAGE_KEY, source);
+  } catch (err) {
+    /* sessionStorage unavailable — the URL param still carries the choice */
+  }
+}
+
+function navigateToDataSource(source) {
+  persistDataSource(source);
+  const url = new URL(window.location.href);
+  if (source === "real") {
+    url.searchParams.set("data", "live");
+  } else {
+    url.searchParams.delete("data");
+  }
+  window.location.href = url.toString();
+}
+
+function setDataToggleUI(source) {
+  const isReal = source === "real";
+  if (dataToggleDemoBtn) {
+    dataToggleDemoBtn.classList.toggle("is-active", !isReal);
+    dataToggleDemoBtn.setAttribute("aria-pressed", String(!isReal));
+  }
+  if (dataToggleRealBtn) {
+    dataToggleRealBtn.classList.toggle("is-active", isReal);
+    dataToggleRealBtn.setAttribute("aria-pressed", String(isReal));
+  }
+}
+
+if (dataToggleDemoBtn) {
+  dataToggleDemoBtn.addEventListener("click", () => {
+    if (state.dataSource === "demo") return;
+    navigateToDataSource("demo");
+  });
+}
+if (dataToggleRealBtn) {
+  dataToggleRealBtn.addEventListener("click", () => {
+    if (state.dataSource === "real") return;
+    navigateToDataSource("real");
+  });
+}
+
+function showDataFallbackBanner() {
+  if (dataFallbackBanner) dataFallbackBanner.hidden = false;
+}
+
+function dismissDataFallbackBanner() {
+  if (dataFallbackBanner) dataFallbackBanner.hidden = true;
+}
+
+if (dataFallbackBannerDismiss) {
+  dataFallbackBannerDismiss.addEventListener("click", dismissDataFallbackBanner);
+}
+
+setDataToggleUI(state.dataSource);
+
 /* Sticky header identifies the brief product itself ("what this artifact
    is"), not its subject — so its text is built from meta.fiscalPeriod
    (falling back to a formatted meta.generatedAt if the fiscal period is
@@ -4535,7 +4650,8 @@ window.addEventListener("resize", () => {
 
 /* ---------------------------------- Boot ---------------------------------- */
 
-loadBrief().then((brief) => {
+loadBrief(state.dataSource).then(({ brief, fellBackToDemo }) => {
+  if (fellBackToDemo) showDataFallbackBanner();
   state.meta = brief.meta || {};
   renderProductHeader(state.meta);
   renderSubjectCard(state.meta);

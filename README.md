@@ -53,53 +53,81 @@ opened via `file://` or offline), and never breaks either way.
 
 ```
 data/
-  brief.json                  # current snapshot: per-chapter text + chart metrics (the "live" data)
-  tableau-source-catalog.json # runbook: which Tableau MCP / Salesforce Org62 / Slack query
-                               # feeds each of the 11 sections, with LUIDs, field captions,
-                               # SDM utterances, and SOQL templates
+  brief.json                  # demo snapshot: per-chapter text + chart metrics (always present,
+                               # what the "Demo" side of the toggle shows)
+  live.json                   # agent-written live snapshot, same shape as brief.json — does NOT
+                               # exist until an agent with a working Tableau MCP connection writes
+                               # it (see "Switching this over to live data" below); the "Real" side
+                               # of the toggle gracefully falls back to brief.json until it does
+  tableau-source-catalog.json # runbook: which Tableau MCP / Salesforce Org62 / Slack query feeds
+                               # each of the 11 sections, with LUIDs, field captions, the current
+                               # Tableau Next MCP tool surface, and SOQL templates
 ```
 
-A small **data badge** in the top bar (next to the Knowledge Layer toggle) shows which mode is active —
-"Mock snapshot" today, "Live · Tableau MCP" once switched over — sourced from `meta.dataMode` in
-`brief.json`.
+A compact **Demo / Real** toggle sits in the top bar (alongside the Knowledge Layer toggle and the
+Compare toggle — all three are independent and work in any combination) and controls which file
+`loadBrief()` fetches: **Demo** (the default) loads `data/brief.json`; **Real** attempts to load
+`data/live.json`. The selection persists in `sessionStorage` for the rest of the browser session, and
+also stays reflected in the URL (`?data=live` for Real, no param for Demo) so a direct link always
+reproduces the same view — that URL flag still works exactly as before as a shortcut (e.g. for
+sharing a link straight into Real mode); the toggle is just a friendlier, visible way to control the
+same mechanism, and reading the URL param takes priority so a shared link can't be silently
+overridden by a stale session choice.
+
+**`data/live.json` does not exist yet** — that's expected. Selecting **Real** before an agent has
+ever written that file (or if it's temporarily missing/malformed) shows a small dismissible notice
+("No live data yet — showing the demo snapshot") and transparently falls back to rendering
+`data/brief.json`'s content instead, so the page never breaks or silently mislabels demo content as
+live.
 
 **How the schema stays swap-safe:** each chapter has a `chartType` (e.g. `"radialRings"`) that maps
 to a renderer function, plus a `metrics` object with the exact numbers that chart type needs (e.g.
 the lollipop chart's `metrics.deals[].value` directly drives bar height — it isn't cosmetic). So
-updating `brief.json` with live numbers updates both the on-page text *and* the chart geometry, not
-just the copy.
+writing live numbers into `data/live.json` in this same shape updates both the on-page text *and*
+the chart geometry, not just the copy.
 
 ### Switching this over to live data (when asked)
 
 `data/tableau-source-catalog.json` is the exact runbook — it mirrors the LUID catalog, field
-captions, filter schemas, and SDM utterances from the source Tableau MCP Multi-Dashboard
-Intelligence Brief skill package, scoped to just the 11 sections this prototype uses. The short
-version of `switchOverProcedure` from that file:
+captions, filter schemas, and the **current, complete Tableau Next MCP tool surface** (all 20 tools —
+`analyze_data` plus the full `list_*`/`get_*`/`search_assets` discovery surface, not just
+`analyze_data` alone) from the source Tableau MCP Multi-Dashboard Intelligence Brief skill package,
+scoped to just the 11 sections this prototype uses. It also includes `discoveryWorkflowExamples` —
+worked, step-by-step discovery-to-`analyze_data` sequences for 3 of the 11 chapters (Executive
+Summary's closed-ACV figure, Q1's cloud/segment mix, and the KPI Scorecard's Commit/Coverage
+figures) as a concrete starting point for whichever chapter you tackle first. The short version of
+`switchOverProcedure` from that file:
 
-1. Confirm the Tableau MCP connection is healthy (see note below — it needs reconnecting as of this
-   writing).
-2. Run each section's listed query (`query-datasource` via Tableau Cloud MCP, `analyze_data` via
-   Tableau Next MCP against the SDMs, or Salesforce Org62 SOQL — see `connections` in the catalog
-   for exact filter syntax).
-3. Map results into `data/brief.json`'s existing shape per chapter — same `chartType`, updated
-   `phases[]` text and `metrics{}`.
-4. Set `meta.dataMode` to `"live"` and `meta.generatedAt` to the query timestamp.
-5. Commit and push — GitHub Pages redeploys in about a minute.
+1. **Discovery first, always** — none of this brief's SDM apiNames/ids, dashboard ids, or workspace
+   ids are knowable in advance. Run the relevant discovery tools live (`list_workspaces` /
+   `search_assets` / `list_semantic_models` for Tableau Next MCP; confirm LUIDs still resolve for
+   Tableau Cloud MCP) before running any query, even for sections that look like they already have
+   identifiers filled in from a previous pass.
+2. Confirm the Tableau MCP connection is healthy via the AI client running the queries (see the note
+   below on where that connection lives).
+3. Run each section's listed query (`query-datasource` via Tableau Cloud MCP, the appropriate
+   Tableau Next MCP tool sequence — see `connections.tableauNextMcp` and
+   `discoveryWorkflowExamples` in the catalog — or Salesforce Org62 SOQL).
+4. Map results into a new `data/live.json`, using `data/brief.json`'s existing shape per chapter —
+   same `chartType`, updated `phases[]` text and `metrics{}`. (`data/brief.json` itself is the demo
+   snapshot and should stay as-is, so the Demo/Real toggle always has something to fall back to.)
+5. Set `meta.dataMode` to `"live"` and `meta.generatedAt` to the query timestamp.
+6. Commit and push — GitHub Pages redeploys in about a minute. Then flip the top-bar toggle to
+   **Real** to verify it renders.
 
 This app never calls Tableau MCP directly from the browser (MCP tools are invoked by an AI agent
 with credentials, not by client-side JS in a visitor's browser — that's also not something you'd
-want exposed publicly). "Live" here means an **agent-refreshed snapshot**: an agent with a working
-Tableau MCP connection runs the real queries and regenerates `data/brief.json`, and every visitor
-then sees that fresh snapshot. That matches how the source brief itself works — it's generated
-per-run, not continuously streaming.
+want exposed publicly, since this is a public, static, unauthenticated GitHub Pages site). "Live"
+here means an **agent-refreshed snapshot**: an agent with a working Tableau MCP connection runs the
+real queries and writes `data/live.json`, and every visitor who selects **Real** then sees that fresh
+snapshot. That matches how the source brief itself works — it's generated per-run, not continuously
+streaming.
 
-There's also a `?data=live` URL flag wired up already: it will fetch `data/live.json` instead of
-`data/brief.json` if you'd rather keep the two side by side (e.g. to demo mock vs. live) — just add
-that file with the same shape and it'll pick it up automatically.
-
-> **Status as of this writing:** the `user-tableau` MCP connection in this workspace is failing at
-> the connection level (tool discovery error), not just needing re-auth. It'll need to be
-> reconnected in Cursor's MCP settings before step 1 above can run.
+> **MCP credentials live outside this repository.** Server URLs, tokens, consumer keys/secrets, and
+> all other Tableau/Salesforce connection details are configured entirely in the AI client's local
+> MCP settings (e.g. Cursor's `~/.cursor/mcp.json`), never in this repo. This project only ever
+> contains LUIDs, field captions, SDM tool names, and query *shapes* — all safe to keep in a public
+> repo — and nothing here should ever be edited to include a credential, key, or token.
 
 ## Run locally
 
