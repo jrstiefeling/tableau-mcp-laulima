@@ -125,25 +125,6 @@ body {
   background: rgba(255, 138, 104, 0.14);
 }
 
-.data-badge {
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: var(--ink-soft);
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  padding: 0.32rem 0.65rem;
-  border-radius: 100px;
-  cursor: default;
-  transition: var(--theme-transition);
-}
-
-.data-badge.live {
-  color: #16A34A;
-  background: rgba(22, 163, 74, 0.1);
-  border-color: transparent;
-}
-
 .ghost-btn {
   font: inherit;
   font-size: 0.78rem;
@@ -927,6 +908,65 @@ body {
   display: inline-block;
 }
 
+/* A phase whose body is a bullet list (see .detail-list below) needs its
+   .seg to lay out as a full-width block instead of shrink-wrapping to its
+   content like the inline-block default — otherwise the <ul> inside would
+   be squeezed to an oddly narrow column. */
+.detail-paragraph .seg.seg-block {
+  display: block;
+  width: 100%;
+}
+
+/* The single load-bearing number/claim per phase (see app.js: body text is
+   authored with inline <strong> around it). Weight + a touch of the
+   chapter accent is enough to make it catch a scanning eye without
+   shouting — deliberately not a highlight/background treatment, to stay
+   consistent with the site's restrained editorial aesthetic. */
+.detail-paragraph strong,
+.detail-brief strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.detail-paragraph strong {
+  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 55%, var(--ink));
+}
+
+/* Compact bullet list used in place of a comma-heavy sentence when a phase
+   is really 3+ parallel facts (e.g. three reps each with their own
+   number) — tight spacing, no bullet-point ornamentation beyond a small
+   accent-colored marker, so it reads as scannable fragments rather than a
+   full list-widget dropped into flowing prose. */
+.detail-list {
+  margin: 0.5rem 0 0.6rem;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.32rem;
+}
+
+.detail-list li {
+  position: relative;
+  padding-left: 1rem;
+  line-height: 1.5;
+}
+
+.detail-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--chapter-accent, var(--accent));
+}
+
+.detail-list strong {
+  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 55%, var(--ink));
+}
+
 .chapter.in-view .detail-paragraph .seg {
   animation: segIn 0.6s var(--ease) forwards;
 }
@@ -945,6 +985,46 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* Suggested Action — one crisp, concrete next step per chapter (see
+   chapter.suggestedAction in data/brief.json). Deliberately its own small,
+   clearly-labeled slot rather than folded into the "In short" standfirst
+   above: keeping insight (what happened) and action (what to do about it)
+   as visually distinct components means either can be restyled later
+   (e.g. a future strikethrough/compare treatment) without the two
+   fighting for the same box. Compact, single accent-tinted rule on the
+   left — same restrained language as .detail-standfirst but visually
+   quieter, so it reads as a follow-through beat, not a second headline. */
+.suggested-action {
+  margin: 1.1rem 0 0;
+  padding: 0.6rem 0.85rem 0.65rem;
+  border-radius: 10px;
+  border-left: 3px solid color-mix(in srgb, var(--chapter-accent, var(--accent)) 65%, transparent);
+  background: color-mix(in srgb, var(--chapter-accent, var(--accent)) 5%, var(--paper-raised));
+  transition: var(--theme-transition);
+}
+
+.action-label {
+  display: block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--chapter-accent, var(--accent)) 70%, var(--ink-soft));
+  margin-bottom: 0.22rem;
+}
+
+.action-label::before {
+  content: "→ ";
+}
+
+.action-text {
+  margin: 0;
+  font-size: 0.86rem;
+  font-weight: 500;
+  line-height: 1.48;
+  color: var(--ink);
 }
 
 /* Direct-only breakdown card — the structured "what breaks, why, and what
@@ -1322,8 +1402,7 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
     gap: 0.4rem;
     flex-wrap: wrap;
   }
-  .mode-badge,
-  .data-badge {
+  .mode-badge {
     font-size: 0.62rem;
     padding: 0.3rem 0.55rem;
     white-space: nowrap;
@@ -1337,6 +1416,12 @@ body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
   }
   .db-text {
     font-size: 0.74rem;
+  }
+  .suggested-action {
+    padding: 0.55rem 0.7rem 0.6rem;
+  }
+  .action-text {
+    font-size: 0.82rem;
   }
   .subject-intro {
     justify-content: flex-start;

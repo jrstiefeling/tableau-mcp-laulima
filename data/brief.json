@@ -23,17 +23,18 @@
       "phases": [
         {
           "headline": "Day 1 opens at <strong>$7.07M</strong> closed ACV",
-          "body": "Lenore starts Q3 with $7.07M in Day-1 closed ACV, led by a $3.25M Other/ENTR line and $1.91M in Slack/ENTR — a credible pull-forward foundation, but concentrated in a few lines."
+          "body": "The two largest lines carry most of it — Other/ENTR at $3.25M and Slack/ENTR at $1.91M — together <strong>73% of Day-1 ACV sitting in just two lines</strong>."
         },
         {
           "headline": "Confidence rides on two signals",
-          "body": "Named specialists are already producing: Paul Burdick ($2.15M), Lauren Leonard ($1.87M), and Todd Walcott ($1.83M) lead — but roll-up rows like Sales ($13.9M) and Other ($15.6M) dwarf named attribution this early."
+          "body": "Named specialists are already producing:<ul class=\"detail-list\"><li>Paul Burdick — $2.15M</li><li>Lauren Leonard — $1.87M</li><li>Todd Walcott — $1.83M</li></ul>But roll-up rows like Sales ($13.9M) and Other ($15.6M) still <strong>dwarf named attribution</strong> this early."
         },
         {
           "headline": "Quality of progression decides August",
-          "body": "TMT carried June with a historic Strat spike (+1070% Y/Y) while Data Foundation ran an ENTR headwind (-48% Y/Y) — August's progression quality, not pipeline volume, decides whether the two portfolios balance."
+          "body": "TMT carried June with a historic <strong>+1070% Y/Y</strong> Strat spike while Data Foundation ran a -48% Y/Y ENTR headwind — August's progression quality, not pipeline volume, decides whether the two portfolios balance."
         }
       ],
+      "suggestedAction": "Get RevOps to map named-specialist ownership onto the $29.5M sitting in the Sales and Other roll-up rows this week, before August's trend read leans on that unattributed pipe.",
       "metrics": {
         "closedACVLabel": "$7.07M",
         "commitACVLabel": "$112.4M",
@@ -80,7 +81,7 @@
         "phases": {
           "0": {
             "headline": "Day 1 opens at <strong>$7.07M</strong> — a number Salesforce can't produce",
-            "body": "Org62 has no governed \"ACV\" field: Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist on Opportunity with no definition of which one is \"ACV.\" A Salesforce-only brief would guess at a formula, or skip the number entirely."
+            "body": "Org62 — Salesforce's CRM org, used interchangeably with \"Salesforce\" throughout this brief — has no governed \"ACV\" field: Amount, Tableau_Amount__c, Analytics_Amount__c, and AmountConverted__c all coexist on Opportunity with no definition of which one is \"ACV.\" A Salesforce-only brief would guess at a formula, or skip the number entirely."
           },
           "1": {
             "headline": "Named-specialist confidence disappears with Tableau",
@@ -144,17 +145,18 @@
       "phases": [
         {
           "headline": "<strong>$7.07M</strong> closed across all clouds",
-          "body": "Total Day-1 closed ACV is $7.07M across 15 cloud/segment lines, headed by Other/ENTR ($3.25M) and Slack/ENTR ($1.91M)."
+          "body": "This is the same $7.07M from the Executive Summary, reorganized by Tableau's certified cloud/segment taxonomy — Other/ENTR and Slack/ENTR are still the two largest lines, but now sit alongside <strong>13 smaller lines</strong> that never surfaced by name upstream."
         },
         {
           "headline": "ENTR carries <strong>90%</strong> of the total",
-          "body": "ENTR contributes about $6.35M while CMRCL contributes roughly $719K — Analytics is entirely CMRCL at $115K, worth watching as a Q4 specialist-coverage question."
+          "body": "ENTR contributes about <strong>$6.35M</strong> while CMRCL contributes roughly $719K — Analytics is entirely CMRCL at $115K, worth watching as a Q4 specialist-coverage question."
         },
         {
           "headline": "Six ENTR lines hold the total",
-          "body": "Other, Slack, Marketing, Sales, Salesforce Platform, and Service make up ENTR's $6.35M, with Other/ENTR alone requiring Finplan normalization as a likely multi-cloud line."
+          "body": "Other, Slack, Marketing, Sales, Salesforce Platform, and Service make up ENTR's $6.35M, with Other/ENTR alone <strong>requiring Finplan normalization</strong> as a likely multi-cloud line."
         }
       ],
+      "suggestedAction": "Route the $3.25M Other/ENTR line through Finplan normalization this week — it's the single largest closed line and the most likely to be quietly blending multiple clouds.",
       "metrics": {
         "totalACV": 7.07,
         "totalACVLabel": "$7.07M",
@@ -297,17 +299,18 @@
       "phases": [
         {
           "headline": "Top 15 deals, <strong>$142.1M</strong> combined",
-          "body": "Uber Renewal ($21.1M, Stage 01) and Anthropic Headless Early Renewal ($20.0M, Stage 05/Commit) lead the open stack, with DoorDash ($18.4M) and Anthropic Headless Upside ($5.0M) rounding out the four Aug-31 close deals."
+          "body": "Four deals share an Aug 31 close date:<ul class=\"detail-list\"><li>Uber Renewal — $21.1M (Stage 01)</li><li>Anthropic Headless Early Renewal — $20.0M (Stage 05 / Commit)</li><li>DoorDash — $18.4M (Stage 02)</li><li>Anthropic Headless Upside — $5.0M (Stage 05)</li></ul><strong>$64.5M lands or slips on a single day.</strong>"
         },
         {
           "headline": "Two Commit deals anchor August",
-          "body": "Anthropic Headless ($20.0M) and Uber CSG ($9.4M, Sep 25) are the only two Commit-category deals — three more August deals total $45.2M in Best Case/Pipeline, with no near-term backstop if either Commit deal slips."
+          "body": "Anthropic Headless ($20.0M) and Uber CSG ($9.4M, Sep 25) are the only two Commit-category deals — three more August deals total $45.2M in Best Case/Pipeline, with <strong>no near-term backstop if either Commit deal slips</strong>."
         },
         {
           "headline": "Uber and DoorDash need to move",
-          "body": "Uber Renewal sits at Stage 01 with an Aug 31 close — a stage/date misalignment — while DoorDash's Stage 02/Best Case needs meaningful progression this month to stay credible."
+          "body": "Uber Renewal sits at Stage 01 with an Aug 31 close — <strong>a stage/date misalignment</strong> — while DoorDash's Stage 02/Best Case needs meaningful progression this month to stay credible."
         }
       ],
+      "suggestedAction": "Build a contingency plan for the $45.2M in Best Case/Pipeline deals now, in case either of August's two Commit deals slips past quarter-close.",
       "metrics": {
         "maxScale": 21.1,
         "deals": [
@@ -537,17 +540,18 @@
       "phases": [
         {
           "headline": "Data Foundation ENTR is down <strong>48%</strong> Y/Y",
-          "body": "ENTR carried 63% of Data Foundation ACV in June but shrank nearly half year-over-year; Q3 open pipe (NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M) is all Stage 02 — Green Dot ($1.6M, Stage 03, Aug 31) is the nearest-term bet."
+          "body": "ENTR carried 63% of Data Foundation ACV in June before that decline — this quarter's open pipe (NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M) is all still Stage 02, leaving <strong>Green Dot's $1.6M</strong> as the only near-term bet close enough (Stage 03, Aug 31) to matter for August."
         },
         {
           "headline": "A few named SEs carry Analytics",
-          "body": "Analytics closed book is just $115K CMRCL on Day 1; Elizabeth Lawrence shows $1.71M closed won but near-zero open pipe, leaving Mary Love's $3.58M open pipe as the primary Analytics Q3 bet."
+          "body": "Analytics' book stays tiny, as flagged in the cloud mix above — Elizabeth Lawrence shows $1.71M closed won but near-zero open pipe, leaving <strong>Mary Love's $3.58M open pipe</strong> as the primary Analytics Q3 bet."
         },
         {
           "headline": "MuleSoft's commit stack runs low-dollar",
-          "body": "MuleSoft's Commit-category deals — MS-ABB ($700K), MS-BCI Miami ($175K), MS-WTA Tour ($116K), MS-Nestle Organic ($50K) — concentrate quarter-close risk in a handful of sub-$200K lines."
+          "body": "MuleSoft's Commit-category deals concentrate quarter-close risk in a handful of sub-$200K lines:<ul class=\"detail-list\"><li>MS-ABB — <strong>$700K</strong></li><li>MS-BCI Miami — $175K</li><li>MS-WTA Tour — $116K</li><li>MS-Nestle Organic — $50K</li></ul>"
         }
       ],
+      "suggestedAction": "Push NVIDIA's three Stage-02 ENTR deals (SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M) toward a concrete August milestone — none of Data Foundation's recovery pipe has moved past Stage 02 yet.",
       "metrics": {
         "tips": [
           "Data Foundation ENTR closed $22M in June (-48% Y/Y). Q3 pipe: NVIDIA SELA $5.5M, AELA Versant $2.5M, NVIDIA AELA $2M — all Stage 02. Green Dot $1.6M (Stage 03, Aug 31) is the nearest-term bet. Same certified ACV rollup both quarters, so the Y/Y comparison is apples-to-apples.",
@@ -647,7 +651,7 @@
       "accent": "#7C5CFC",
       "kicker": "Q4 · Specialist Closed Won + Open Pipe",
       "title": "Named specialist wins are strong, coverage is uneven",
-      "standfirst": "Three named specialists — Burdick, Leonard, and Walcott — lead closed-won, but coverage across the rest is uneven.",
+      "standfirst": "As flagged in the Executive Summary, Burdick, Leonard, and Walcott lead closed-won — the open question here is why coverage falls off a cliff everywhere else.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau Specialist ACV Insights",
       "dashboard": "Specialist ACV Insights",
@@ -656,17 +660,18 @@
       "phases": [
         {
           "headline": "Burdick, Leonard, and Walcott lead Day-1 CW",
-          "body": "Paul Burdick ($2.15M, AI and Data), Lauren Leonard ($1.87M, Slack), and Todd Walcott ($1.83M, Service) are the top three named specialists in closed-won."
+          "body": "Paul Burdick ($2.15M, AI and Data), Lauren Leonard ($1.87M, Slack), and Todd Walcott ($1.83M, Service) top the leaderboard — but as the chart shows, <strong>coverage drops off sharply</strong> after these three."
         },
         {
           "headline": "Mary Love carries <strong>$3.58M</strong> OP alone",
-          "body": "Elizabeth Lawrence's $1.71M closed-won comes with just $1.1K open pipe — Mary Love's $3.58M open pipe is the real Analytics coverage bet for the rest of Q3."
+          "body": "As flagged in the Segment Gaps chapter, Elizabeth Lawrence's $1.71M closed-won comes with just <strong>$1.1K open pipe</strong> — Mary Love's $3.58M open pipe carries the Analytics bet instead."
         },
         {
           "headline": "Roll-up rows still hide the map",
-          "body": "Unmapped roll-up rows — Sales ($769.7M OP), Other ($308.3M OP), Integration ($423.2M OP) — dwarf every named specialist and may hide real coverage or data-mapping gaps."
+          "body": "Three unmapped roll-up rows dwarf every named specialist and may hide real coverage or data-mapping gaps:<ul class=\"detail-list\"><li>Sales — $769.7M OP</li><li>Other — $308.3M OP</li><li>Integration — <strong>$423.2M OP</strong></li></ul>"
         }
       ],
+      "suggestedAction": "Loop in Elizabeth Lawrence this week to convert her Analytics closed-won momentum into named open pipe before Q3 closes — right now her coverage gap is total.",
       "metrics": {
         "maxScale": 3.6,
         "rows": [
@@ -989,17 +994,18 @@
       "phases": [
         {
           "headline": "Monthly discipline, full pipe, ENTR accountability",
-          "body": "Lenore's Jul 2 Data Foundation post cites June finishing 10% below Day-1 commit; top performers Julie Nemirovsky (+145% Y/Y) and Danilo Bordini (+136% Y/Y) show what accountability in ENTR looks like."
+          "body": "Data Foundation's three stated Q3 priorities trace straight back to that shortfall: <strong>make every month</strong>, 100% pipe gen, and CS stabilization. Julie Nemirovsky (+145% Y/Y) and Danilo Bordini (+136% Y/Y) are the two reps already showing what that discipline looks like."
         },
         {
           "headline": "Sustain the Q2 strat momentum",
-          "body": "TMT's Jul 2 post reports June at +324% Y/Y, powered by a $97.7M Strat quarter (974% of plan) led by Zayo ($1.6M) and Databricks ($1.4M) — Q3 priorities are run rate, Core Clouds, pipe gen, and Dreamforce."
+          "body": "TMT's Jul 2 post fills in the Strat spike flagged in the Executive Summary: June closed at <strong>+324% Y/Y</strong>, powered by a $97.7M Strat quarter (974% of plan) led by Zayo ($1.6M) and Databricks ($1.4M) — Q3 priorities are run rate, Core Clouds, pipe gen, and Dreamforce."
         },
         {
           "headline": "Dreamforce is the joint lever",
-          "body": "Day-1 Commit sits at $112.4M against a $198M FQ2 reference; pipe gen is swinging by cloud (Slack +33%, AI and Data +15%, Sales -15%) while the Jul 27 MNW snippet flags Rubrik's $5.67M renewal and Agentforce Co-Worker going live Aug 4."
+          "body": "Day-1 Commit sits at $112.4M against a $198M FQ2 reference. Pipe gen is swinging hard by cloud:<ul class=\"detail-list\"><li>Slack — +33%</li><li>AI and Data — +15%</li><li>Sales — -15%</li></ul>The Jul 27 MNW snippet adds two more signals: Rubrik's <strong>$5.67M renewal</strong> under evaluation to pull into September, and Agentforce Co-Worker going live Aug 4."
         }
       ],
+      "suggestedAction": "Confirm with the MNW team this week whether Rubrik's $5.67M renewal is really pulling into September, before it quietly reshapes the forecast either way.",
       "metrics": {
         "nodes": [
           {
@@ -1152,17 +1158,18 @@
       "phases": [
         {
           "headline": "$7.07M closed against <strong>$112.4M</strong> commit",
-          "body": "Day-1 Closed ACV is $7.07M with Day-1 Commit anchored at $112.4M — Paul Burdick's $2.15M is the top named-specialist closed-won line."
+          "body": "$7.07M in Closed ACV is just <strong>6% of the way</strong> to the $112.4M Day-1 Commit target — the two headline numbers from the Executive Summary, side by side on one scale for the first time."
         },
         {
           "headline": "FQ2 closed at <strong>$198M</strong> commit",
-          "body": "That close-day reference should frame expectations for this quarter, alongside Mary Love's $3.58M Analytics open pipe as the top specialist coverage signal to monitor."
+          "body": "$112.4M in Day-1 Commit is barely <strong>57% of FQ2's $198M</strong> close-day reference — a real gap, but Day-1 figures always understate where a quarter finishes."
         },
         {
           "headline": "Anthropic Headless is the pressure point",
-          "body": "At $20.0M (Stage 05, Commit), it remains the highest-urgency node in the scorecard, just ahead of Uber CSG's $9.4M Commit deal and the $700K MS-ABB MuleSoft commit line."
+          "body": "As the two Commit-category deals from the pipeline view, <strong>Anthropic Headless ($20.0M)</strong> and Uber CSG ($9.4M) remain the scorecard's highest-urgency nodes — both dwarfing MuleSoft's $700K MS-ABB commit line."
         }
       ],
+      "suggestedAction": "Set a weekly Closed-ACV-vs-Commit checkpoint through August, using FQ2's $198M finish — not the $112.4M Day-1 anchor — as the real pace-setting bar.",
       "metrics": {
         "scaleMax": 210,
         "points": [
@@ -1366,17 +1373,18 @@
       "phases": [
         {
           "headline": "Anthropic Headless: <strong>$20.0M</strong> commit anchor",
-          "body": "The largest committable deal in the portfolio must close cleanly — confirm the checklist, approvals, and documentation are complete before Aug 31."
+          "body": "The largest committable deal in the portfolio must close cleanly — <strong>confirm the checklist, approvals, and documentation are complete</strong> before Aug 31."
         },
         {
           "headline": "Uber and DoorDash face timing pressure",
-          "body": "Uber Renewal's $21.1M sits at Stage 01 with an Aug 31 close (a real misalignment), while DoorDash's $18.4M Best Case needs progression this month or it's a material miss."
+          "body": "As flagged in the pipeline view, <strong>Uber's $21.1M Stage-01/Aug-31 mismatch</strong> remains unresolved, and DoorDash's $18.4M Best Case still needs progression this month or it's a material miss."
         },
         {
           "headline": "Green Dot and NVIDIA need proof",
-          "body": "Green Dot's $1.6M needs to advance to Commit within 10 days, and NVIDIA's $5.5M SELA Upside needs a concrete August milestone to stay a credible Q3 bet."
+          "body": "Two more bets flagged in the Segment Gaps chapter need proof this month: Green Dot's $1.6M advancing to Commit <strong>within 10 days</strong>, and NVIDIA's $5.5M SELA Upside landing a concrete August milestone."
         }
       ],
+      "suggestedAction": "Assign named owners and this-week checkpoints to all five deals here — not just the two Commit-category ones — before next week's forecast call.",
       "metrics": {
         "deals": [
           {
@@ -1465,17 +1473,18 @@
       "phases": [
         {
           "headline": "Three items sit in the red zone",
-          "body": "Data Foundation's ENTR recovery, August commit concentration ($20M + $9.4M in just two deals), and the Uber stage/date misalignment are the three highest-severity items entering Q3."
+          "body": "The register consolidates three risks already flagged earlier — Data Foundation's ENTR recovery, <strong>the $20M + $9.4M August commit concentration</strong>, and Uber's stage/date misalignment — as this week's highest-severity items."
         },
         {
           "headline": "Org62 and Tableau agree",
-          "body": "Five more risks round out the register: thin Analytics specialist coverage, a backloaded October pipe, Green Dot's advancement risk, unproven NVIDIA Strat deals, and unvalidated Shawn Whitcomb org numbers."
+          "body": "Five more risks round out the register:<ul class=\"detail-list\"><li>Thin Analytics specialist coverage</li><li>A backloaded October pipe</li><li>Green Dot's advancement risk</li><li>Unproven NVIDIA Strat deals</li><li>Unvalidated Shawn Whitcomb org numbers</li></ul>"
         },
         {
           "headline": "Two controls lead the response",
-          "body": "Stage/date correction on Uber and commit-depth reinforcement around the two August anchors are the top-priority controls for week one."
+          "body": "Stage/date correction on Uber and commit-depth reinforcement around the two August anchors are the <strong>top-priority controls for week one</strong>."
         }
       ],
+      "suggestedAction": "Assign a named risk owner and a Friday check-in to each of the three red-zone items before the week starts.",
       "metrics": {
         "risks": [
           {
@@ -1647,7 +1656,7 @@
       "accent": "#6D5BD0",
       "kicker": "Cross-Dashboard Synthesis",
       "title": "All sources converge on the same strategic pattern",
-      "standfirst": "Tableau, Salesforce, specialist, and Slack data all converge on the same read: Slack/ENTR is this quarter's standout.",
+      "standfirst": "Tableau's closed-ACV and specialist data, Salesforce's pipeline, and Slack all converge on the same read: Slack/ENTR is this quarter's standout.",
       "freshness": "Aug 1, 2026",
       "source": "Tableau + Org62 + Slack",
       "dashboard": "Cross-dashboard synthesis",
@@ -1656,17 +1665,18 @@
       "phases": [
         {
           "headline": "Four sources, one story",
-          "body": "Closed ACV, pipeline, specialist, and Slack framing agree: Slack/ENTR ($1.91M) is the strongest closed-book performer, consistent with a +5392% Y/Y Slack surge Lenore flagged in June."
+          "body": "Closed ACV, pipeline, specialist, and Slack framing agree: Slack/ENTR ($1.91M) is the strongest closed-book performer, consistent with a <strong>+5392% Y/Y Slack surge</strong> Lenore flagged in June."
         },
         {
           "headline": "TMT momentum must offset ENTR recovery",
-          "body": "Service specialists hold 5 of the top 15 named closed-won lines, while Integration's $423M roll-up open pipe carries no named-specialist attribution — a coverage gap worth validating."
+          "body": "Service specialists hold 5 of the top 15 named closed-won lines. Integration's $423M roll-up open pipe — flagged in the Specialist chapter — carries the <strong>same zero-named-attribution coverage gap as Elizabeth Lawrence</strong>, just at roll-up scale."
         },
         {
           "headline": "A few paths carry the outcome",
-          "body": "TMT carried Q2 via a Strat spike; Data Foundation faces an ENTR recovery story. Q3 will show whether Dreamforce becomes the shared catalyst both portfolios need."
+          "body": "That TMT-Strat-vs-Data-Foundation-ENTR split — introduced in the Executive Summary, detailed in the Slack chapter — still frames Q3: the open question is whether <strong>Dreamforce becomes the shared catalyst</strong> both portfolios need."
         }
       ],
+      "suggestedAction": "Validate the Integration cloud's $423M unmapped open pipe with RevOps before treating it as real coverage rather than a data-mapping artifact.",
       "metrics": {
         "sources": [
           {
@@ -1756,17 +1766,18 @@
       "phases": [
         {
           "headline": "Close Anthropic. Fix Uber's dates.",
-          "body": "Verify the $20M Anthropic Headless close checklist is complete, and get AE clarity on whether Uber Renewal's Aug 31 target at Stage 01 is real or should move."
+          "body": "Verify the $20M Anthropic Headless close checklist is complete, and get AE clarity on Uber's <strong>still-unresolved Stage-01/Aug-31 mismatch</strong> — real target, or should it move?"
         },
         {
           "headline": "Push DoorDash, Anthropic Upside, Green Dot",
-          "body": "Two Best Case deals totaling $23.4M need stage progression this month, and Green Dot's $1.6M needs a concrete mutual plan to reach Commit within 10 days."
+          "body": "Two Best Case deals totaling <strong>$23.4M</strong> need stage progression this month, and Green Dot's $1.6M still needs that concrete mutual plan to reach Commit within 10 days."
         },
         {
           "headline": "Pressure-test NVIDIA, build Dreamforce pipe",
-          "body": "NVIDIA's SELA ($5.5M) and AELA ($2M) Strat bets need milestone advancement or should move to Q4 — and Dreamforce registration targets close out the roadmap as the shared demand-gen lever."
+          "body": "NVIDIA's Strat bets (SELA $5.5M, AELA $2M) need milestone advancement or should move to Q4 — the more novel piece is <strong>Dreamforce registration targets</strong> closing out the roadmap as the shared demand-gen lever both portfolios can pull together."
         }
       ],
+      "suggestedAction": "Lock owners and dates against all six steps by end of day Monday — the $41.1M at stake in steps 1–2 alone can't wait for a later planning cycle.",
       "metrics": {
         "steps": [
           {
