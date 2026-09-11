@@ -20,26 +20,51 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   --theme-transition: background-color 0.55s var(--ease), color 0.55s var(--ease), border-color 0.55s var(--ease), box-shadow 0.55s var(--ease);
+
+  /* The one dark palette used everywhere direct mode goes dark — the
+     chapter theme below, and the hero/subject-intro rule further down
+     that darkens immediately with the master toggle (see body.direct-
+     active) rather than waiting for scroll. Defined once here so both
+     places stay in sync instead of duplicating the same hex values. */
+  --dark-ink: #eef0f6;
+  --dark-ink-soft: #a7aec2;
+  --dark-paper: #121319;
+  --dark-paper-raised: #1b1d27;
+  --dark-line: rgba(255, 255, 255, 0.12);
+  --dark-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --dark-shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+  --dark-tooltip-bg: #2a2d3a;
+  --dark-tooltip-ink: #ffffff;
+  --dark-tooltip-border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-/* Dark theme — tied 1:1 to the existing "See it without Tableau's Knowledge
-   Layer" toggle (body.direct-mode). Deliberately reusing that single class
-   as the theme trigger rather than adding a second one: direct-only mode
-   and dark mode are always the same state in this prototype, so one class
-   keeps the mode/theme mapping unambiguous. Every color below is chosen to
-   read as a deliberate, premium dark surface (not just an inverted light
-   theme) while keeping the same restrained, editorial palette. */
-body.direct-mode {
-  --ink: #eef0f6;
-  --ink-soft: #a7aec2;
-  --paper: #121319;
-  --paper-raised: #1b1d27;
-  --line: rgba(255, 255, 255, 0.12);
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
-  --tooltip-bg: #2a2d3a;
-  --tooltip-ink: #ffffff;
-  --tooltip-border: 1px solid rgba(255, 255, 255, 0.1);
+/* Dark theme — tied to the master toggle (body.direct-active, set once in
+   app.js's setMode), so the whole page's background/ink flips the instant
+   you turn it on. An earlier version scoped this per chapter instead
+   (.chapter-direct), so the page would darken one chapter at a time as
+   you scrolled into each — the intent was to avoid dumping every content
+   change on you at once, but in practice it meant scrolling past a
+   not-yet-reached chapter showed a flash of the old light background,
+   which read as broken. Splitting the two concerns fixes that: the THEME
+   (this rule — background, ink, chart-legibility repaints below) is now
+   global and instant, so there's never a light gap to scroll through.
+   Which CONTENT differences are visible (struck-through claims, the
+   breakdown card, tiered numbers/badges) still builds progressively per
+   chapter as you scroll — see .chapter-direct further down and
+   revealChapterDirect/isChapterDirect in app.js — since that's the part
+   actually worth pacing out. */
+body.direct-active {
+  --ink: var(--dark-ink);
+  --ink-soft: var(--dark-ink-soft);
+  --paper: var(--dark-paper);
+  --paper-raised: var(--dark-paper-raised);
+  --line: var(--dark-line);
+  --shadow-sm: var(--dark-shadow-sm);
+  --shadow-lg: var(--dark-shadow-lg);
+  --tooltip-bg: var(--dark-tooltip-bg);
+  --tooltip-ink: var(--dark-tooltip-ink);
+  --tooltip-border: var(--dark-tooltip-border);
+  background: var(--paper);
 }
 
 html {
@@ -184,219 +209,6 @@ body {
   border-color: var(--ink);
   box-shadow: var(--shadow-sm);
   transform: translateY(-1px);
-}
-
-/* Compare toggle — a small, persistent switch living in the topbar next to
-   the full dark-mode button, deliberately independent of it. Turning this
-   on does NOT touch body.direct-mode/the light/dark theme; it only starts
-   driving the floating .compare-card below off the same active-chapter
-   tracking that feeds the progress dots. The two controls are meant to be
-   used in any combination (see toggleCompare/toggleMode in app.js), so
-   neither one's markup or styling reaches into the other's state. */
-.compare-toggle-btn {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--ink-soft);
-  background: transparent;
-  border: none;
-  padding: 0.3rem 0.2rem;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.compare-toggle-btn:hover {
-  color: var(--ink);
-}
-
-.compare-toggle-track {
-  position: relative;
-  width: 30px;
-  height: 17px;
-  border-radius: 100px;
-  background: var(--line);
-  transition: background 0.3s ease;
-  flex-shrink: 0;
-}
-
-.compare-toggle-knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  background: var(--paper-raised);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
-  transition: transform 0.25s var(--ease);
-}
-
-.compare-toggle-btn[aria-pressed="true"] .compare-toggle-track {
-  background: var(--accent);
-}
-
-.compare-toggle-btn[aria-pressed="true"] .compare-toggle-knob {
-  transform: translateX(13px);
-}
-
-.compare-toggle-btn[aria-pressed="true"] .compare-toggle-label {
-  color: var(--ink);
-}
-
-/* ---------------- Compare card (scroll-synced "what's wrong" panel) ----------------
-   Fixed bottom-right, well clear of the vertical progress-dot rail. Sized
-   as a small card, not a sidebar — condensed to a tier dot + chapter name
-   + one fact line, because the whole point (per product direction) is a
-   side-by-side glance while staying in the light/trusted reading feed, not
-   a second thing competing for sustained attention. Collapses to a tiny
-   dot-only indicator (.compare-card-indicator) rather than fully
-   disappearing, so re-expanding doesn't require hunting back up to the
-   topbar switch. */
-.compare-card {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 50;
-  width: 240px;
-  max-width: calc(100vw - 24px);
-  padding: 0.65rem 0.8rem 0.7rem;
-  border-radius: 12px;
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  box-shadow: var(--shadow-lg);
-  opacity: 0;
-  transform: translateY(10px) scale(0.97);
-  pointer-events: none;
-  transition: opacity 0.28s var(--ease), transform 0.28s var(--ease), background-color 0.55s var(--ease), border-color 0.55s var(--ease);
-}
-
-.compare-card.visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.compare-card-collapse {
-  position: absolute;
-  top: 6px;
-  right: 7px;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: none;
-  background: transparent;
-  color: var(--ink-soft);
-  font-size: 0.95rem;
-  line-height: 1;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.compare-card-collapse:hover {
-  background: var(--line);
-  color: var(--ink);
-}
-
-.compare-card-header {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 1.1rem 0.3rem 0;
-}
-
-.compare-card-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  flex-shrink: 0;
-  background: var(--accent);
-  transition: background 0.3s ease;
-}
-
-.compare-card-eyebrow {
-  font-size: 0.6rem;
-  font-weight: 800;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-}
-
-.compare-card-chapter {
-  margin: 0 0 0.18rem;
-  font-size: 0.76rem;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.compare-card-fact {
-  margin: 0;
-  font-size: 0.74rem;
-  line-height: 1.42;
-  color: var(--ink-soft);
-}
-
-.compare-card-indicator {
-  position: fixed;
-  right: 16px;
-  bottom: 16px;
-  z-index: 50;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  border: 1px solid var(--line);
-  background: var(--paper-raised);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  opacity: 0;
-  transform: scale(0.85);
-  pointer-events: none;
-  transition: opacity 0.25s var(--ease), transform 0.25s var(--ease), background-color 0.55s var(--ease), border-color 0.55s var(--ease);
-}
-
-.compare-card-indicator.visible {
-  opacity: 1;
-  transform: scale(1);
-  pointer-events: auto;
-}
-
-.compare-card-indicator-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--accent);
-  transition: background 0.3s ease;
-}
-
-@media (max-width: 480px) {
-  .compare-toggle-label {
-    display: none;
-  }
-  .compare-toggle-btn {
-    gap: 0;
-    padding: 0.3rem;
-  }
-  .compare-card {
-    right: 10px;
-    bottom: 10px;
-    width: 210px;
-    max-width: calc(100vw - 20px);
-    padding: 0.55rem 0.7rem 0.6rem;
-  }
-  .compare-card-indicator {
-    right: 10px;
-    bottom: 10px;
-    width: 36px;
-    height: 36px;
-  }
 }
 
 /* ---------------- Data fallback notice ----------------
@@ -1419,22 +1231,24 @@ body {
    phrases are tinted in their own tier color rather than a flat red, so a
    grey ("would require manual reconstruction") strike reads visually
    distinct from a red ("wrong/unavailable") one, matching the same
-   red/grey vocabulary used everywhere else in direct mode. Only active
-   inside .direct-mode: in the trusted feed these spans are never created,
-   so normal paragraphs are unaffected. Now covers the action-inline
-   sentence too, since it lives inside .detail-paragraph rather than its
-   own separate element. */
-.direct-mode .detail-paragraph s {
+   red/grey vocabulary used everywhere else in direct mode. Scoped to
+   .chapter-direct (the class a chapter carries only once IT has flipped
+   into direct mode — see revealChapterDirect in app.js), not a body-level
+   class: chapters below the one you're reading stay in their trusted
+   feed, struck-through spans and all, until you actually scroll to them.
+   Now covers the action-inline sentence too, since it lives inside
+   .detail-paragraph rather than its own separate element. */
+.chapter-direct .detail-paragraph s {
   text-decoration-thickness: 1.5px;
   text-decoration-skip-ink: none;
 }
 
-.direct-mode s.strike-red {
+.chapter-direct s.strike-red {
   color: color-mix(in srgb, #ff7a5c 82%, var(--ink-soft));
   text-decoration-color: color-mix(in srgb, #ff7a5c 75%, transparent);
 }
 
-.direct-mode s.strike-grey {
+.chapter-direct s.strike-grey {
   color: color-mix(in srgb, #b7c0d1 75%, var(--ink-soft));
   text-decoration-color: color-mix(in srgb, #b7c0d1 80%, transparent);
 }
@@ -1448,15 +1262,15 @@ body {
   display: none;
 }
 
-body.direct-mode .direct-breakdown {
+.chapter-direct .direct-breakdown {
   display: block;
   margin-top: 1rem;
 }
 
-/* This card only ever renders while dark mode is active (see
-   body.direct-mode .direct-breakdown above), so — like the tier colors
-   above — it's tuned directly for the dark surface rather than needing a
-   separate light/dark variant. */
+/* This card only ever renders while a chapter has flipped into direct
+   mode (see .chapter-direct .direct-breakdown above), so — like the tier
+   colors above — it's tuned directly for the dark surface rather than
+   needing a separate light/dark variant. */
 .direct-breakdown-card {
   border-radius: 12px;
   border: 1px solid rgba(255, 122, 92, 0.3);
@@ -1673,9 +1487,18 @@ body.direct-mode .direct-breakdown {
   margin-bottom: 0;
 }
 
-/* ---------------- Direct-only compare mode ---------------- */
+/* ---------------- Direct-only theme (global + instant) ----------------
+   The dark theme itself is global and instant now (body.direct-active,
+   toggled once by the master switch — see the shared block near :root).
+   An earlier version scoped it to whichever chapters had individually
+   flipped, so the background would only go dark one chapter at a time as
+   you scrolled — the gap between one dark chapter and the next
+   not-yet-reached one showed a flash of the old light page, which read as
+   broken rather than intentional. The CONTENT differences (strikes,
+   breakdown card, tiered numbers/badges) still build progressively per
+   chapter — see .chapter-direct below — only the theme itself is global. */
 
-body.direct-mode .topbar-dot {
+body.direct-active .topbar-dot {
   background: #ff8a68;
   box-shadow: 0 0 0 4px rgba(255, 138, 104, 0.18);
 }
@@ -1698,40 +1521,52 @@ body.direct-mode .topbar-dot {
    affecting any color that already reads fine on dark (chapter accents,
    the lighter greys, DIRECT_TIER_COLORS, which only ever render while this
    same dark theme is active and so are defined dark-safe already). Scoped
-   to svg so it can never affect non-chart UI. */
-body.direct-mode svg [fill="#12141c"] { fill: #eef0f6; }
-body.direct-mode svg [fill="#565b6b"] { fill: #aab0c2; }
-body.direct-mode svg [stroke="#565b6b"] { stroke: #aab0c2; }
-body.direct-mode svg [fill="#6b7180"] { fill: #b7bccb; }
+   to body.direct-active svg (global, same as the theme itself) rather
+   than to individual revealed chapters — a chapter's chart can otherwise
+   still be showing its trusted numbers (that part stays progressive) while
+   the page around it is already dark, and this keeps that trusted chart
+   legible against the now-dark backdrop the moment the toggle is on. */
+body.direct-active svg [fill="#12141c"] { fill: #eef0f6; }
+body.direct-active svg [fill="#565b6b"] { fill: #aab0c2; }
+body.direct-active svg [stroke="#565b6b"] { stroke: #aab0c2; }
+body.direct-active svg [fill="#6b7180"] { fill: #b7bccb; }
 
 /* Near-white grid/baseline/backdrop colors — inverted to subtle light
    marks on the dark surface instead of the (now blinding) near-white they
    were tuned for on paper. */
-body.direct-mode svg [fill="#faf9f6"] { fill: #1b1d27; }
-body.direct-mode svg [stroke="#e6e3dc"] { stroke: rgba(255, 255, 255, 0.18); }
-body.direct-mode svg [stroke="#efece4"] { stroke: rgba(255, 255, 255, 0.09); }
-body.direct-mode svg [stroke="#f0eee7"] { stroke: rgba(255, 255, 255, 0.09); }
-body.direct-mode svg [stroke="#c9cee0"] { stroke: rgba(255, 255, 255, 0.3); }
+body.direct-active svg [fill="#faf9f6"] { fill: #1b1d27; }
+body.direct-active svg [stroke="#e6e3dc"] { stroke: rgba(255, 255, 255, 0.18); }
+body.direct-active svg [stroke="#efece4"] { stroke: rgba(255, 255, 255, 0.09); }
+body.direct-active svg [stroke="#f0eee7"] { stroke: rgba(255, 255, 255, 0.09); }
+body.direct-active svg [stroke="#c9cee0"] { stroke: rgba(255, 255, 255, 0.3); }
 
 /* Primary-label chip (mountPrimaryLabel) — the one always-on data label per
    chart. Its background/border/leader are painted with literal
    white/near-black rgba so they read as a light paper chip regardless of
    theme; dark mode gets its own chip surface instead. */
-body.direct-mode svg [fill="rgba(255,255,255,0.95)"] { fill: rgba(30, 33, 43, 0.96); }
-body.direct-mode svg [fill="rgba(238,240,243,0.95)"] { fill: rgba(46, 49, 61, 0.96); }
-body.direct-mode svg [stroke="rgba(18,20,28,0.12)"] { stroke: rgba(255, 255, 255, 0.22); }
-body.direct-mode svg [stroke="rgba(18,20,28,0.4)"] { stroke: rgba(255, 255, 255, 0.5); }
+body.direct-active svg [fill="rgba(255,255,255,0.95)"] { fill: rgba(30, 33, 43, 0.96); }
+body.direct-active svg [fill="rgba(238,240,243,0.95)"] { fill: rgba(46, 49, 61, 0.96); }
+body.direct-active svg [stroke="rgba(18,20,28,0.12)"] { stroke: rgba(255, 255, 255, 0.22); }
+body.direct-active svg [stroke="rgba(18,20,28,0.4)"] { stroke: rgba(255, 255, 255, 0.5); }
 
 /* Sentiment tones (SIGNAL_POSITIVE/SIGNAL_RISK) are genuinely mode-spanning
    — they render in trusted (light) mode too wherever a metric carries real
    good/bad valence — so unlike the tier colors above they need an explicit
    dark-mode-only brightened variant to stay legible and vivid rather than
    muddy against the dark backdrop. */
-body.direct-mode svg [fill="#1F8A70"] { fill: #35c79a; }
-body.direct-mode svg [stroke="#1F8A70"] { stroke: #35c79a; }
-body.direct-mode svg [fill="#C1440E"] { fill: #ff7a52; }
-body.direct-mode svg [stroke="#C1440E"] { stroke: #ff7a52; }
-body.direct-mode svg [fill="#C1440E99"] { fill: #ff7a5299; }
+body.direct-active svg [fill="#1F8A70"] { fill: #35c79a; }
+body.direct-active svg [stroke="#1F8A70"] { stroke: #35c79a; }
+body.direct-active svg [fill="#C1440E"] { fill: #ff7a52; }
+body.direct-active svg [stroke="#C1440E"] { stroke: #ff7a52; }
+body.direct-active svg [fill="#C1440E99"] { fill: #ff7a5299; }
+
+/* Guided reveal badges (see runGuidedReveal in app.js) — every tiered
+   element gets a small numbered badge mounted right on the chart, styled
+   entirely via inline SVG attrs (no CSS needed here). The explanation
+   text lives only in that same shape's existing hover/tap tooltip
+   (data-tip) — a separate always-on legend list under the chart read as
+   too busy sitting permanently in the page flow, so it was removed in
+   favor of just the on-chart marker. */
 
 @media (max-width: 760px) {
   .closing-grid {

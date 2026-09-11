@@ -67,9 +67,11 @@ function tintHex(hex, alphaHex) {
    which chart type renders them. */
 
 /* Tuned directly for legibility against the dark theme: a directTier only
-   ever gets applied while direct-only mode is active, and direct-only mode
-   and dark mode are the same state in this prototype (see body.direct-mode
-   in styles.css) — so there's no separate light-mode value to preserve. */
+   ever gets applied to a chapter once it's flipped into direct mode, and
+   direct-only mode and dark mode are the same state for that chapter in
+   this prototype (see .chapter-direct in styles.css, scoped per chapter
+   rather than to the whole document) — so there's no separate light-mode
+   value to preserve. */
 const DIRECT_TIER_COLORS = { yellow: "#e5ac4d", red: "#ff7a5c", grey: "#b7c0d1" };
 
 /* --------------------------- Sentiment/signal color system --------------- */
@@ -97,8 +99,14 @@ function toneColor(tone, fallback) {
 function applyDirectTier(node, tier, opts = {}) {
   if (!tier) {
     if (opts.clearWhenAbsent) setAttrs(node, { "stroke-dasharray": null });
+    node.removeAttribute("data-direct-tier");
     return;
   }
+  // Marks the element so the guided-reveal sequence (runGuidedReveal) can
+  // find every tiered shape in a chapter's chart in DOM order and walk
+  // through them one at a time, without each of the 11 chart renderers
+  // needing to opt into that separately.
+  node.setAttribute("data-direct-tier", tier);
   const color = DIRECT_TIER_COLORS[tier] || DIRECT_TIER_COLORS.grey;
   if (tier === "grey") {
     setAttrs(node, {
@@ -150,6 +158,17 @@ function applyDirectOverrides(base, overrides) {
     return merged;
   }
   return overrides;
+}
+
+/* Per-chapter direct-mode state. Unlike an earlier version of this
+   prototype, flipping the master "See it without Tableau's Knowledge
+   Layer" toggle no longer rewrites all 11 chapters at once — only the
+   chapters in state.revealedIds (the active one at toggle-on time, plus
+   whichever new ones you scroll into afterward) actually render their
+   direct-mode content. Everything below that used to read the global
+   state.mode for a specific chapter's render now reads this instead. */
+function isChapterDirect(chapter) {
+  return state.mode === "direct" && state.revealedIds.has(chapter.id);
 }
 
 function buildEffectiveChapter(chapter, mode) {
@@ -2665,7 +2684,10 @@ function mountRadialRings(svg, accent, metrics = {}) {
     const strokeColor = cfg.directTier ? (DIRECT_TIER_COLORS[cfg.directTier] || toneMap[cfg.tone]) : (toneMap[cfg.tone] || accent);
     const attrs = { class: "shape", cx, cy, r, fill: "none", stroke: strokeColor, "stroke-width": ringWidth, transform: `rotate(-90 ${cx} ${cy})`, "stroke-linecap": cfg.directTier === "grey" ? "butt" : "round", opacity: 0, "stroke-dasharray": cfg.directTier === "grey" ? `${Math.min(len, 6)} 5` : `${len} ${c - len}`, "stroke-dashoffset": 0 };
     const node = tip(svgEl("circle", attrs), cfg.tip);
-    if (cfg.directTier) node.dataset.tierOpacity = cfg.directTier === "grey" ? "0.65" : "0.9";
+    if (cfg.directTier) {
+      node.dataset.tierOpacity = cfg.directTier === "grey" ? "0.65" : "0.9";
+      node.setAttribute("data-direct-tier", cfg.directTier);
+    }
     svg.appendChild(node);
     return node;
   });
@@ -3608,6 +3630,7 @@ function mountNetwork(svg, accent, metrics = {}) {
     const flagSpoke = svgEl("line", { class: "shape", x1: hub.x, y1: hub.y, x2: fx, y2: fy, stroke: flagColor, "stroke-width": 2, "stroke-dasharray": "3 5", opacity: flagIsGreyedOut ? 0.25 : 0.5 });
     svg.appendChild(flagSpoke);
     flagNode = padHit(tip(svgEl("circle", { class: "shape", cx: fx, cy: fy, r: flagIsGreyedOut ? 16 : 24, fill: flagIsGreyedOut ? "none" : flagColor, opacity: flagIsGreyedOut ? 0.35 : 0.8, stroke: flagColor, "stroke-width": 2, "stroke-dasharray": "4 3" }), metrics.flag.tip));
+    if (metrics.flag.directTier) flagNode.setAttribute("data-direct-tier", metrics.flag.directTier);
     svg.appendChild(flagNode);
     // The coverage-gap dollar figure — synthesis's core finding — is
     // permanently visible above the hub regardless of phase, carrying the
@@ -3756,8 +3779,11 @@ const state = {
   mode: "trusted",
   chapters: [],
   activeId: null,
-  compareOn: false,
-  compareCollapsed: false,
+  // Chapter ids that have already flipped into direct-mode content. Reset
+  // whenever the master toggle returns to trusted, so re-entering direct
+  // mode always rebuilds progressively from whichever chapter is active
+  // again, rather than remembering last time's progress.
+  revealedIds: new Set(),
   dataSource: getInitialDataSource()
 };
 
@@ -3770,14 +3796,6 @@ const dataToggleDemoBtn = document.getElementById("data-toggle-demo");
 const dataToggleRealBtn = document.getElementById("data-toggle-real");
 const dataFallbackBanner = document.getElementById("data-fallback-banner");
 const dataFallbackBannerDismiss = document.getElementById("data-fallback-banner-dismiss");
-const compareToggleBtn = document.getElementById("compare-toggle-btn");
-const compareCard = document.getElementById("compare-card");
-const compareCardCollapseBtn = document.getElementById("compare-card-collapse");
-const compareCardIndicator = document.getElementById("compare-card-indicator");
-const compareCardDot = document.getElementById("compare-card-dot");
-const compareCardChapter = document.getElementById("compare-card-chapter");
-const compareCardFact = document.getElementById("compare-card-fact");
-const compareCardIndicatorDot = document.getElementById("compare-card-indicator-dot");
 const topbarNameEl = document.getElementById("topbar-name");
 const subjectNameEl = document.getElementById("subject-name");
 const subjectTitleEl = document.getElementById("subject-title");
@@ -4002,7 +4020,7 @@ function renderDirectBreakdown(breakdown) {
 function updateTrustIndicator(entry) {
   const dm = entry.chapter.directMode;
   const trigger = entry.infoTrigger;
-  if (state.mode !== "direct" || !dm) {
+  if (!isChapterDirect(entry.chapter) || !dm) {
     trigger.dataset.tier = "green";
     trigger.setAttribute("aria-label", "Data quality info — live, governed, sourced");
   } else {
@@ -4185,9 +4203,11 @@ function setupReadMore(entry) {
 
 function renderChapterMode(entry) {
   const chapter = entry.chapter;
-  const eff = buildEffectiveChapter(chapter, state.mode);
-  const renderAccent = resolveRenderAccent(chapter, state.mode);
+  const chapterMode = isChapterDirect(chapter) ? "direct" : "trusted";
+  const eff = buildEffectiveChapter(chapter, chapterMode);
+  const renderAccent = resolveRenderAccent(chapter, chapterMode);
   entry.section.style.setProperty("--chapter-accent", renderAccent);
+  entry.section.classList.toggle("chapter-direct", chapterMode === "direct");
 
   entry.svg.innerHTML = "";
   const renderChart = CHART_RENDERERS[chapter.chartType];
@@ -4234,7 +4254,7 @@ function renderChapterMode(entry) {
   // space. Trusted mode uses the chapter's authored standfirst as the
   // lede; direct mode reuses the same dm.note already written for the
   // info-panel rather than inventing a third near-duplicate summary.
-  const leadText = state.mode === "direct" && dm && dm.note ? dm.note : chapter.standfirst || "";
+  const leadText = chapterMode === "direct" && dm && dm.note ? dm.note : chapter.standfirst || "";
   if (leadText) {
     const lede = document.createElement("span");
     lede.className = "lede-inline";
@@ -4248,7 +4268,7 @@ function renderChapterMode(entry) {
   // comma-heavy sentence when a phase is really 3+ parallel facts. Using
   // innerHTML (not textContent) is what makes both possible; content is
   // first-party/authored, so sanitization isn't a concern here.
-  const strikes = state.mode === "direct" && dm ? dm.strikes : null;
+  const strikes = chapterMode === "direct" && dm ? dm.strikes : null;
   eff.phases.forEach((phase, i) => {
     const seg = document.createElement("span");
     seg.className = "seg";
@@ -4280,7 +4300,7 @@ function renderChapterMode(entry) {
   }
 
   entry.breakdownEl.innerHTML = "";
-  if (state.mode === "direct" && dm && dm.breakdown) {
+  if (chapterMode === "direct" && dm && dm.breakdown) {
     entry.breakdownEl.appendChild(renderDirectBreakdown(dm.breakdown));
   }
 
@@ -4375,6 +4395,64 @@ function hideTooltip() {
   tooltip.classList.remove("visible");
 }
 
+/* -------------------------------- Guided reveal ----------------------------
+   Runs right after a chapter flips into direct mode, and again every time
+   you re-enter an already-flipped chapter while scrolling in either
+   direction (see revealChapterDirect / updateActiveChapter). An earlier
+   version pulsed each tiered element one at a time on a fixed timer —
+   feedback was that it moved too fast and it was unclear which shape a
+   given tip actually belonged to. This version instead shows everything
+   at once: a small numbered badge mounted directly on every element the
+   chart tagged with data-direct-tier (set by applyDirectTier, reused
+   across all 11 chart renderers), positioned via that element's own
+   getBBox() so it works for any chart's coordinate system without
+   per-renderer changes. The explanatory text stays exactly where it
+   already lived — the standard hover/tap tooltip on that same shape (see
+   bindTooltips/data-tip), unchanged — rather than also being duplicated
+   into a permanent list under the chart, which read as too busy sitting
+   in the page flow. The badge itself has pointer-events:none, so it never
+   blocks hovering/tapping the shape underneath it. */
+
+function clearDirectBadges(entry) {
+  (entry.directBadgeNodes || []).forEach((n) => n.remove());
+  entry.directBadgeNodes = [];
+}
+
+function runGuidedReveal(entry) {
+  clearDirectBadges(entry);
+  const nodes = Array.from(entry.svg.querySelectorAll("[data-direct-tier]")).filter((node) => {
+    const op = parseFloat(node.getAttribute("opacity"));
+    return Number.isNaN(op) || op > 0.05;
+  });
+  if (!nodes.length) return;
+
+  const badgeNodes = [];
+  nodes.forEach((node, i) => {
+    const number = i + 1;
+    const tier = node.getAttribute("data-direct-tier");
+    const color = DIRECT_TIER_COLORS[tier] || DIRECT_TIER_COLORS.grey;
+
+    let bbox = null;
+    try {
+      bbox = node.getBBox();
+    } catch (err) {
+      bbox = null;
+    }
+    if (!bbox || bbox.width + bbox.height === 0) return;
+    const cx = bbox.x + bbox.width / 2;
+    const cy = bbox.y + bbox.height / 2;
+    const badge = svgEl("g", { class: "shape-static direct-tier-badge", "pointer-events": "none" });
+    badge.appendChild(svgEl("circle", { cx, cy, r: 9.5, fill: color, stroke: "#ffffff", "stroke-width": 1.4, opacity: 0.96 }));
+    const label = svgEl("text", { x: cx, y: cy + 3.5, "text-anchor": "middle", "font-size": String(number).length > 1 ? 8 : 9.5, "font-weight": 700, fill: "#ffffff", "font-family": "Inter, sans-serif" });
+    label.textContent = String(number);
+    badge.appendChild(label);
+    entry.svg.appendChild(badge);
+    badgeNodes.push(badge);
+  });
+
+  entry.directBadgeNodes = badgeNodes;
+}
+
 function bindInfoTrigger(trigger, chapter) {
   const text = `Freshness: ${chapter.freshness}\nSource: ${chapter.source}\nDashboard: ${chapter.dashboard}\nDatasource: ${chapter.datasource}`;
   const show = () => {
@@ -4384,7 +4462,7 @@ function bindInfoTrigger(trigger, chapter) {
     // folded into this icon's ring/corner-dot color (see
     // updateTrustIndicator). Trusted mode gets an explicit green line for
     // the same at-a-glance parity direct mode already had via badgeDirect.
-    const trustLine = state.mode === "direct"
+    const trustLine = isChapterDirect(chapter)
       ? `\n\n${dm ? dm.badgeDirect || "🟡 Ungoverned" : "🟡 Ungoverned"}\n${dm ? dm.note || "Semantic normalization skipped — compare only." : "Semantic normalization skipped — compare only."}`
       : "\n\n🟢 Live · governed · sourced — traces to a governed Tableau semantic definition or a hierarchy-scoped Org62 query.";
     infoPanel.textContent = `${text}${trustLine}`;
@@ -4425,7 +4503,22 @@ function updateActiveChapter() {
     state.activeId = best.chapter.id;
     state.chapters.forEach((e) => e.dot.classList.toggle("active", e === best));
     setBackdropTheme(best.chapter.accent);
-    if (state.compareOn) renderCompareCard(best.chapter);
+    // Direct mode builds progressively as you scroll, not all at once: the
+    // master toggle just decides whether newly-active chapters flip as you
+    // reach them (see revealChapterDirect / setMode below). This fires the
+    // same way regardless of scroll direction — updateActiveChapter only
+    // cares that a *different* chapter just became active, not which way
+    // you crossed into it — so scrolling back up through an already-flipped
+    // chapter re-runs its guided callout (the content itself doesn't need
+    // re-rendering, since it's already sitting in direct mode; only the
+    // pulse-and-tip walkthrough replays).
+    if (state.mode === "direct") {
+      if (!state.revealedIds.has(best.chapter.id)) {
+        revealChapterDirect(best);
+      } else {
+        runGuidedReveal(best);
+      }
+    }
   }
 }
 
@@ -4456,86 +4549,63 @@ function observeChapters() {
 }
 
 /* -------------------------------- Mode toggle ----------------------------- */
+/* Turning the Knowledge Layer toggle on no longer rewrites all 11 chapters
+   at once — that instant, page-wide flip (dark theme + struck-through text
+   + recolored charts everywhere simultaneously) was the "too much to take
+   in at once" problem. Now: the master toggle just arms direct mode and
+   immediately reveals the chapter currently in view (with a numbered
+   badge-and-legend callout over what changed, all at once — see
+   runGuidedReveal); every other chapter stays in its trusted state and
+   flips — the same way, with the same callout — only at the moment you
+   scroll into it (see updateActiveChapter). Turning the
+   toggle back off instantly restores every chapter to trusted, and the
+   next time you turn it on, the build-as-you-scroll experience starts
+   fresh from whatever chapter is active then. */
 
 function setMode(mode) {
   if (state.mode === mode) return;
   state.mode = mode;
-  document.body.classList.toggle("direct-mode", mode === "direct");
+  document.body.classList.toggle("direct-active", mode === "direct");
   modeBadge.textContent = mode === "trusted" ? "Trusted · Tableau MCP" : "Direct-only · No Knowledge Layer";
   modeBadge.classList.toggle("direct", mode === "direct");
   toggleBtn.textContent = mode === "trusted" ? "See it without Tableau's Knowledge Layer" : "Return to trusted view";
-  // Every chapter is content-reactive to mode: re-renders its chart from
-  // merged trusted/direct metrics (preserving whatever autoplay phase it's
-  // currently on), its chips, its headline/paragraph copy, and its trust
-  // badge — not just a CSS filter over the trusted-mode DOM.
-  state.chapters.forEach((entry) => renderChapterMode(entry));
+
+  if (mode === "direct") {
+    const activeEntry = state.chapters.find((e) => e.chapter.id === state.activeId) || state.chapters[0];
+    if (activeEntry) revealChapterDirect(activeEntry);
+  } else {
+    state.revealedIds.clear();
+    state.chapters.forEach((entry) => {
+      entry.section.classList.remove("chapter-direct");
+      // renderChapterMode wipes and remounts entry.svg, which already
+      // clears the guided-reveal badge nodes with it; this just resets
+      // the tracking array to match.
+      clearDirectBadges(entry);
+      renderChapterMode(entry);
+    });
+  }
 }
 
 toggleBtn.addEventListener("click", () => setMode(state.mode === "trusted" ? "direct" : "trusted"));
 
-/* -------------------------------- Compare toggle ----------------------------
-   A second, independent control: unlike the dark-mode toggle above, this
-   never touches body.direct-mode or re-renders any chapter — it only shows
-   a small floating card that mirrors whichever chapter the same
-   IntersectionObserver-driven updateActiveChapter() already decided is
-   "active" for the progress dots. Reusing chapter.directMode (the same
-   data source as the full direct-only mode) rather than duplicating any
-   copy, condensed to the single "Effect here" row — the one line that most
-   directly answers "what would be wrong with this section right now
-   without Tableau" — falling back to "Missing" if a chapter has no effect
-   row, and finally to badgeDirect's plain-language summary. */
-const COMPARE_TIER_COLOR = { red: "#ff7a5c", grey: "#b7c0d1", yellow: "#e5ac4d", mixed: "#ff7a5c" };
-
-function renderCompareCard(chapter) {
-  if (!chapter || !compareCardChapter) return;
-  const dm = chapter.directMode;
-  const tier = (dm && dm.tier) || "yellow";
-  compareCardDot.style.background = COMPARE_TIER_COLOR[tier] || COMPARE_TIER_COLOR.yellow;
-  compareCardIndicatorDot.style.background = compareCardDot.style.background;
-  compareCardChapter.textContent = chapter.kicker || chapter.title || "";
-  const breakdown = (dm && dm.breakdown) || {};
-  const fact =
-    breakdown.effect ||
-    breakdown.missing ||
-    (dm && dm.badgeDirect ? dm.badgeDirect.replace(/^[^\w"]+/, "") : "") ||
-    "No Knowledge Layer signal for this section.";
-  compareCardFact.textContent = fact;
+/* Flips exactly one chapter into direct-mode content (re-rendering its
+   chart/copy from the merged direct metrics, same as before) and then runs
+   a short guided callout over the specific elements that changed, reusing
+   whichever tip/strike text is already authored for that element — no new
+   copy needed, just a more deliberate way to notice it than "the whole
+   page went dark and you have to go hover things yourself." */
+function revealChapterDirect(entry) {
+  if (state.revealedIds.has(entry.chapter.id)) return;
+  state.revealedIds.add(entry.chapter.id);
+  renderChapterMode(entry);
+  runGuidedReveal(entry);
 }
-
-function updateCompareVisibility() {
-  const showCard = state.compareOn && !state.compareCollapsed;
-  const showIndicator = state.compareOn && state.compareCollapsed;
-  compareCard.classList.toggle("visible", showCard);
-  compareCard.setAttribute("aria-hidden", showCard ? "false" : "true");
-  compareCardIndicator.classList.toggle("visible", showIndicator);
-}
-
-compareToggleBtn.addEventListener("click", () => {
-  state.compareOn = !state.compareOn;
-  state.compareCollapsed = false;
-  compareToggleBtn.setAttribute("aria-pressed", String(state.compareOn));
-  updateCompareVisibility();
-  if (state.compareOn) {
-    const activeEntry = state.chapters.find((e) => e.chapter.id === state.activeId) || state.chapters[0];
-    if (activeEntry) renderCompareCard(activeEntry.chapter);
-  }
-});
-
-compareCardCollapseBtn.addEventListener("click", () => {
-  state.compareCollapsed = true;
-  updateCompareVisibility();
-});
-
-compareCardIndicator.addEventListener("click", () => {
-  state.compareCollapsed = false;
-  updateCompareVisibility();
-});
 
 /* -------------------------------- Data source toggle ----------------------
-   A third, independent topbar control (Demo/Real), distinct from both the
-   Knowledge Layer toggle and the Compare toggle above — all three keep
-   working in any combination. Unlike those two (which re-render the
-   existing chapters in place), switching data source changes every
+   A second, independent topbar control (Demo/Real), distinct from the
+   Knowledge Layer toggle above — the two keep working in any combination.
+   Unlike the Knowledge Layer toggle (which re-renders chapters in place as
+   you scroll), switching data source changes every
    chapter's headline, chart data, and metrics, so this persists the
    choice and does a full reload against the newly selected file rather
    than hot-swapping live chart/timer/observer state in place. The
